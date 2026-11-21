@@ -1,0 +1,140 @@
+namespace SonikKode.Blazor.Data;
+
+public enum ArtKind { Numbers, Symbol, Frames }
+
+public record Project(
+    string Theme, string Eyebrow, string Title, string Status, string Description,
+    string[] Stack, ArtKind Art, string[]? Numbers = null, string? Symbol = null,
+    string? LinkUrl = null, string? LinkLabel = null);
+
+public record Job(
+    string Company, string? Location, string Role, string Start, string End, string Industry,
+    string Summary, string[] Highlights, string[] Stack);
+
+public record SkillGroup(string Label, string[] Items);
+
+public record Stat(string Value, string Label);
+
+public static class SiteData
+{
+    public const string OwnerName = "William D Beaty";
+    public const string OwnerTitle = "Owner & Primary Developer";
+    public const string LinkedIn = "https://www.linkedin.com/in/william-beaty-7754636/";
+    public const string Photo = "images/william-beaty.jpg";
+
+    public const string OwnerSummary =
+        "Senior Full Stack .NET developer with 15+ years designing and delivering enterprise applications in C#, .NET, MVC, Web API and SQL Server. " +
+        "He has led full-SDLC projects and teams, migrated complex legacy systems, and shipped work for the insurance, logistics and aerospace industries.";
+
+    public static readonly Stat[] Stats =
+    [
+        new("15+", "Years building with .NET"),
+        new("15+", "Years of SQL Server"),
+        new("10+", "Years of Agile / Scrum"),
+        new("10", "Companies served"),
+    ];
+
+    public static readonly string[] Industries =
+        ["Insurance", "Logistics", "Aerospace", "Healthcare", "Legal", "Media", "Energy"];
+
+    public static readonly Project[] Projects =
+    [
+        new("lotto", "Web app · Lottery tools", "LottoJump", "Live",
+            "Pick and save number sets, analyze drawings and explore historical lottery results, with subscriptions built in.",
+            ["React", "Vite", "MUI", "ASP.NET Web API", "SQL Server"], ArtKind.Numbers, Numbers: ["07", "24", "51"],
+            LinkUrl: "https://lottojump.com/", LinkLabel: "Visit LottoJump"),
+        new("tech", "Web app · Interview prep", "ITechJump", "Live",
+            "Search technical interview questions, take practice tests and review your scores. Includes Stripe subscriptions.",
+            ["Angular 20", "C# Web API", "SQL Server", "Stripe"], ArtKind.Symbol, Symbol: "</>",
+            LinkUrl: "https://techinterviewjump.com/", LinkLabel: "Visit ITechJump"),
+        new("reno", "Creative tool", "RENO", "In development",
+            "A workspace for writing film and comic scripts, organizing scenes and dialogue, and planning storyboard panels.",
+            ["C#", ".NET", "SQL Server"], ArtKind.Frames),
+        new("sonic", "Game · Sonik Gamez", "SonicFuture", "Concept",
+            "A branching life-choice game for one or two players. Make career and money decisions and see where they take you.",
+            ["Browser game", "C#", "SQL Server"], ArtKind.Symbol, Symbol: "✦"),
+    ];
+
+    public static readonly Job[] Jobs =
+    [
+        new("CodeWind", "Independent consulting", "Owner / Senior Full Stack .NET Developer", "Jan 2026", "Present", "Independent",
+            "Leads independent software projects end to end: requirements, application design, C# REST APIs, SQL Server databases and web front ends.",
+            [
+                "LottoJump: React / Vite with MUI and Axios on an ASP.NET Web API and SQL Server backend.",
+                "ITechJump: Angular 20 interview platform with a C# Web API, SQL Server and Stripe subscriptions.",
+                "Sonik Gamez: browser game prototypes, including SonikKids animal content and SonicFuture.",
+                "DJ Gogi Music Bingo for GogiEntertainment (Nov 2025 – Jan 2026).",
+                "Uses Claude, Cursor, Codex and ChatGPT for coding, debugging, design and creative assets.",
+            ],
+            ["C#", "ASP.NET Web API", "SQL Server", "React", "Angular", "Stripe"]),
+        new("South Seas Data LLC", "Denver, CO", "Senior .NET / C# Developer", "Aug 2022", "May 2025", "Logistics",
+            "Built and modernized warehouse management and custom shipping software, including FedEx label processing.",
+            [
+                "Converted the FedEx SOAP API integration to the new REST API.",
+                "Built six new applications in Blazor (Razor) with Radzen and DevExpress.",
+                "Built new React apps (Axios, Material UI) on REST API backends.",
+                "Designed the new-customer rollout process with REST API, Swagger and sandbox.",
+                "Mentored junior developers and ran GitLab CI/CD YAML builds.",
+            ],
+            [".NET 6–8", "Blazor", "React", "REST API", "SQL Server", "GitLab CI/CD"]),
+        new("Alinsco", "Fort Worth, TX", "Senior .NET / C# Developer", "Oct 2017", "Aug 2022", "Insurance",
+            "Rewrote the auto-insurance claims system and maintained the Intelliwrite rating and policy platform.",
+            [
+                "Converted legacy C# / VB.NET programs to ASP.NET MVC for the claims system.",
+                "Maintained Intelliwrite (C# / Web API) for rating and policy handling.",
+                "Designed and supported SQL databases with Entity Framework and LINQ.",
+                "Front-end work in Telerik Kendo, jQuery, Vue, Angular 14 and TypeScript.",
+            ],
+            [".NET 4.7", "MVC5", "WCF", "EF6", "Kendo UI", "Vue", "Angular"]),
+        new("DynCorp International", "Fort Worth, TX", "Senior .NET C# Developer / Application Specialist", "May 2016", "Oct 2017", "Aerospace",
+            "Supported custom aircraft-parts ordering systems for supply chain, aircraft maintenance and logistics.",
+            [
+                "Integrated ordering into the logistics system in MVC and WPF.",
+                "Added new features to the customer front end.",
+                "Practiced acceptance-test-driven development with TFS and TeamCity.",
+            ],
+            [".NET 4.7", "MVC5", "WPF", "EF6", "Kendo UI", "SQL Server 2014"]),
+        new("Bell Helicopter", "Hurst, TX", "Senior .NET C# Developer (Contractor)", "Oct 2013", "May 2016", "Aerospace",
+            "Modernized aircraft load, inertia-modeling and weight-calculation systems (ASAM / WAVES).",
+            [
+                "Moved mainframe PL/I and COBOL applications to C# MVC 5.",
+                "Updated weight-calculation systems for the ASAM, DITMCO and WAVES applications.",
+                "Worked in an SDLC Agile / Scrum process tracked in Jira.",
+            ],
+            [".NET 4.5", "MVC5", "DevExpress", "EF4", "SQL Server 2012"]),
+        new("Conexis", "Irving, TX", "Senior .NET / C# Developer (Contractor)", "Mar 2013", "Oct 2013", "Healthcare",
+            "Production support and maintenance for the HIPAA-compliant CompLink medical coverage system.",
+            ["Supported SSO with SAML and the MVC 4 web front end.", "Maintained stored procedures and WCF services."],
+            [".NET 4.0", "MVC4", "WCF", "SAML", "SQL Server"]),
+        new("MMC Group / CaseFileXpress", "Dallas, TX", "Senior .NET / C# Developer", "Oct 2011", "Mar 2013", "Legal",
+            "Court case-filing system for Texas and Washington, D.C. courts, including fees and invoice billing.",
+            [
+                "Wrote more than 45 stored procedures behind a data-access adapter layer.",
+                "Built email services with XSLT attachments (XDocument / XNode).",
+                "Audited NIC credit-card authorization and billing.",
+            ],
+            [".NET 4.0", "Web Forms", "WCF", "XSLT", "SQL Server 2008"]),
+        new("DG FastChannel", "Dallas, TX", "Senior .NET / C# Developer (Contractor)", "Jun 2011", "Oct 2011", "Media",
+            "Billing services for media storage: turned a VB Windows app into a C# web application.",
+            ["Built Windows services that call WCF services.", "Wrote the billing calculation and rating functions."],
+            [".NET 4.0", "WCF", "LINQ to Entities", "SQL Server 2008"]),
+        new("Mederi Services", "Houston, TX", ".NET / C# Developer (Contractor)", "Sep 2010", "Jun 2011", "Healthcare",
+            "Medical claims billing to major insurers, including enhancements to the billing and appeals process.",
+            ["Built WCF services for patient, provider and insurance data.", "Created daily provider interfaces with SSIS and SSRS."],
+            [".NET 3.5", "MVC2", "WCF", "SSIS", "SSRS"]),
+        new("TXU Energy", "Irving, TX", ".NET / C# Developer (Contractor)", "Apr 2010", "Sep 2010", "Energy",
+            "Built and deployed the residential and small-business web portals on the Sitecore CMS.",
+            ["Wrote custom web controls connected to WCF middle-tier services."],
+            [".NET 3.5", "Sitecore", "WCF", "LINQ"]),
+    ];
+
+    public static readonly SkillGroup[] Skills =
+    [
+        new("Languages & frameworks", ["C#", ".NET 8 / Core", ".NET Framework 3.5–4.8", "ASP.NET MVC", "Web API (REST)", "Blazor", "WCF", "WPF", "Razor", "LINQ"]),
+        new("Front end", ["Angular", "React", "Vue", "TypeScript", "JavaScript", "MUI", "Vite", "HTML5", "CSS3", "jQuery"]),
+        new("Data", ["SQL Server (2000–2018+)", "Stored procedures & tuning", "Entity Framework / EF Core", "ADO.NET", "SSIS", "SSRS", "Oracle"]),
+        new("Cloud & DevOps", ["GitHub Actions", "Azure App Services", "Azure DevOps", "GitLab CI/CD", "TFS", "SVN"]),
+        new("UI suites & tools", ["Visual Studio 2022", "VS Code", "Cursor", "DevExpress", "Telerik Kendo UI", "Radzen", "ReSharper"]),
+        new("AI-assisted development", ["Claude", "Cursor", "OpenAI Codex", "ChatGPT", "NotebookLM"]),
+    ];
+}

@@ -1,0 +1,17 @@
+# Personal documents (resume has phone/email/address)
+/Resume/
+
+# Build output & dependencies
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+publish/
+
+# Zip duplicates of the icon folder
+*.zip
+
+# Editor / OS
+.vs/
+Thumbs.db

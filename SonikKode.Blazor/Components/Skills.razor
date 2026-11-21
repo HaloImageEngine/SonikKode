@@ -1,0 +1,24 @@
+@using SonikKode.Blazor.Data
+
+<section class="section skills" id="skills" aria-labelledby="skills-title">
+    <div class="shell">
+        <div class="section-heading">
+            <div><p class="eyebrow"><i></i> 04 · Toolkit</p><h2 id="skills-title">The stack behind the studio</h2></div>
+            <p>C#, .NET and SQL Server at the core, with modern web front ends on top.</p>
+        </div>
+        <div class="skill-grid">
+            @foreach (var g in SiteData.Skills)
+            {
+                <div class="skill-group glass">
+                    <h3>@g.Label</h3>
+                    <ul class="tags">
+                        @foreach (var s in g.Items)
+                        {
+                            <li>@s</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</section>

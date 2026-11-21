@@ -1,0 +1,78 @@
+@using SonikKode.Blazor.Data
+
+<section class="section experience" id="experience" aria-labelledby="experience-title">
+    <div class="shell">
+        <div class="section-heading">
+            <div><p class="eyebrow"><i></i> 03 · Experience</p><h2 id="experience-title">A history of shipping</h2></div>
+            <p>Sixteen years of .NET work, from Web Forms to Blazor and from mainframes to REST APIs.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter by industry">
+            @foreach (var f in filters)
+            {
+                var selected = filter == f;
+                <button type="button" class="@(selected ? "active" : null)" aria-pressed="@selected.ToString().ToLowerInvariant()" @onclick="() => filter = f">@f</button>
+            }
+        </div>
+
+        <ol class="timeline">
+            @foreach (var job in Visible)
+            {
+                var isOpen = openSet.Contains(job.Company);
+                <li class="entry @(isOpen ? "expanded" : null)">
+                    <div class="when"><span>@job.End</span><span>@job.Start</span></div>
+                    <div class="node" aria-hidden="true"></div>
+                    <article class="glass">
+                        <header>
+                            <div>
+                                <h3>@job.Company</h3>
+                                <p class="meta">@job.Role@(job.Location is null ? "" : $" · {job.Location}")</p>
+                            </div>
+                            <span class="industry">@job.Industry</span>
+                        </header>
+                        <p class="summary">@job.Summary</p>
+                        @if (isOpen)
+                        {
+                            <ul class="highlights">
+                                @foreach (var h in job.Highlights)
+                                {
+                                    <li>@h</li>
+                                }
+                            </ul>
+                        }
+                        <div class="entry-foot">
+                            <ul class="tags" aria-label="Technologies">
+                                @foreach (var t in job.Stack)
+                                {
+                                    <li>@t</li>
+                                }
+                            </ul>
+                            <button type="button" class="more" aria-expanded="@isOpen.ToString().ToLowerInvariant()" @onclick="() => Toggle(job.Company)">
+                                @(isOpen ? "Less" : "Details")
+                            </button>
+                        </div>
+                    </article>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+@code {
+    private static readonly string[] filters =
+        ["All", .. SiteData.Jobs.Select(j => j.Industry).Distinct()];
+
+    private string filter = "All";
+    private readonly HashSet<string> openSet = [SiteData.Jobs[0].Company];
+
+    private IEnumerable<Job> Visible =>
+        filter == "All" ? SiteData.Jobs : SiteData.Jobs.Where(j => j.Industry == filter);
+
+    private void Toggle(string company)
+    {
+        if (!openSet.Remove(company))
+        {
+            openSet.Add(company);
+        }
+    }
+}

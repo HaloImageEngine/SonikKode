@@ -1,0 +1,50 @@
+@using SonikKode.Blazor.Data
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="shell">
+        <div class="section-heading">
+            <div><p class="eyebrow"><i></i> 01 · Studio projects</p><h2 id="projects-title">What’s running, what’s next</h2></div>
+            <p>Four projects across web apps, storytelling and games.</p>
+        </div>
+        <div class="grid">
+            @foreach (var p in SiteData.Projects)
+            {
+                <article class="card glass @p.Theme">
+                    <div class="card-art" aria-hidden="true">
+                        @switch (p.Art)
+                        {
+                            case ArtKind.Numbers:
+                                @foreach (var n in p.Numbers!)
+                                {
+                                    <span>@n</span>
+                                }
+                                break;
+                            case ArtKind.Symbol:
+                                <strong>@p.Symbol</strong>
+                                break;
+                            case ArtKind.Frames:
+                                <div class="frames"><i></i><i></i><i></i></div>
+                                break;
+                        }
+                        <em class="status" data-status="@p.Status">@p.Status</em>
+                    </div>
+                    <div class="card-copy">
+                        <p class="eyebrow">@p.Eyebrow</p>
+                        <h3>@p.Title</h3>
+                        <p>@p.Description</p>
+                        <ul class="tags" aria-label="Built with">
+                            @foreach (var t in p.Stack)
+                            {
+                                <li>@t</li>
+                            }
+                        </ul>
+                        @if (p.LinkUrl is not null)
+                        {
+                            <a class="card-link" href="@p.LinkUrl" target="_blank" rel="noopener">@p.LinkLabel <span aria-hidden="true">↗</span></a>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

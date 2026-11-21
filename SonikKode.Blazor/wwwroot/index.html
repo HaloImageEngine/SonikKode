@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SonikKode is an independent software studio run by William D Beaty, building web apps, creative tools and games with C#, .NET, SQL Server, Angular and React." />
+    <meta name="theme-color" content="#060a16" />
+    <title>SonikKode — Independent Software Studio by William D Beaty</title>
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app">Loading…</div>
+
+    <div id="blazor-error-ui" style="display:none">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+    </div>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <script>addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });</script>
+</body>
+
+</html>

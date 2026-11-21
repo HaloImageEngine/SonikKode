@@ -1,0 +1,28 @@
+<header class="site-header">
+    <div class="shell bar">
+        <a class="brand" href="#top" aria-label="SonikKode home">
+            <img src="images/logo-wide.webp" width="168" height="56" alt="SonikKode" />
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="@open.ToString().ToLowerInvariant()" @onclick="() => open = !open">
+            <span class="sr-only">Menu</span><i></i><i></i><i></i>
+        </button>
+        <nav id="site-nav" aria-label="Main navigation" class="@(open ? "open" : null)" @onclick="() => open = false">
+            @foreach (var (href, label) in links)
+            {
+                <a href="@href">@label</a>
+            }
+        </nav>
+    </div>
+</header>
+
+@code {
+    private bool open;
+
+    private static readonly (string Href, string Label)[] links =
+    [
+        ("#projects", "Projects"),
+        ("#founder", "Founder"),
+        ("#experience", "Experience"),
+        ("#skills", "Skills"),
+    ];
+}
