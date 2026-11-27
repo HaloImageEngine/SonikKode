@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 MP3 Player · ESP32 Lab · SonikKode</title>
+<meta name="description" content="Play your own MP3 songs from a microSD card, with buttons and a volume knob.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/esp32lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="shell bar">
+<a class="brand" href="/" aria-label="SonikKode home"><img src="../assets/logo-wide.webp" width="168" height="56" alt="SonikKode"></a>
+<nav aria-label="ESP32 Lab navigation"><a href="../master.html">ESP32 Lab</a><a href="../01SimpleDiagram/index.html">Project 01</a><a href="../01SimpleProject02/index.html">Project 02</a><a href="../01SimpleProject03/index.html">Project 03</a><a href="../01SP_MP3Player/index.html" aria-current=page>Project 04</a></nav>
+</div>
+</header>
+<main id="main" class="shell" style="--accent:#d2adff;--glow:#4a2a7a">
+
+<section class="page-hero">
+<p class="eyebrow"><i></i>ESP32 Beginner Project 04</p>
+<h1 class="page-title">ESP32 MP3 Player</h1>
+<p class="lead">Play your own MP3 songs from a microSD card, with buttons and a volume knob.</p>
+</section>
+
+<section class="block">
+<h2>What it does</h2>
+<div class="glass pad">
+<ul class="does"><li>A <b>DFPlayer Mini</b> plays MP3 files from a microSD card through a speaker.</li><li><b>PREV / PLAY-PAUSE / NEXT</b> buttons control the music.</li><li>A <b>knob</b> sets the volume (0–30). A green LED shows when it's playing.</li><li>When a song ends, the next one starts automatically.</li><li>In the Wokwi simulator (which has no DFPlayer) it switches to <b>demo mode</b> and plays melodies on a buzzer, so every control can still be tested.</li></ul>
+<p class="learn"><b>You learn:</b> talking to a module over a serial port (Serial2), structs and arrays, device events, code that works with or without a part connected</p>
+</div>
+</section>
+
+<section class="block">
+<h2>Items included</h2>
+<div class="table-wrap glass"><table>
+<thead><tr><th>Item</th><th class="num">Qty used</th><th class="num">Est. price</th><th>Where to buy</th></tr></thead>
+<tbody><tr>
+<td>ESP32 DevKit V1 board (30-pin, ESP32-WROOM-32)<span class="sub">The brain</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$7–$10<span class="sub">1 board</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=ESP32+DevKit+V1+30+pin" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>USB data cable (micro-USB on most DevKit V1 boards)<span class="sub">Power + uploading code</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$5–$8<span class="sub">1 cable</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=micro+USB+data+cable" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>DFPlayer Mini MP3 module<span class="sub">Plays the MP3 files</span></td>
+<td class="num">1</td>
+<td class="num">$6–$10<span class="sub">often a 3–5 pack</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=DFPlayer+Mini+MP3+module" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Speaker, 3 W, 4–8 Ω (40 mm / 2 in)<span class="sub">Sound output</span></td>
+<td class="num">1</td>
+<td class="num">$6–$9<span class="sub">2–4 pack</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=3W+4+ohm+small+speaker" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>microSD card, 32 GB or smaller<span class="sub">Holds your songs (FAT32)</span></td>
+<td class="num">1</td>
+<td class="num">$5–$8<span class="sub">1 card</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=32GB+micro+SD+card" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Tactile push buttons, 6×6 mm<span class="sub">Prev / Play-Pause / Next</span><span class="have">Already have from Project 01</span></td>
+<td class="num">3</td>
+<td class="num">$5–$8<span class="sub">~50+ buttons</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=tactile+push+button+switch+6x6" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>10 kΩ potentiometer, breadboard-friendly<span class="sub">Volume knob</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$6–$9<span class="sub">~10 pack</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=10k+potentiometer+breadboard" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>5 mm LED assortment (red, yellow, green, white…)<span class="sub">Green PLAYING LED</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$6–$9<span class="sub">~100+ LEDs</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=5mm+LED+assortment+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Resistor assortment kit (includes 220 Ω)<span class="sub">220 Ω for the LED + 1 kΩ for DFPlayer RX</span><span class="have">Already have from Project 01</span></td>
+<td class="num">2</td>
+<td class="num">$7–$10<span class="sub">~500+ resistors</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=resistor+assortment+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Breadboard, 830-point<span class="sub">Building without soldering</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$6–$10<span class="sub">often a 3-pack</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=830+point+breadboard" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Jumper wire kit (M-M, M-F, F-F)<span class="sub">Connections</span><span class="have">Already have from Project 01</span></td>
+<td class="num">18</td>
+<td class="num">$6–$9<span class="sub">~120 wires</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=dupont+jumper+wires+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr></tbody>
+<tfoot><tr><td>Estimated total</td><td></td><td class="num">$65–$100</td><td></td></tr></tfoot>
+</table></div>
+<dl class="stats two"><div class="stat glass"><dd>$65–$100</dd><dt>Buying everything new</dt></div><div class="stat glass"><dd>$17–$27</dd>
+<dt>If you already built Project 01. Only: DFPlayer Mini MP3 module, Speaker, 3 W, 4–8 Ω, microSD card, 32 GB or smaller</dt></div></dl>
+<div class="tip glass"><b>Money-saving tip:</b> an
+<a class="buy" href="https://www.amazon.com/s?k=ESP32+starter+kit" target="_blank" rel="noopener">ESP32 starter kit ↗</a>
+(about $25–$45) usually bundles the board, breadboard, wires, LEDs, resistors, buttons,
+a buzzer and often a sensor and LCD. It covers most of these projects in one purchase.</div>
+<p class="fine">Prices are rough estimates in US dollars for typical Amazon listings, and most
+parts come in multi-packs. Prices change, so check before you buy. Links open an Amazon search for
+each part, so compare reviews and pick a listing that matches the description.</p>
+</section>
+
+<section class="block">
+<h2>Wiring at a glance</h2>
+<div class="table-wrap glass"><table>
+<thead><tr><th>Part</th><th>ESP32 pin</th></tr></thead>
+<tbody><tr><td>DFPlayer TX / RX (RX via 1 kΩ)</td><td><code>GPIO 16 / GPIO 17</code></td></tr><tr><td>DFPlayer VCC / GND</td><td><code>VIN (5 V) / GND</code></td></tr><tr><td>DFPlayer SPK_1 / SPK_2</td><td><code>Speaker (either way round)</code></td></tr><tr><td>PREV / PLAY / NEXT buttons</td><td><code>GPIO 32 / 33 / 25 &amp; GND</code></td></tr><tr><td>Volume knob middle pin</td><td><code>GPIO 34 (outer pins to 3V3 &amp; GND)</code></td></tr><tr><td>Green LED (+ via 220 Ω)</td><td><code>GPIO 26</code></td></tr></tbody>
+</table></div>
+<div class="tip glass">Format the card as FAT32, make a folder called <code>mp3</code>, and name songs <code>0001.mp3</code>, <code>0002.mp3</code>… Then set <code>TRACK_COUNT</code> in main.cpp.</div>
+</section>
+
+<section class="block">
+<h2>Try it free first</h2>
+<div class="glass pad">You don't need any parts to start. Open this folder in VS Code, build with
+PlatformIO, then press <code>F1</code> and run <b>Wokwi: Start Simulator</b>. Buy the parts when you're
+ready to build the real thing. See <a class="buy" href="README.md">README.md</a> for details.</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="shell bar">
+<a class="brand" href="/"><img src="../assets/logo-wide.webp" width="144" height="48" alt="SonikKode"></a>
+<p>SonikKode · ESP32 Beginner Lab</p>
+<div class="footer-links"><a href="/">SonikKode home</a><a href="../master.html">All ESP32 projects</a><a href="#top">Back to top ↑</a></div>
+</div>
+</footer>
+</body>
+</html>

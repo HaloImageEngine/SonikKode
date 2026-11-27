@@ -8,7 +8,7 @@ import { PROJECTS } from '../data/site-data';
       <div class="shell">
         <div class="section-heading">
           <div><p class="eyebrow"><i></i> 01 · Studio projects</p><h2 id="projects-title">What’s running, what’s next</h2></div>
-          <p>Four projects across web apps, storytelling and games.</p>
+          <p>Eight projects across web apps, music, games, storytelling and electronics.</p>
         </div>
         <div class="grid">
           @for (p of projects; track p.title) {
@@ -23,13 +23,22 @@ import { PROJECTS } from '../data/site-data';
               </div>
               <div class="card-copy">
                 <p class="eyebrow">{{ p.eyebrow }}</p>
-                <h3>{{ p.title }}</h3>
+                <div class="card-title">
+                  @if (p.icon) { <img class="card-icon" [src]="p.icon" alt="" width="40" height="40" loading="lazy"> }
+                  <h3>{{ p.title }}</h3>
+                </div>
                 <p>{{ p.description }}</p>
-                <ul class="tags" aria-label="Built with">
-                  @for (t of p.stack; track t) { <li>{{ t }}</li> }
-                </ul>
-                @if (p.link) {
-                  <a class="card-link" [href]="p.link.url" target="_blank" rel="noopener">{{ p.link.label }} <span aria-hidden="true">↗</span></a>
+                @if (p.stack.length) {
+                  <ul class="tags" aria-label="Built with">
+                    @for (t of p.stack; track t) { <li>{{ t }}</li> }
+                  </ul>
+                }
+                @if (p.links?.length) {
+                  <ul class="card-links" aria-label="Web addresses">
+                    @for (l of p.links; track l.url) {
+                      <li><a class="card-link" [href]="l.url" target="_blank" rel="noopener">{{ l.text }} <span aria-hidden="true">↗</span></a></li>
+                    }
+                  </ul>
                 }
               </div>
             </article>

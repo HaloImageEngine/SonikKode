@@ -1,0 +1,10 @@
+# PlatformIO build output
+.pio/
+
+# Wokwi license key (private, do not share or commit)
+wokwi-license.key
+
+# Publish job secrets and state
+publish/deploy-cred.xml
+publish/publish.log
+publish/last-deployed.hash

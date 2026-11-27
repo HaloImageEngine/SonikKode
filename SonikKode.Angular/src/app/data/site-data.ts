@@ -1,5 +1,5 @@
 export interface Project {
-  theme: 'lotto' | 'tech' | 'reno' | 'sonic';
+  theme: 'lotto' | 'tech' | 'vee' | 'gogi' | 'family' | 'reno' | 'gamez' | 'esp32';
   eyebrow: string;
   title: string;
   description: string;
@@ -8,7 +8,10 @@ export interface Project {
   art: 'numbers' | 'symbol' | 'frames';
   numbers?: string[];
   symbol?: string;
-  link?: { url: string; label: string };
+  /** Site icon shown beside the title. Every project with a website gets one. */
+  icon?: string;
+  /** Web addresses for the project; `text` is the address shown on the card. */
+  links?: { url: string; text: string }[];
 }
 
 export interface Job {
@@ -51,14 +54,38 @@ export const PROJECTS: Project[] = [
     description: 'Pick and save number sets, analyze drawings and explore historical lottery results, with subscriptions built in.',
     stack: ['React', 'Vite', 'MUI', 'ASP.NET Web API', 'SQL Server'],
     art: 'numbers', numbers: ['07', '24', '51'],
-    link: { url: 'https://lottojump.com/', label: 'Visit LottoJump' },
+    icon: 'images/projects/lottojump.png',
+    links: [{ url: 'https://lottojump.com/', text: 'lottojump.com' }],
   },
   {
     theme: 'tech', eyebrow: 'Web app · Interview prep', title: 'ITechJump', status: 'Live',
     description: 'Search technical interview questions, take practice tests and review your scores. Includes Stripe subscriptions.',
     stack: ['Angular 20', 'C# Web API', 'SQL Server', 'Stripe'],
     art: 'symbol', symbol: '</>',
-    link: { url: 'https://techinterviewjump.com/', label: 'Visit ITechJump' },
+    icon: 'images/projects/itechjump.png',
+    links: [{ url: 'https://itechjump.com/', text: 'itechjump.com' }],
+  },
+  {
+    theme: 'vee', eyebrow: 'Web app · Visual discovery', title: 'VeeJump', status: 'Live',
+    description: 'The Amazing Image Roller: auto-scroll curated photos from around the internet, then personalize your feed once your preferences are saved.',
+    stack: ['Angular', 'PWA', 'ASP.NET', 'SQL Server'],
+    art: 'symbol', symbol: '▶',
+    icon: 'images/projects/veejump.png',
+    links: [{ url: 'https://veejump.com/', text: 'veejump.com' }],
+  },
+  {
+    theme: 'gogi', eyebrow: 'Web app · Music events', title: 'DJ Gogi Music Bingo', status: 'Live',
+    description: 'Music event software for DJs, venues and hosts, built for Gogi Entertainment: run live Music Bingo games and more.',
+    stack: ['Angular', 'ASP.NET', 'C#', 'SQL Server'],
+    art: 'symbol', symbol: '♪',
+    icon: 'images/projects/djgogi.png',
+    links: [{ url: 'https://gogientertainment.com/', text: 'gogientertainment.com' }],
+  },
+  {
+    theme: 'family', eyebrow: 'Game · Family', title: 'Music Bingo Family Game', status: 'In development',
+    description: 'A music bingo game for the whole family: listen to the songs, mark your card and call BINGO.',
+    stack: [],
+    art: 'symbol', symbol: '♫',
   },
   {
     theme: 'reno', eyebrow: 'Creative tool', title: 'RENO', status: 'In development',
@@ -67,22 +94,37 @@ export const PROJECTS: Project[] = [
     art: 'frames',
   },
   {
-    theme: 'sonic', eyebrow: 'Game · Sonik Gamez', title: 'SonicFuture', status: 'Concept',
-    description: 'A branching life-choice game for one or two players. Make career and money decisions and see where they take you.',
-    stack: ['Browser game', 'C#', 'SQL Server'],
+    theme: 'gamez', eyebrow: 'Games · Sonik Gamez', title: 'SonikGamez', status: 'Live',
+    description: 'Browser games from SonikKode, including a branching life-choice game where career and money decisions shape where you end up.',
+    stack: ['Blazor WebAssembly', 'C#', 'ASP.NET', 'SQL Server'],
     art: 'symbol', symbol: '✦',
+    icon: 'images/projects/sonikgamez.png',
+    links: [
+      { url: 'https://sonikgamez.com/', text: 'sonikgamez.com' },
+      { url: 'https://invest.sonikgamez.com/', text: 'invest.sonikgamez.com' },
+      { url: 'https://kids.sonikgamez.com/', text: 'kids.sonikgamez.com' },
+    ],
+  },
+  {
+    theme: 'esp32', eyebrow: 'Electronics · ESP32 Beginner Lab', title: 'Sonik Illuminate', status: 'Live',
+    description: 'Beginner ESP32 projects you can run free in the Wokwi simulator, then build for real: from a blinking LED to a mini WLED light show and an MP3 player.',
+    stack: ['ESP32', 'C++', 'PlatformIO', 'Wokwi'],
+    art: 'symbol', symbol: '⚡',
+    icon: 'images/projects/esp32lab.png',
+    links: [{ url: '/ESP32WLED/master.html', text: 'sonikkode.com/ESP32WLED' }],
   },
 ];
 
 export const JOBS: Job[] = [
   {
-    company: 'CodeWind', location: 'Independent consulting', role: 'Owner / Senior Full Stack .NET Developer',
+    company: 'Sonik Kode', location: 'Independent consulting', role: 'Owner / Senior Full Stack .NET Developer',
     start: 'Jan 2026', end: 'Present', industry: 'Independent',
     summary: 'Leads independent software projects end to end: requirements, application design, C# REST APIs, SQL Server databases and web front ends.',
     highlights: [
       'LottoJump: React / Vite with MUI and Axios on an ASP.NET Web API and SQL Server backend.',
       'ITechJump: Angular 20 interview platform with a C# Web API, SQL Server and Stripe subscriptions.',
       'Sonik Gamez: browser game prototypes, including SonikKids animal content and SonicFuture.',
+      'Invest.SonikGamez.com: an Investments Simulator.',
       'DJ Gogi Music Bingo for GogiEntertainment (Nov 2025 – Jan 2026).',
       'Uses Claude, Cursor, Codex and ChatGPT for coding, debugging, design and creative assets.',
     ],

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "ESP32 Beginner Lab",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -20, "left": -150, "attrs": { "temperature": "24", "humidity": "45" } },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -200, "left": 40, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-led", "id": "ledHot", "top": 20, "left": 260, "attrs": { "color": "red", "label": "HOT" } },
+    { "type": "wokwi-resistor", "id": "rHot", "top": 55, "left": 180, "attrs": { "value": "220" } },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 150, "left": 220, "attrs": { "color": "blue", "label": "°C / °F" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.2", "black", [] ],
+    [ "dht:SDA", "esp:D4", "green", [] ],
+
+    [ "lcd:VCC", "esp:VIN", "red", [] ],
+    [ "lcd:GND", "esp:GND.1", "black", [] ],
+    [ "lcd:SDA", "esp:D21", "blue", [] ],
+    [ "lcd:SCL", "esp:D22", "purple", [] ],
+
+    [ "esp:D25", "rHot:1", "red", [] ],
+    [ "rHot:2", "ledHot:A", "red", [] ],
+    [ "ledHot:C", "esp:GND.1", "black", [] ],
+
+    [ "btn:1.l", "esp:D14", "blue", [] ],
+    [ "btn:2.l", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

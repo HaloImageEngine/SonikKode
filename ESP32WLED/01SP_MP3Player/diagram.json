@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "ESP32 Beginner Lab",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-pushbutton", "id": "btnPrev", "top": 200, "left": 140, "attrs": { "color": "yellow", "label": "|<< PREV" } },
+    { "type": "wokwi-pushbutton", "id": "btnPlay", "top": 200, "left": 250, "attrs": { "color": "green", "label": "PLAY / PAUSE" } },
+    { "type": "wokwi-pushbutton", "id": "btnNext", "top": 200, "left": 360, "attrs": { "color": "yellow", "label": "NEXT >>|" } },
+
+    { "type": "wokwi-potentiometer", "id": "pot", "top": 140, "left": -170, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "ledPlay", "top": -40, "left": 260, "attrs": { "color": "limegreen", "label": "PLAYING" } },
+    { "type": "wokwi-resistor", "id": "rPlay", "top": -5, "left": 180, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": -60, "left": -150, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "btnPrev:1.l", "esp:D32", "yellow", [] ],
+    [ "btnPrev:2.l", "esp:GND.1", "black", [] ],
+    [ "btnPlay:1.l", "esp:D33", "green", [] ],
+    [ "btnPlay:2.l", "esp:GND.1", "black", [] ],
+    [ "btnNext:1.l", "esp:D25", "yellow", [] ],
+    [ "btnNext:2.l", "esp:GND.1", "black", [] ],
+
+    [ "pot:VCC", "esp:3V3", "red", [] ],
+    [ "pot:GND", "esp:GND.2", "black", [] ],
+    [ "pot:SIG", "esp:D34", "blue", [] ],
+
+    [ "esp:D26", "rPlay:1", "green", [] ],
+    [ "rPlay:2", "ledPlay:A", "green", [] ],
+    [ "ledPlay:C", "esp:GND.1", "black", [] ],
+
+    [ "buzzer:2", "esp:D27", "orange", [] ],
+    [ "buzzer:1", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

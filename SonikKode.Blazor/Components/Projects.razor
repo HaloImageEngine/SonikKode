@@ -4,7 +4,7 @@
     <div class="shell">
         <div class="section-heading">
             <div><p class="eyebrow"><i></i> 01 · Studio projects</p><h2 id="projects-title">What’s running, what’s next</h2></div>
-            <p>Four projects across web apps, storytelling and games.</p>
+            <p>Eight projects across web apps, music, games, storytelling and electronics.</p>
         </div>
         <div class="grid">
             @foreach (var p in SiteData.Projects)
@@ -30,17 +30,31 @@
                     </div>
                     <div class="card-copy">
                         <p class="eyebrow">@p.Eyebrow</p>
-                        <h3>@p.Title</h3>
-                        <p>@p.Description</p>
-                        <ul class="tags" aria-label="Built with">
-                            @foreach (var t in p.Stack)
+                        <div class="card-title">
+                            @if (p.Icon is not null)
                             {
-                                <li>@t</li>
+                                <img class="card-icon" src="@p.Icon" alt="" width="40" height="40" loading="lazy">
                             }
-                        </ul>
-                        @if (p.LinkUrl is not null)
+                            <h3>@p.Title</h3>
+                        </div>
+                        <p>@p.Description</p>
+                        @if (p.Stack.Length > 0)
                         {
-                            <a class="card-link" href="@p.LinkUrl" target="_blank" rel="noopener">@p.LinkLabel <span aria-hidden="true">↗</span></a>
+                            <ul class="tags" aria-label="Built with">
+                                @foreach (var t in p.Stack)
+                                {
+                                    <li>@t</li>
+                                }
+                            </ul>
+                        }
+                        @if (p.Links is { Length: > 0 })
+                        {
+                            <ul class="card-links" aria-label="Web addresses">
+                                @foreach (var l in p.Links)
+                                {
+                                    <li><a class="card-link" href="@l.Url" target="_blank" rel="noopener">@l.Text <span aria-hidden="true">↗</span></a></li>
+                                }
+                            </ul>
                         }
                     </div>
                 </article>

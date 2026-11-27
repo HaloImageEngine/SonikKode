@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Weather Station · ESP32 Lab · SonikKode</title>
+<meta name="description" content="Measure temperature and humidity and show them on an LCD screen.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/esp32lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="shell bar">
+<a class="brand" href="/" aria-label="SonikKode home"><img src="../assets/logo-wide.webp" width="168" height="56" alt="SonikKode"></a>
+<nav aria-label="ESP32 Lab navigation"><a href="../master.html">ESP32 Lab</a><a href="../01SimpleDiagram/index.html">Project 01</a><a href="../01SimpleProject02/index.html">Project 02</a><a href="../01SimpleProject03/index.html" aria-current=page>Project 03</a><a href="../01SP_MP3Player/index.html">Project 04</a></nav>
+</div>
+</header>
+<main id="main" class="shell" style="--accent:#ffcf92;--glow:#6a3a4e">
+
+<section class="page-hero">
+<p class="eyebrow"><i></i>ESP32 Beginner Project 03</p>
+<h1 class="page-title">Mini Weather Station</h1>
+<p class="lead">Measure temperature and humidity and show them on an LCD screen.</p>
+</section>
+
+<section class="block">
+<h2>What it does</h2>
+<div class="glass pad">
+<ul class="does"><li>Reads temperature and humidity from a <b>DHT22</b> sensor every 2 seconds.</li><li>Shows them on a <b>16×2 LCD</b> screen.</li><li>The <b>blue button</b> switches between °C and °F.</li><li>The red <b>HOT</b> LED lights up at 30 °C or above.</li></ul>
+<p class="learn"><b>You learn:</b> sensors, libraries, the I2C bus, LCD screens, decimal numbers (float), handling sensor errors</p>
+</div>
+</section>
+
+<section class="block">
+<h2>Items included</h2>
+<div class="table-wrap glass"><table>
+<thead><tr><th>Item</th><th class="num">Qty used</th><th class="num">Est. price</th><th>Where to buy</th></tr></thead>
+<tbody><tr>
+<td>ESP32 DevKit V1 board (30-pin, ESP32-WROOM-32)<span class="sub">The brain</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$7–$10<span class="sub">1 board</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=ESP32+DevKit+V1+30+pin" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>USB data cable (micro-USB on most DevKit V1 boards)<span class="sub">Power + uploading code</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$5–$8<span class="sub">1 cable</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=micro+USB+data+cable" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>DHT22 / AM2302 temp &amp; humidity sensor (3-pin module)<span class="sub">Temperature + humidity</span></td>
+<td class="num">1</td>
+<td class="num">$8–$12<span class="sub">1–2 sensors</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=DHT22+AM2302+module" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>16×2 LCD with I2C backpack (LCD1602 + PCF8574)<span class="sub">The display</span></td>
+<td class="num">1</td>
+<td class="num">$9–$13<span class="sub">often a 2-pack</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=LCD1602+I2C+module" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>5 mm LED assortment (red, yellow, green, white…)<span class="sub">Red HOT LED</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$6–$9<span class="sub">~100+ LEDs</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=5mm+LED+assortment+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Resistor assortment kit (includes 220 Ω)<span class="sub">220 Ω for the LED</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$7–$10<span class="sub">~500+ resistors</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=resistor+assortment+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Tactile push buttons, 6×6 mm<span class="sub">°C / °F switch</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$5–$8<span class="sub">~50+ buttons</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=tactile+push+button+switch+6x6" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Breadboard, 830-point<span class="sub">Building without soldering</span><span class="have">Already have from Project 01</span></td>
+<td class="num">1</td>
+<td class="num">$6–$10<span class="sub">often a 3-pack</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=830+point+breadboard" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Jumper wire kit (M-M, M-F, F-F)<span class="sub">Incl. 4 female-to-male for the LCD</span><span class="have">Already have from Project 01</span></td>
+<td class="num">16</td>
+<td class="num">$6–$9<span class="sub">~120 wires</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=dupont+jumper+wires+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr></tbody>
+<tfoot><tr><td>Estimated total</td><td></td><td class="num">$59–$89</td><td></td></tr></tfoot>
+</table></div>
+<dl class="stats two"><div class="stat glass"><dd>$59–$89</dd><dt>Buying everything new</dt></div><div class="stat glass"><dd>$17–$25</dd>
+<dt>If you already built Project 01. Only: DHT22 / AM2302 temp &amp; humidity sensor, 16×2 LCD with I2C backpack</dt></div></dl>
+<div class="tip glass"><b>Money-saving tip:</b> an
+<a class="buy" href="https://www.amazon.com/s?k=ESP32+starter+kit" target="_blank" rel="noopener">ESP32 starter kit ↗</a>
+(about $25–$45) usually bundles the board, breadboard, wires, LEDs, resistors, buttons,
+a buzzer and often a sensor and LCD. It covers most of these projects in one purchase.</div>
+<p class="fine">Prices are rough estimates in US dollars for typical Amazon listings, and most
+parts come in multi-packs. Prices change, so check before you buy. Links open an Amazon search for
+each part, so compare reviews and pick a listing that matches the description.</p>
+</section>
+
+<section class="block">
+<h2>Wiring at a glance</h2>
+<div class="table-wrap glass"><table>
+<thead><tr><th>Part</th><th>ESP32 pin</th></tr></thead>
+<tbody><tr><td>DHT22 DATA (VCC to 3V3, GND to GND)</td><td><code>GPIO 4</code></td></tr><tr><td>LCD SDA / SCL (VCC to VIN, GND to GND)</td><td><code>GPIO 21 / 22</code></td></tr><tr><td>Red HOT LED (+ via 220 Ω)</td><td><code>GPIO 25</code></td></tr><tr><td>Push button</td><td><code>GPIO 14 &amp; GND</code></td></tr></tbody>
+</table></div>
+<div class="tip glass">If the LCD lights up but shows no text, turn the small contrast screw on its back. If it stays blank, change the address in main.cpp from 0x27 to 0x3F.</div>
+</section>
+
+<section class="block">
+<h2>Try it free first</h2>
+<div class="glass pad">You don't need any parts to start. Open this folder in VS Code, build with
+PlatformIO, then press <code>F1</code> and run <b>Wokwi: Start Simulator</b>. Buy the parts when you're
+ready to build the real thing. See <a class="buy" href="README.md">README.md</a> for details.</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="shell bar">
+<a class="brand" href="/"><img src="../assets/logo-wide.webp" width="144" height="48" alt="SonikKode"></a>
+<p>SonikKode · ESP32 Beginner Lab</p>
+<div class="footer-links"><a href="/">SonikKode home</a><a href="../master.html">All ESP32 projects</a><a href="#top">Back to top ↑</a></div>
+</div>
+</footer>
+</body>
+</html>

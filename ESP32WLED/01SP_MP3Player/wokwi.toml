@@ -1,0 +1,6 @@
+# Tells the Wokwi VS Code extension which compiled firmware to simulate.
+# Build the project first (PlatformIO: Build), then run "Wokwi: Start Simulator".
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32dev/firmware.bin'
+elf = '.pio/build/esp32dev/firmware.elf'

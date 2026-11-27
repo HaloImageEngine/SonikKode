@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "ESP32 Beginner Lab",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "ledRed",    "top": -160, "left": 230, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "ledYellow", "top": -110, "left": 230, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "ledGreen",  "top": -60,  "left": 230, "attrs": { "color": "limegreen" } },
+    { "type": "wokwi-resistor", "id": "rRed",    "top": -125, "left": 160, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rYellow", "top": -75,  "left": 160, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rGreen",  "top": -25,  "left": 160, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-led", "id": "ledWalk", "top": 60, "left": 300, "attrs": { "color": "white", "label": "WALK" } },
+    { "type": "wokwi-resistor", "id": "rWalk", "top": 95, "left": 230, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 170, "left": 220, "attrs": { "color": "blue", "label": "Press to cross" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 150, "left": -150, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:D25", "rRed:1", "red", [] ],
+    [ "rRed:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D26", "rYellow:1", "gold", [] ],
+    [ "rYellow:2", "ledYellow:A", "gold", [] ],
+    [ "ledYellow:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D27", "rGreen:1", "green", [] ],
+    [ "rGreen:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D19", "rWalk:1", "white", [] ],
+    [ "rWalk:2", "ledWalk:A", "white", [] ],
+    [ "ledWalk:C", "esp:GND.1", "black", [] ],
+
+    [ "btn:1.l", "esp:D14", "blue", [] ],
+    [ "btn:2.l", "esp:GND.1", "black", [] ],
+
+    [ "buzzer:2", "esp:D18", "orange", [] ],
+    [ "buzzer:1", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

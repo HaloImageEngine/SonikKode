@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Beginner Lab · ESP32 Lab · SonikKode</title>
+<meta name="description" content="Five step-by-step lessons on one circuit, ending in a mini WLED light show.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/esp32lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="shell bar">
+<a class="brand" href="/" aria-label="SonikKode home"><img src="../assets/logo-wide.webp" width="168" height="56" alt="SonikKode"></a>
+<nav aria-label="ESP32 Lab navigation"><a href="../master.html">ESP32 Lab</a><a href="../01SimpleDiagram/index.html" aria-current=page>Project 01</a><a href="../01SimpleProject02/index.html">Project 02</a><a href="../01SimpleProject03/index.html">Project 03</a><a href="../01SP_MP3Player/index.html">Project 04</a></nav>
+</div>
+</header>
+<main id="main" class="shell" style="--accent:#9ae2ff;--glow:#1b4f8f">
+
+<section class="page-hero">
+<p class="eyebrow"><i></i>ESP32 Beginner Project 01</p>
+<h1 class="page-title">ESP32 Beginner Lab</h1>
+<p class="lead">Five step-by-step lessons on one circuit, ending in a mini WLED light show.</p>
+</section>
+
+<section class="block">
+<h2>What it does</h2>
+<div class="glass pad">
+<ul class="does"><li><b>Lesson 1:</b> blink an LED.</li><li><b>Lesson 2:</b> print messages to the Serial Monitor.</li><li><b>Lesson 3:</b> toggle the LED with a button.</li><li><b>Lesson 4:</b> dim the LED with a knob (potentiometer).</li><li><b>Lesson 5:</b> animate a 16-LED color ring: the button changes the effect and the knob sets the brightness (how WLED works underneath).</li></ul>
+<p class="learn"><b>You learn:</b> setup()/loop(), digital and analog input/output, PWM, debouncing, libraries, RGB color, non-blocking animation</p>
+</div>
+</section>
+
+<section class="block">
+<h2>Items included</h2>
+<div class="table-wrap glass"><table>
+<thead><tr><th>Item</th><th class="num">Qty used</th><th class="num">Est. price</th><th>Where to buy</th></tr></thead>
+<tbody><tr>
+<td>ESP32 DevKit V1 board (30-pin, ESP32-WROOM-32)<span class="sub">The brain</span></td>
+<td class="num">1</td>
+<td class="num">$7–$10<span class="sub">1 board</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=ESP32+DevKit+V1+30+pin" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>USB data cable (micro-USB on most DevKit V1 boards)<span class="sub">Power + uploading code</span></td>
+<td class="num">1</td>
+<td class="num">$5–$8<span class="sub">1 cable</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=micro+USB+data+cable" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>5 mm LED assortment (red, yellow, green, white…)<span class="sub">Red LED</span></td>
+<td class="num">1</td>
+<td class="num">$6–$9<span class="sub">~100+ LEDs</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=5mm+LED+assortment+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Resistor assortment kit (includes 220 Ω)<span class="sub">220 Ω for the LED</span></td>
+<td class="num">1</td>
+<td class="num">$7–$10<span class="sub">~500+ resistors</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=resistor+assortment+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Tactile push buttons, 6×6 mm<span class="sub">Effect / toggle button</span></td>
+<td class="num">1</td>
+<td class="num">$5–$8<span class="sub">~50+ buttons</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=tactile+push+button+switch+6x6" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>10 kΩ potentiometer, breadboard-friendly<span class="sub">Brightness knob</span></td>
+<td class="num">1</td>
+<td class="num">$6–$9<span class="sub">~10 pack</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=10k+potentiometer+breadboard" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>WS2812B NeoPixel ring, 16 LEDs<span class="sub">The light show</span></td>
+<td class="num">1</td>
+<td class="num">$7–$11<span class="sub">1–2 rings</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=WS2812B+16+LED+ring" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Breadboard, 830-point<span class="sub">Building without soldering</span></td>
+<td class="num">1</td>
+<td class="num">$6–$10<span class="sub">often a 3-pack</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=830+point+breadboard" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr><tr>
+<td>Jumper wire kit (M-M, M-F, F-F)<span class="sub">Connections</span></td>
+<td class="num">10</td>
+<td class="num">$6–$9<span class="sub">~120 wires</span></td>
+<td><a class="buy" href="https://www.amazon.com/s?k=dupont+jumper+wires+kit" target="_blank" rel="noopener">Search Amazon ↗</a></td>
+</tr></tbody>
+<tfoot><tr><td>Estimated total</td><td></td><td class="num">$55–$84</td><td></td></tr></tfoot>
+</table></div>
+<dl class="stats two"><div class="stat glass"><dd>$55–$84</dd><dt>Buying everything new</dt></div></dl>
+<div class="tip glass"><b>Money-saving tip:</b> an
+<a class="buy" href="https://www.amazon.com/s?k=ESP32+starter+kit" target="_blank" rel="noopener">ESP32 starter kit ↗</a>
+(about $25–$45) usually bundles the board, breadboard, wires, LEDs, resistors, buttons,
+a buzzer and often a sensor and LCD. It covers most of these projects in one purchase.</div>
+<p class="fine">Prices are rough estimates in US dollars for typical Amazon listings, and most
+parts come in multi-packs. Prices change, so check before you buy. Links open an Amazon search for
+each part, so compare reviews and pick a listing that matches the description.</p>
+</section>
+
+<section class="block">
+<h2>Wiring at a glance</h2>
+<div class="table-wrap glass"><table>
+<thead><tr><th>Part</th><th>ESP32 pin</th></tr></thead>
+<tbody><tr><td>Red LED (+ via 220 Ω)</td><td><code>GPIO 26</code></td></tr><tr><td>Push button</td><td><code>GPIO 14 &amp; GND</code></td></tr><tr><td>Potentiometer middle pin</td><td><code>GPIO 34 (outer pins to 3V3 &amp; GND)</code></td></tr><tr><td>LED ring DIN</td><td><code>GPIO 13 (VCC to VIN, GND to GND)</code></td></tr></tbody>
+</table></div>
+<div class="tip glass">Many LED rings come with bare solder pads. You may need to solder on 3 wires or header pins.</div>
+</section>
+
+<section class="block">
+<h2>Try it free first</h2>
+<div class="glass pad">You don't need any parts to start. Open this folder in VS Code, build with
+PlatformIO, then press <code>F1</code> and run <b>Wokwi: Start Simulator</b>. Buy the parts when you're
+ready to build the real thing. See <a class="buy" href="README.md">README.md</a> for details.</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="shell bar">
+<a class="brand" href="/"><img src="../assets/logo-wide.webp" width="144" height="48" alt="SonikKode"></a>
+<p>SonikKode · ESP32 Beginner Lab</p>
+<div class="footer-links"><a href="/">SonikKode home</a><a href="../master.html">All ESP32 projects</a><a href="#top">Back to top ↑</a></div>
+</div>
+</footer>
+</body>
+</html>

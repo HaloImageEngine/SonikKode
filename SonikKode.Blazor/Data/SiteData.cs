@@ -2,10 +2,14 @@ namespace SonikKode.Blazor.Data;
 
 public enum ArtKind { Numbers, Symbol, Frames }
 
+/// <summary>A web address for a project; <c>Text</c> is the address shown on the card.</summary>
+public record ProjectLink(string Url, string Text);
+
+/// <summary>A studio project. Every project with a website gets an <c>Icon</c> and its <c>Links</c>.</summary>
 public record Project(
     string Theme, string Eyebrow, string Title, string Status, string Description,
     string[] Stack, ArtKind Art, string[]? Numbers = null, string? Symbol = null,
-    string? LinkUrl = null, string? LinkLabel = null);
+    string? Icon = null, ProjectLink[]? Links = null);
 
 public record Job(
     string Company, string? Location, string Role, string Start, string End, string Industry,
@@ -42,27 +46,55 @@ public static class SiteData
         new("lotto", "Web app · Lottery tools", "LottoJump", "Live",
             "Pick and save number sets, analyze drawings and explore historical lottery results, with subscriptions built in.",
             ["React", "Vite", "MUI", "ASP.NET Web API", "SQL Server"], ArtKind.Numbers, Numbers: ["07", "24", "51"],
-            LinkUrl: "https://lottojump.com/", LinkLabel: "Visit LottoJump"),
+            Icon: "images/projects/lottojump.png",
+            Links: [new("https://lottojump.com/", "lottojump.com")]),
         new("tech", "Web app · Interview prep", "ITechJump", "Live",
             "Search technical interview questions, take practice tests and review your scores. Includes Stripe subscriptions.",
             ["Angular 20", "C# Web API", "SQL Server", "Stripe"], ArtKind.Symbol, Symbol: "</>",
-            LinkUrl: "https://techinterviewjump.com/", LinkLabel: "Visit ITechJump"),
+            Icon: "images/projects/itechjump.png",
+            Links: [new("https://itechjump.com/", "itechjump.com")]),
+        new("vee", "Web app · Visual discovery", "VeeJump", "Live",
+            "The Amazing Image Roller: auto-scroll curated photos from around the internet, then personalize your feed once your preferences are saved.",
+            ["Angular", "PWA", "ASP.NET", "SQL Server"], ArtKind.Symbol, Symbol: "▶",
+            Icon: "images/projects/veejump.png",
+            Links: [new("https://veejump.com/", "veejump.com")]),
+        new("gogi", "Web app · Music events", "DJ Gogi Music Bingo", "Live",
+            "Music event software for DJs, venues and hosts, built for Gogi Entertainment: run live Music Bingo games and more.",
+            ["Angular", "ASP.NET", "C#", "SQL Server"], ArtKind.Symbol, Symbol: "♪",
+            Icon: "images/projects/djgogi.png",
+            Links: [new("https://gogientertainment.com/", "gogientertainment.com")]),
+        new("family", "Game · Family", "Music Bingo Family Game", "In development",
+            "A music bingo game for the whole family: listen to the songs, mark your card and call BINGO.",
+            [], ArtKind.Symbol, Symbol: "♫"),
         new("reno", "Creative tool", "RENO", "In development",
             "A workspace for writing film and comic scripts, organizing scenes and dialogue, and planning storyboard panels.",
             ["C#", ".NET", "SQL Server"], ArtKind.Frames),
-        new("sonic", "Game · Sonik Gamez", "SonicFuture", "Concept",
-            "A branching life-choice game for one or two players. Make career and money decisions and see where they take you.",
-            ["Browser game", "C#", "SQL Server"], ArtKind.Symbol, Symbol: "✦"),
+        new("gamez", "Games · Sonik Gamez", "SonikGamez", "Live",
+            "Browser games from SonikKode, including a branching life-choice game where career and money decisions shape where you end up.",
+            ["Blazor WebAssembly", "C#", "ASP.NET", "SQL Server"], ArtKind.Symbol, Symbol: "✦",
+            Icon: "images/projects/sonikgamez.png",
+            Links:
+            [
+                new("https://sonikgamez.com/", "sonikgamez.com"),
+                new("https://invest.sonikgamez.com/", "invest.sonikgamez.com"),
+                new("https://kids.sonikgamez.com/", "kids.sonikgamez.com"),
+            ]),
+        new("esp32", "Electronics · ESP32 Beginner Lab", "Sonik Illuminate", "Live",
+            "Beginner ESP32 projects you can run free in the Wokwi simulator, then build for real: from a blinking LED to a mini WLED light show and an MP3 player.",
+            ["ESP32", "C++", "PlatformIO", "Wokwi"], ArtKind.Symbol, Symbol: "⚡",
+            Icon: "images/projects/esp32lab.png",
+            Links: [new("/ESP32WLED/master.html", "sonikkode.com/ESP32WLED")]),
     ];
 
     public static readonly Job[] Jobs =
     [
-        new("CodeWind", "Independent consulting", "Owner / Senior Full Stack .NET Developer", "Jan 2026", "Present", "Independent",
+        new("Sonik Kode", "Independent consulting", "Owner / Senior Full Stack .NET Developer", "Jan 2026", "Present", "Independent",
             "Leads independent software projects end to end: requirements, application design, C# REST APIs, SQL Server databases and web front ends.",
             [
                 "LottoJump: React / Vite with MUI and Axios on an ASP.NET Web API and SQL Server backend.",
                 "ITechJump: Angular 20 interview platform with a C# Web API, SQL Server and Stripe subscriptions.",
                 "Sonik Gamez: browser game prototypes, including SonikKids animal content and SonicFuture.",
+                "Invest.SonikGamez.com: an Investments Simulator.",
                 "DJ Gogi Music Bingo for GogiEntertainment (Nov 2025 – Jan 2026).",
                 "Uses Claude, Cursor, Codex and ChatGPT for coding, debugging, design and creative assets.",
             ],
