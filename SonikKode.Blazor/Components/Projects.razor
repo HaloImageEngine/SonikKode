@@ -11,20 +11,27 @@
             {
                 <article class="card glass @p.Theme">
                     <div class="card-art" aria-hidden="true">
-                        @switch (p.Art)
+                        @if (p.ArtImage is not null)
                         {
-                            case ArtKind.Numbers:
-                                @foreach (var n in p.Numbers!)
-                                {
-                                    <span>@n</span>
-                                }
-                                break;
-                            case ArtKind.Symbol:
-                                <strong>@p.Symbol</strong>
-                                break;
-                            case ArtKind.Frames:
-                                <div class="frames"><i></i><i></i><i></i></div>
-                                break;
+                            <img class="card-portrait" src="@p.ArtImage" alt="">
+                        }
+                        else
+                        {
+                            @switch (p.Art)
+                            {
+                                case ArtKind.Numbers:
+                                    @foreach (var n in p.Numbers!)
+                                    {
+                                        <span>@n</span>
+                                    }
+                                    break;
+                                case ArtKind.Symbol:
+                                    <strong>@p.Symbol</strong>
+                                    break;
+                                case ArtKind.Frames:
+                                    <div class="frames"><i></i><i></i><i></i></div>
+                                    break;
+                            }
                         }
                         <em class="status" data-status="@p.Status">@p.Status</em>
                     </div>

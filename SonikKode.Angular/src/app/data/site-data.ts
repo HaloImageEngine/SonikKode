@@ -8,6 +8,8 @@ export interface Project {
   art: 'numbers' | 'symbol' | 'frames';
   numbers?: string[];
   symbol?: string;
+  /** Illustration shown in the card banner. */
+  artImage?: string;
   /** Site icon shown beside the title. Every project with a website gets one. */
   icon?: string;
   /** Web addresses for the project; `text` is the address shown on the card. */
@@ -54,30 +56,25 @@ export const PROJECTS: Project[] = [
     description: 'Pick and save number sets, analyze drawings and explore historical lottery results, with subscriptions built in.',
     stack: ['React', 'Vite', 'MUI', 'ASP.NET Web API', 'SQL Server'],
     art: 'numbers', numbers: ['07', '24', '51'],
+    artImage: 'images/projects/lottojump-wide.png',
     icon: 'images/projects/lottojump.png',
     links: [{ url: 'https://lottojump.com/', text: 'lottojump.com' }],
   },
   {
-    theme: 'tech', eyebrow: 'Web app · Interview prep', title: 'ITechJump', status: 'Live',
+    theme: 'tech', eyebrow: 'Web app · Interview prep', title: 'ITechJump (Mobile Only)', status: 'Live',
     description: 'Search technical interview questions, take practice tests and review your scores. Includes Stripe subscriptions.',
     stack: ['Angular 20', 'C# Web API', 'SQL Server', 'Stripe'],
     art: 'symbol', symbol: '</>',
+    artImage: 'images/projects/itechjump-wide.png',
     icon: 'images/projects/itechjump.png',
     links: [{ url: 'https://itechjump.com/', text: 'itechjump.com' }],
-  },
-  {
-    theme: 'vee', eyebrow: 'Web app · Visual discovery', title: 'VeeJump', status: 'Live',
-    description: 'The Amazing Image Roller: auto-scroll curated photos from around the internet, then personalize your feed once your preferences are saved.',
-    stack: ['Angular', 'PWA', 'ASP.NET', 'SQL Server'],
-    art: 'symbol', symbol: '▶',
-    icon: 'images/projects/veejump.png',
-    links: [{ url: 'https://veejump.com/', text: 'veejump.com' }],
   },
   {
     theme: 'gogi', eyebrow: 'Web app · Music events', title: 'DJ Gogi Music Bingo', status: 'Live',
     description: 'Music event software for DJs, venues and hosts, built for Gogi Entertainment: run live Music Bingo games and more.',
     stack: ['Angular', 'ASP.NET', 'C#', 'SQL Server'],
     art: 'symbol', symbol: '♪',
+    artImage: 'images/projects/djgogi-portrait.png',
     icon: 'images/projects/djgogi.png',
     links: [{ url: 'https://gogientertainment.com/', text: 'gogientertainment.com' }],
   },
@@ -86,18 +83,23 @@ export const PROJECTS: Project[] = [
     description: 'A music bingo game for the whole family: listen to the songs, mark your card and call BINGO.',
     stack: [],
     art: 'symbol', symbol: '♫',
+    artImage: 'images/projects/family-music-bingo-wide.png',
+    icon: 'images/projects/family-music-bingo.png',
+    links: [{ url: 'https://f2mb.gogientertainment.com/', text: 'f2mb.gogientertainment.com' }],
   },
   {
     theme: 'reno', eyebrow: 'Creative tool', title: 'RENO', status: 'In development',
     description: 'A workspace for writing film and comic scripts, organizing scenes and dialogue, and planning storyboard panels.',
     stack: ['C#', '.NET', 'SQL Server'],
     art: 'frames',
+    artImage: 'images/projects/reno.jpg',
   },
   {
     theme: 'gamez', eyebrow: 'Games · Sonik Gamez', title: 'SonikGamez', status: 'Live',
     description: 'Browser games from SonikKode, including a branching life-choice game where career and money decisions shape where you end up.',
     stack: ['Blazor WebAssembly', 'C#', 'ASP.NET', 'SQL Server'],
     art: 'symbol', symbol: '✦',
+    artImage: 'images/projects/sonikgamez-dragon.webp',
     icon: 'images/projects/sonikgamez.png',
     links: [
       { url: 'https://sonikgamez.com/', text: 'sonikgamez.com' },
@@ -106,11 +108,21 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    theme: 'esp32', eyebrow: 'Electronics · ESP32 Beginner Lab', title: 'Sonik Illuminate', status: 'Live',
+    theme: 'vee', eyebrow: 'Web app · Visual discovery', title: 'VeeJump', status: 'Live',
+    description: 'The Amazing Image Roller: auto-scroll curated photos from around the internet, then personalize your feed once your preferences are saved.',
+    stack: ['Angular', 'PWA', 'ASP.NET', 'SQL Server'],
+    art: 'symbol', symbol: '▶',
+    artImage: 'images/projects/veejump-banner.png',
+    icon: 'images/projects/veejump.png',
+    links: [{ url: 'https://veejump.com/', text: 'veejump.com' }],
+  },
+  {
+    theme: 'esp32', eyebrow: 'Electronics · ESP32 Beginner Lab', title: 'Illuminik', status: 'Live',
     description: 'Beginner ESP32 projects you can run free in the Wokwi simulator, then build for real: from a blinking LED to a mini WLED light show and an MP3 player.',
     stack: ['ESP32', 'C++', 'PlatformIO', 'Wokwi'],
     art: 'symbol', symbol: '⚡',
-    icon: 'images/projects/esp32lab.png',
+    artImage: 'images/projects/illuminik-wide.png',
+    icon: 'images/projects/illuminik.png',
     links: [{ url: '/ESP32WLED/master.html', text: 'sonikkode.com/ESP32WLED' }],
   },
 ];

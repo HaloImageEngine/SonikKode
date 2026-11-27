@@ -14,10 +14,14 @@ import { PROJECTS } from '../data/site-data';
           @for (p of projects; track p.title) {
             <article class="card glass" [class]="p.theme">
               <div class="card-art" aria-hidden="true">
-                @switch (p.art) {
-                  @case ('numbers') { @for (n of p.numbers; track n) { <span>{{ n }}</span> } }
-                  @case ('symbol') { <strong>{{ p.symbol }}</strong> }
-                  @case ('frames') { <div class="frames"><i></i><i></i><i></i></div> }
+                @if (p.artImage) {
+                  <img class="card-portrait" [src]="p.artImage" alt="">
+                } @else {
+                  @switch (p.art) {
+                    @case ('numbers') { @for (n of p.numbers; track n) { <span>{{ n }}</span> } }
+                    @case ('symbol') { <strong>{{ p.symbol }}</strong> }
+                    @case ('frames') { <div class="frames"><i></i><i></i><i></i></div> }
+                  }
                 }
                 <em class="status" [attr.data-status]="p.status">{{ p.status }}</em>
               </div>
