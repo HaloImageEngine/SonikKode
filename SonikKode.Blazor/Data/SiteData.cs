@@ -130,7 +130,7 @@ public static class SiteData
                 "Designed and supported SQL databases with Entity Framework and LINQ.",
                 "Front-end work in Telerik Kendo, jQuery, Vue, Angular 14 and TypeScript.",
             ],
-            [".NET 4.7", "MVC5", "WCF", "EF6", "Kendo UI", "Vue", "Angular"]),
+            [".NET 4.8", "MVC5", "WCF", "REST API", "WSDL/SOAP", "EF6", "Kendo UI", "Vue", "SQL Server"]),
         new("DynCorp International", "Fort Worth, TX", "Senior .NET C# Developer / Application Specialist", "May 2016", "Oct 2017", "Aerospace",
             "Supported custom aircraft-parts ordering systems for supply chain, aircraft maintenance and logistics.",
             [

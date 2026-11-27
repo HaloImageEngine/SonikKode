@@ -165,7 +165,7 @@ export const JOBS: Job[] = [
       'Designed and supported SQL databases with Entity Framework and LINQ.',
       'Front-end work in Telerik Kendo, jQuery, Vue, Angular 14 and TypeScript.',
     ],
-    stack: ['.NET 4.7', 'MVC5', 'WCF', 'EF6', 'Kendo UI', 'Vue', 'Angular'],
+    stack: ['.NET 4.8', 'MVC5', 'WCF', 'REST API', 'WSDL/SOAP', 'EF6', 'Kendo UI', 'Vue', 'SQL Server'],
   },
   {
     company: 'DynCorp International', location: 'Fort Worth, TX', role: 'Senior .NET C# Developer / Application Specialist',
