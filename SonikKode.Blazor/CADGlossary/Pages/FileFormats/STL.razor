@@ -1,0 +1,20 @@
+@page "/CADGlossary/file-formats/stl"
+
+<TermPage Slug="file-formats/stl">
+    <Overview>
+        <p>STL describes only a surface of triangles. It is universally supported by slicers, but curves become facets and there are no units, colors or names.</p>
+        <p>Export resolution controls how many triangles approximate a curve.</p>
+    </Overview>
+    <KeyPoints>
+        <li>Binary STL is smaller than ASCII.</li>
+        <li>Refinement: Low, Medium, High in Fusion.</li>
+        <li>Confirm size after import.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Export a cylinder at Low and High refinement.</li>
+        <li>Compare facets in the slicer.</li>
+        <li>Check file sizes.</li>
+    </Practice>
+    <Mistake>Keeping only the STL and losing the editable source.</Mistake>
+    <Challenge>Find the coarsest setting that still prints smooth.</Challenge>
+</TermPage>

@@ -1,0 +1,23 @@
+@page "/CADGlossary/fusion/base-feature"
+
+<TermPage Slug="fusion/base-feature">
+    <Overview>
+        <p>A base feature is a container in the timeline for geometry that has no recorded recipe, such as imported solids or direct edits. Parametric steps before and after it still work.</p>
+        <p>Create one with Create then Create Base Feature, and press Finish Base Feature when done.</p>
+    </Overview>
+    <InTheInterface>
+        <p>The ball beside the box stands in for an imported shape. It was added inside a <b>base feature</b>, so the last timeline icon holds the finished body and no sketch or extrude steps that made it.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Used for imports and scripted geometry.</li>
+        <li>Edits inside it are direct.</li>
+        <li>It keeps the rest of the timeline intact.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Create a base feature.</li>
+        <li>Insert or draw geometry while it is active.</li>
+        <li>Finish it and add a parametric fillet afterward.</li>
+    </Practice>
+    <Mistake>Forgetting to finish the base feature, then wondering why tools are missing.</Mistake>
+    <Challenge>Bring a mesh-converted solid into a parametric design.</Challenge>
+</TermPage>

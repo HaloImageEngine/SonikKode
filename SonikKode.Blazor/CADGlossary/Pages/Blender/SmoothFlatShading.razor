@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/smooth-flat-shading"
+
+<TermPage Slug="blender/smooth-flat-shading">
+    <Overview>
+        <p>Shading changes how light is calculated across faces. Flat shading uses one direction per face; smooth shading blends between them to fake a curve. The silhouette and the printed result stay faceted.</p>
+        <p>Shade Auto Smooth keeps sharp corners crisp while smoothing gentle ones.</p>
+    </Overview>
+    <InTheInterface>
+        <p>Two identical spheres: the left one flat shaded, the right one smooth.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Right-click an object for Shade Smooth or Shade Flat.</li>
+        <li>It adds no geometry.</li>
+        <li>For a smoother print, subdivide instead.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Add two UV spheres.</li>
+        <li>Shade one smooth.</li>
+        <li>Compare their outlines closely.</li>
+    </Practice>
+    <Mistake>Expecting Shade Smooth to remove facets from an STL.</Mistake>
+    <Challenge>Use Auto Smooth on a cylinder.</Challenge>
+</TermPage>

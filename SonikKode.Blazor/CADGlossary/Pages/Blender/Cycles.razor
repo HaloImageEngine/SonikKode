@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/cycles"
+
+<TermPage Slug="blender/cycles">
+    <Overview>
+        <p>Cycles traces many light paths per pixel, producing natural soft shadows, bounced color, reflections and refraction. It costs more time and starts noisy until enough samples accumulate.</p>
+        <p>A supported GPU speeds it greatly: enable it in Preferences under System.</p>
+    </Overview>
+    <InTheInterface>
+        <p>The same brass cube using Cycles, with sampling settings in the Render tab.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Samples versus noise.</li>
+        <li>Denoising cleans results.</li>
+        <li>Set Device to GPU Compute when available.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Switch the engine to Cycles.</li>
+        <li>Set 64 samples with denoise.</li>
+        <li>Compare render time with EEVEE.</li>
+    </Practice>
+    <Mistake>Rendering thousands of samples that denoising made unnecessary.</Mistake>
+    <Challenge>Render frosted glass around a light.</Challenge>
+</TermPage>

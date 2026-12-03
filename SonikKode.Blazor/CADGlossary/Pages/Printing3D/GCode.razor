@@ -1,0 +1,20 @@
+@page "/CADGlossary/3d-printing/g-code"
+
+<TermPage Slug="3d-printing/g-code">
+    <Overview>
+        <p>G-code is plain text, one command per line: move here, heat to this temperature, extrude this much. G commands are mainly motion; M commands control machine functions.</p>
+        <p>It is specific to a machine, so re-slice rather than reuse it on another printer.</p>
+    </Overview>
+    <KeyPoints>
+        <li>G28 homes; G1 moves while extruding.</li>
+        <li>M104 and M109 set nozzle temperature.</li>
+        <li>F is feed rate, E is filament length.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Export G-code from a slicer.</li>
+        <li>Open it in a text editor.</li>
+        <li>Find the first G28 and G1 lines.</li>
+    </Practice>
+    <Mistake>Running a file sliced for a different printer.</Mistake>
+    <Challenge>Use the visualiser here to trace a few commands by hand.</Challenge>
+</TermPage>

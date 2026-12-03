@@ -1,0 +1,20 @@
+@page "/CADGlossary/electronics/hub75"
+
+<TermPage Slug="electronics/hub75">
+    <Overview>
+        <p>HUB75 is the 16-pin ribbon interface used by most RGB LED matrix panels. Data for two halves of the panel is shifted in serially while address lines select rows, which the controller must refresh continuously.</p>
+        <p>Panels chain from output to the next input. Power is separate: 5 V with thick wires sized for several amps per panel.</p>
+    </Overview>
+    <KeyPoints>
+        <li>R1 G1 B1 and R2 G2 B2 carry color.</li>
+        <li>A B C D (and E on 64-row panels) select rows.</li>
+        <li>CLK, LAT and OE time the update.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Find the arrows marking input and output on the panel.</li>
+        <li>Match the ribbon orientation.</li>
+        <li>Wire power first, with the supply off.</li>
+    </Practice>
+    <Mistake>Powering a panel from the microcontroller board.</Mistake>
+    <Challenge>Estimate the supply current for four panels at 4 A each.</Challenge>
+</TermPage>

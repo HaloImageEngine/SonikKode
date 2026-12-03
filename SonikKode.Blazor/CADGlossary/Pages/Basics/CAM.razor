@@ -1,0 +1,20 @@
+@page "/CADGlossary/basics/cam"
+
+<TermPage Slug="basics/cam">
+    <Overview>
+        <p>CAM takes the finished geometry and plans how a machine will make it. You choose a stock block, cutting tools, speeds, feeds and the order of operations; the software produces toolpaths and then posts them as G-code for a particular machine.</p>
+        <p>A 3D printing slicer is a close cousin of CAM: it also turns geometry into machine moves, but adds material instead of cutting it away.</p>
+    </Overview>
+    <KeyPoints>
+        <li>Setup defines the stock and the zero point.</li>
+        <li>Toolpaths are the routes the cutter follows: face, pocket, contour, drill.</li>
+        <li>A post processor translates toolpaths into the dialect your machine reads.</li>
+    </KeyPoints>
+    <Practice>
+        <li>In Fusion, switch the workspace menu to Manufacture.</li>
+        <li>Create a Setup and define the stock around your part.</li>
+        <li>Add a 2D contour, then use Simulate to watch the cutter before any real machine runs.</li>
+    </Practice>
+    <Mistake>Skipping simulation. A wrong zero point can drive a tool into the vise.</Mistake>
+    <Challenge>Compare a CAM simulation with a slicer layer preview and list what is similar.</Challenge>
+</TermPage>

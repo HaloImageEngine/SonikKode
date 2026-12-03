@@ -1,0 +1,142 @@
+@* The layout every term page shares. The page itself supplies the lesson text. *@
+
+<PageTitle>@term.Name · CAD Training</PageTitle>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+    <a href="@Catalog.Root">Home</a> › <a href="@Catalog.Url(category.Slug)">@category.Name</a> › <span>@term.Name</span>
+</nav>
+
+<article class="term">
+    <h1>@term.Name</h1>
+    <p class="definition">@term.Definition</p>
+    @if (term.Example is not null)
+    {
+        <p class="example"><strong>From your projects:</strong> @term.Example</p>
+    }
+
+    <section>
+        <h2>The idea</h2>
+        @Overview
+    </section>
+
+    <section>
+        <h2>See it move</h2>
+        <cad-visual scene="@term.Slug"></cad-visual>
+    </section>
+
+    @if (term.Shots.Length > 0)
+    {
+        <section>
+            <h2>In the @category.Name interface</h2>
+            @InTheInterface
+            <p class="hint">Real @screenshotSource screenshots. Click one to open it full size.</p>
+            <div class="shots">
+                @foreach (var shot in term.Shots)
+                {
+                    <figure class="@(shot == term.Shots[0] ? "wide" : "")">
+                        <a href="@shot.Path" target="_blank" data-enhance-nav="false">
+                            <img src="@shot.Path" alt="@($"{shot.Caption} while demonstrating {term.Name}")" loading="lazy" />
+                        </a>
+                        <figcaption>@shot.Caption</figcaption>
+                    </figure>
+                }
+            </div>
+        </section>
+    }
+
+    @if (term.Video is not null)
+    {
+        <section>
+            <h2>Video demonstration</h2>
+            <video src="CADGlossary/videos/@(term.Video).mp4" poster="CADGlossary/videos/@(term.Video).png" controls loop muted playsinline preload="none"></video>
+            <p class="hint">A short silent clip rendered in Blender.</p>
+        </section>
+    }
+
+    <div class="columns">
+        <section class="card">
+            <h2>Key points</h2>
+            <ul>@KeyPoints</ul>
+        </section>
+        <section class="card">
+            <h2>Practice, step by step</h2>
+            <ol>@Practice</ol>
+        </section>
+    </div>
+
+    <section class="card warn">
+        <h2>Common mistake</h2>
+        <p>@Mistake</p>
+    </section>
+
+    <section class="card goal">
+        <h2>Your challenge</h2>
+        <p>@Challenge</p>
+    </section>
+
+    <section>
+        <h2>Keep learning</h2>
+        <ul class="chips">
+            @foreach (var slug in term.Related)
+            {
+                var related = Catalog.GetTerm(slug);
+                <li><a href="@Catalog.Url(related.Slug)" title="@related.Definition">@related.Name</a></li>
+            }
+        </ul>
+        <p>
+            <a href="https://www.youtube.com/results?search_query=@Uri.EscapeDataString(term.VideoSearch)" target="_blank" rel="noopener">▶ Search YouTube for “@term.VideoSearch”</a>
+            @if (term.CategorySlug == "blender")
+            {
+                <br />
+                <a href="https://docs.blender.org/manual/en/latest/search.html?q=@Uri.EscapeDataString(searchName)" target="_blank" rel="noopener">📘 Search the Blender manual</a>
+            }
+        </p>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next term">
+        @if (previous is not null)
+        {
+            <a href="@Catalog.Url(previous.Slug)">← @previous.Name</a>
+        }
+        else
+        {
+            <span></span>
+        }
+        @if (next is not null)
+        {
+            <a href="@Catalog.Url(next.Slug)">@next.Name →</a>
+        }
+    </nav>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public string Slug { get; set; } = "";
+    [Parameter] public RenderFragment? Overview { get; set; }
+    [Parameter] public RenderFragment? InTheInterface { get; set; }
+    [Parameter] public RenderFragment? KeyPoints { get; set; }
+    [Parameter] public RenderFragment? Practice { get; set; }
+    [Parameter] public RenderFragment? Mistake { get; set; }
+    [Parameter] public RenderFragment? Challenge { get; set; }
+
+    private Term term = default!;
+    private Category category = default!;
+    private Term? previous, next;
+    private string searchName = "";
+    private string screenshotSource = "";
+
+    protected override void OnParametersSet()
+    {
+        term = Catalog.GetTerm(Slug);
+        category = Catalog.GetCategory(term.CategorySlug);
+
+        // The full program name shown in the line above the screenshots.
+        screenshotSource = term.CategorySlug == "fusion" ? "Autodesk Fusion" : "Blender 5.3";
+
+        var siblings = Catalog.InCategory(term.CategorySlug);
+        var index = siblings.IndexOf(term);
+        previous = index > 0 ? siblings[index - 1] : null;
+        next = index < siblings.Count - 1 ? siblings[index + 1] : null;
+
+        searchName = term.Name.Split('(')[0].Trim();
+    }
+}

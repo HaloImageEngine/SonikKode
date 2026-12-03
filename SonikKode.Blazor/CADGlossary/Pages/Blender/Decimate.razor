@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/decimate"
+
+<TermPage Slug="blender/decimate">
+    <Overview>
+        <p>Decimate lowers face count while trying to keep the shape, useful for heavy scans, slow files and slicers that struggle with huge meshes.</p>
+        <p>Collapse mode uses a ratio: 0.25 keeps about a quarter of the faces.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A dense sphere reduced by a Decimate modifier, showing large triangles.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Collapse, Un-Subdivide and Planar modes.</li>
+        <li>Watch the face count readout.</li>
+        <li>Compare silhouettes before applying.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Add a dense sphere.</li>
+        <li>Add Decimate, ratio 0.1.</li>
+        <li>Try Planar mode on a boxy model.</li>
+    </Practice>
+    <Mistake>Decimating so far that flat faces and holes distort.</Mistake>
+    <Challenge>Reduce a scan to under 100,000 faces without visible loss.</Challenge>
+</TermPage>

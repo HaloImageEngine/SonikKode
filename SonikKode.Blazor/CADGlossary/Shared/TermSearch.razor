@@ -1,0 +1,47 @@
+@* Search box. Results update on every keystroke,
+   and Enter or Go opens the best match's page directly. *@
+@inject NavigationManager Nav
+
+<form class="search-form" method="get" action="CADGlossary/search" role="search" @onsubmit="Go">
+    <input class="search" type="search" name="q" autocomplete="off"
+           placeholder="Search a term or a word in a definition, then press Enter..."
+           aria-label="Search the glossary" @bind="query" @bind:event="oninput" />
+    <button class="go" type="submit">Go</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(query))
+{
+    var results = Catalog.Search(query).ToList();
+    @if (results.Count == 0)
+    {
+        <p class="hint">No term matches “@query”.</p>
+    }
+    else
+    {
+        <p class="hint">@results.Count of @Catalog.Terms.Count terms · press Enter to open <strong>@results[0].Name</strong></p>
+        <ul class="results">
+            @foreach (var term in results.Take(30))
+            {
+                <li @key="term.Slug" class="@(term == results[0] ? "best" : null)">
+                    <a href="@Catalog.Url(term.Slug)"><strong>@term.Name</strong></a>
+                    <span class="tag">@Catalog.GetCategory(term.CategorySlug).Name</span>
+                    <div>@term.Definition</div>
+                </li>
+            }
+        </ul>
+    }
+}
+
+@code {
+    [Parameter] public string? Initial { get; set; }
+
+    private string query = "";
+
+    protected override void OnInitialized() => query = Initial ?? "";
+
+    private void Go()
+    {
+        var best = Catalog.BestMatch(query);
+        if (best is not null) Nav.NavigateTo(Catalog.Url(best.Slug));
+    }
+}

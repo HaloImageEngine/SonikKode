@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics tools and parts list - 4 x 64x64 LED panels with ESP32</title>
+<style>
+  :root { --bg:#0b0d12; --card:#141922; --text:#fff; --muted:#b8c4d6; --accent:#3b9eff; --line:#25304a; --p1:#3ddc84; --p2:#f2c200; --p3:#9aa7bd; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1100px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.15rem; margin:30px 0 4px; }
+  .sub, .meta { color:var(--muted); margin:0 0 14px; }
+  .note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  tr:last-child td { border-bottom:none; }
+  td.num { white-space:nowrap; font-variant-numeric:tabular-nums; text-align:right; }
+  th.num { text-align:right; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .tag { font-size:.72rem; padding:1px 7px; border-radius:99px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+  .tag.v { color:#9be3b5; border-color:#2f6b49; } .tag.s { color:#9cc7ff; border-color:#2c4f80; }
+  .why { color:var(--muted); font-size:.88rem; }
+  .p1 h2 { color:var(--p1); } .p2 h2 { color:var(--p2); } .p3 h2 { color:var(--p3); }
+  .totals { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+  .totals div { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; }
+  .totals b { display:block; font-size:1.15rem; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:30px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Electronics tools and parts: 4 &times; 64&times;64 LED panels with an ESP32</h1>
+  <p class="sub">Built from the video &ldquo;Starting Electronics in 2026? Here's What you Actually Need!&rdquo; plus what your panel project needs &middot; compiled November 28, 2026</p>
+
+  <div class="note">
+    <strong>About the prices.</strong> Amazon blocks automated readers, so these are price ranges, not live Amazon prices. The tag on each row says where the number came from:
+    <span class="tag v">video</span> the video's creator, <span class="tag s">review</span> a review site, <span class="tag">estimate</span> my estimate for a typical Amazon listing.
+    Click &ldquo;Search&rdquo; for the live price. <strong>Returns:</strong> Amazon's usual return window is about 30 days, but check each listing, since some third-party sellers and some electronics have shorter or different terms.
+  </div>
+  <div class="note">
+    <strong>Your project:</strong> four Waveshare 64&times;64 HUB75 panels chained into one 256&times;64 display, driven by an ESP32 (from your <code>D:\01ESP32WLED\djgogi-sim</code> project).
+    Each panel is rated 5 V / 4 A, so four panels can draw up to about 16 A at full white. The 5 V 10 A supply in your 16&times;16 starter plan is not enough for all four.
+    Tick the boxes as you order; the totals update.
+  </div>
+
+  <div class="totals" id="totals"></div>
+
+  <div class="p1">
+  <h2>Priority 1: buy first</h2>
+  <p class="meta">You can't build or debug the panels safely without these.</p>
+  <table><thead><tr><th></th><th>Item</th><th>Why / what to look for</th><th>Price source</th><th class="num">Est. price</th><th></th></tr></thead><tbody id="t1"></tbody></table>
+  </div>
+
+  <div class="p2">
+  <h2>Priority 2: buy soon</h2>
+  <p class="meta">Makes the work easier or lets you move from breadboard to permanent builds.</p>
+  <table><thead><tr><th></th><th>Item</th><th>Why / what to look for</th><th>Price source</th><th class="num">Est. price</th><th></th></tr></thead><tbody id="t2"></tbody></table>
+  </div>
+
+  <div class="p3">
+  <h2>Priority 3: later, only if you need it</h2>
+  <p class="meta">The video itself says you can learn without these. Buy them only when a problem calls for them.</p>
+  <table><thead><tr><th></th><th>Item</th><th>Why / what to look for</th><th>Price source</th><th class="num">Est. price</th><th></th></tr></thead><tbody id="t3"></tbody></table>
+  </div>
+
+  <h2>Skip these</h2>
+  <ul>
+    <li><strong>The cheapest yellow multimeters.</strong> The video warns they are less accurate and lack the internal fuses that protect you.</li>
+    <li><strong>A huge thousands-of-pieces component kit.</strong> A smaller kit with useful parts is better value.</li>
+    <li><strong>Mini or half-size breadboards.</strong> The video recommends a good-quality full-size one.</li>
+    <li><strong>Altium Student Lab.</strong> That was a sponsor segment, not a tool you need yet.</li>
+  </ul>
+
+  <footer>
+    Safety: 5 V at 16 A is a lot of current. Fuse each supply, use thick wire (16 AWG or heavier) and keep power joints short and tight. Two details I couldn't confirm: which ESP32-to-HUB75 adapter board suits four chained panels, and an exact wire gauge. Check the panel maker's wiki before you wire.
+  </footer>
+</main>
+
+<script>
+// [priority, item, why, source (v/s/e), low, high, amazon search words]
+const items = [
+ [1,"Digital multimeter (e.g. AstroAI DM6000AR, or Fluke 101 if you want a name brand)","The video says never skip this one. Voltage, current, continuity. Needs a real fuse inside; avoid the cheapest yellow ones.","s",30,70,"AstroAI DM6000AR multimeter"],
+ [1,"Temperature-controlled soldering station (Hakko FX-888DX) with a chisel tip","Buy once. The Pinecil V2 (about $26-40, plus a USB-C PD charger) is the budget alternative.","s",120,125,"Hakko FX-888DX soldering station"],
+ [1,"Solder, 0.8 mm flux-core (63/37 leaded is easiest; lead-free is fine)","0.8-1 mm; thicker is harder to control. Flux-core is what you want.","e",12,18,"63/37 rosin core solder 0.8mm"],
+ [1,"Flux paste or flux pen","Fixes poor joints and helps with large connectors and old parts.","e",7,12,"soldering flux paste"],
+ [1,"Flush cutters","Clean cuts on resistor leads, wire and header pins.","e",8,15,"flush cutters electronics"],
+ [1,"Self-adjusting wire stripper","Works on many wire sizes without damaging the copper.","e",10,18,"self adjusting wire stripper"],
+ [1,"Helping hands with magnifier","Holds the board while you use both hands. The video says a basic one is fine to start.","e",10,18,"helping hands soldering magnifier"],
+ [1,"Heat-resistant silicone work mat","The video's creator paid under $10 for one with compartments and magnetic sections.","v",8,12,"silicone soldering mat magnetic"],
+ [1,"Desoldering pump and solder wick","For mistakes and solder bridges. The video keeps both on the bench.","e",8,14,"desoldering pump and solder wick"],
+ [1,"Tweezers set","Small parts, tiny screws, tight spots.","e",6,10,"ESD tweezers set"],
+ [1,"Precision screwdriver set","Terminal blocks, boards, enclosures.","e",10,16,"precision screwdriver set electronics"],
+ [1,"4 &times; Waveshare 64&times;64 HUB75 panels","From your own panel research: a bare Waveshare panel runs about $26-32 direct. Much over $40 each is reseller markup. Check the pitch (P2 / P2.5 / P3) for size.","s",104,160,"Waveshare RGB matrix 64x64 panel HUB75"],
+ [1,"5 V power supply, 40 A (about 200 W), with screw terminals","Panels are 5 V / 4 A each, up to about 16 A for four. A 5 V 10 A supply is too small. Alternatively four separate 5 V 4 A supplies. This sizing is my inference from the panel ratings.","e",25,40,"5V 40A power supply 200W LED"],
+ [1,"Inline fuses and fuse holders (or a small fuse block)","Protects the wiring if a panel shorts. Size the fuse to the wire.","e",8,15,"inline fuse holder blade fuse kit"],
+ [1,"16 AWG stranded silicone wire, red and black","Heavy power wiring from the supply to the panels.","e",12,20,"16 AWG silicone wire red black"],
+ [1,"Wire ferrules and crimper kit, plus lever connectors (Wago)","Clean, tight joints at the power supply's screw terminals.","e",20,35,"wire ferrule crimping tool kit"],
+ [1,"ESP32 dev boards, 3-pack (e.g. ELEGOO ESP-32, USB-C)","Your starter plan already picks these: one for WLED, one for your own code, one spare.","s",15,20,"ELEGOO ESP-32 dev board 3 pack USB-C"],
+ [1,"HUB75 ESP32 adapter board (if one is sold for your panels)","Connects the ESP32 to the panel's 16-pin input without a rat's nest of jumpers. I couldn't confirm which board suits four chained panels; confirm the pinout first.","e",10,25,"ESP32 HUB75 matrix panel adapter board"],
+ [1,"USB-C data cable","Must carry data. Many cheap cables only charge.","s",0,8,"USB-C data cable"],
+
+ [2,"Full-size breadboard and jumper wire kit (male/female mix)","The video: full size, good quality, and a kit with all three jumper types. Your 16&times;16 starter plan lists this too.","s",15,25,"breadboard jumper wire kit full size"],
+ [2,"Adjustable bench power supply, 30 V, with current limit and display","Current limiting protects parts while you debug. The video's creator paid about $40 for a 30 V 10 A one.","v",40,70,"adjustable DC bench power supply 30V 10A"],
+ [2,"Component kit with a useful variety (not thousands of pieces)","Resistors, capacitors (including a 1000 uF), diodes, LEDs.","e",15,25,"electronics component kit resistors capacitors"],
+ [2,"Perf board assortment (0.1 inch grid)","For turning a working breadboard circuit into a permanent one, before you design a PCB.","e",8,12,"perf board prototype PCB assortment"],
+ [2,"Storage organizer (compartment box)","Saves time finding parts. If your P1S arrives, you can print your own.","e",10,15,"small parts organizer compartment box"],
+
+ [3,"Handheld or kit oscilloscope (e.g. DSO138)","See signals (clocks, PWM) over time. The video's creator says about $20; you don't need it on day one.","v",20,35,"DSO138 oscilloscope kit"],
+ [3,"Multi-function component tester","Identifies unknown parts and pin order. The video says it's not essential.","e",12,20,"component tester transistor LCR"],
+ [3,"DDS signal generator","The video shows a $30-35 kit and a $5 basic one. Only for audio and analog experiments.","v",5,35,"DDS function signal generator"]
+];
+
+const SRC = {v:["video","v"], s:["review","s"], e:["estimate",""]};
+const amazon = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
+const fmt = (a,b) => a===b ? "$"+a : "$"+a+"-"+b;
+
+items.forEach((it,i) => {
+  const [p,name,why,src,lo,hi,q] = it;
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input type="checkbox" data-i="${i}" checked></td>
+    <td><strong>${name}</strong></td><td class="why">${why}</td>
+    <td><span class="tag ${SRC[src][1]}">${SRC[src][0]}</span></td>
+    <td class="num">${fmt(lo,hi)}</td>
+    <td><a href="${amazon(q)}" target="_blank" rel="noopener">Search</a></td>`;
+  document.getElementById("t"+p).appendChild(tr);
+});
+
+function totals() {
+  const sums = {1:[0,0],2:[0,0],3:[0,0]};
+  document.querySelectorAll("input[data-i]").forEach(cb => {
+    if (!cb.checked) return;
+    const it = items[+cb.dataset.i];
+    sums[it[0]][0] += it[4]; sums[it[0]][1] += it[5];
+  });
+  const all = [0,1,2].map(k => [1,2,3].reduce((s,p) => s + sums[p][k], 0));
+  const box = (label,s) => `<div>${label}<b>${fmt(s[0],s[1])}</b></div>`;
+  document.getElementById("totals").innerHTML =
+    box("Priority 1 (checked)", sums[1]) + box("Priority 2 (checked)", sums[2]) +
+    box("Priority 3 (checked)", sums[3]) + box("Everything checked", [all[0], all[1]]);
+}
+document.addEventListener("change", e => { if (e.target.matches("input[data-i]")) totals(); });
+// priority 2 and 3 start unchecked, so the first total is "what to buy first"
+document.querySelectorAll("#t2 input, #t3 input").forEach(cb => cb.checked = false);
+totals();
+</script>
+</body>
+</html>

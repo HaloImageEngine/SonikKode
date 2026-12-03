@@ -118,12 +118,15 @@ export const PROJECTS: Project[] = [
   },
   {
     theme: 'esp32', eyebrow: 'Electronics · ESP32 Beginner Lab', title: 'Illuminik', status: 'Live',
-    description: 'Beginner ESP32 projects you can run free in the Wokwi simulator, then build for real: from a blinking LED to a mini WLED light show and an MP3 player.',
+    description: 'Learn ESP32 electronics from your first blinking LED to a mini WLED light show and an MP3 player. Try each project free in the Wokwi simulator, then build it for real. Blender and Fusion 360 CAD skills are used with Bambu printers to create the lighting structures.',
     stack: ['ESP32', 'C++', 'PlatformIO', 'Wokwi'],
     art: 'symbol', symbol: '⚡',
     artImage: 'images/projects/illuminik-wide.png',
     icon: 'images/projects/illuminik.png',
-    links: [{ url: '/ESP32WLED/master.html', text: 'sonikkode.com/ESP32WLED' }],
+    links: [
+      { url: '/ESP32WLED/master.html', text: 'sonikkode.com/ESP32WLED' },
+      { url: '#', text: 'CAD & 3D printing (coming soon)' }, // TODO: placeholder, replace '#' with the real address
+    ],
   },
 ];
 

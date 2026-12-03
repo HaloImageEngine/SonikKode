@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/solidify"
+
+<TermPage Slug="blender/solidify">
+    <Overview>
+        <p>Solidify extrudes a surface along its normals to create real thickness, the quick way to turn a thin shell into something printable.</p>
+        <p>Offset chooses whether thickness grows inward, outward or both; Even Thickness keeps corners honest.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A cut-open dome shell with a Solidify modifier giving its rim visible thickness.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Normals must be consistent.</li>
+        <li>Use at least 0.8 mm walls for FDM, usually more.</li>
+        <li>Apply scale first.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Delete half a sphere.</li>
+        <li>Add Solidify and set thickness.</li>
+        <li>Enable Even Thickness and inspect the rim.</li>
+    </Practice>
+    <Mistake>Thickness in the wrong units, far too thin to print.</Mistake>
+    <Challenge>Make a bowl with 1.6 mm walls.</Challenge>
+</TermPage>

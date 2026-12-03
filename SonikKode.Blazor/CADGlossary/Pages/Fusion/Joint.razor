@@ -1,0 +1,23 @@
+@page "/CADGlossary/fusion/joint"
+
+<TermPage Slug="fusion/joint">
+    <Overview>
+        <p>A joint snaps a point on one component to a point on another and states what motion remains: Rigid, Revolute, Slider, Cylindrical, Pin-slot, Planar or Ball.</p>
+        <p>Joint limits keep motion realistic, and you can drive or animate joints to test the mechanism.</p>
+    </Overview>
+    <InTheInterface>
+        <p><b>Assemble ▸ Joint</b> opens this dialog. Pick a snap point on the first component, then one on the second, and choose how they may move on the <b>Motion</b> tab. The demo lid uses a <b>Revolute</b> joint as its hinge.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Press J.</li>
+        <li>Select the moving component's point first.</li>
+        <li>As-built Joint is for parts already in position.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Make two components.</li>
+        <li>Press J and click matching hole centers.</li>
+        <li>Choose Revolute, then set limits of 0 to 90 degrees.</li>
+    </Practice>
+    <Mistake>Using Move instead of joints, so parts drift when designs change.</Mistake>
+    <Challenge>Build a lid that opens on a hinge and stops at 110 degrees.</Challenge>
+</TermPage>

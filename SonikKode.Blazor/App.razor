@@ -1,11 +1,10 @@
-<a class="skip" href="#main">Skip to content</a>
-<span id="top"></span>
-<SiteHeader />
-<main id="main">
-    <Hero />
-    <Projects />
-    <Founder />
-    <Experience />
-    <Skills />
-</main>
-<SiteFooter />
+@* "/" is the studio site (Components/Home.razor); "/CADGlossary/..." is the CAD glossary. Unknown addresses show the studio site. *@
+<Router AppAssembly="typeof(App).Assembly" NotFoundPage="typeof(Home)">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" />
+        @if (routeData.PageType != typeof(Home))
+        {
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        }
+    </Found>
+</Router>

@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/geometry-nodes"
+
+<TermPage Slug="blender/geometry-nodes">
+    <Overview>
+        <p>Geometry Nodes describe a shape as a recipe of connected boxes. Change an input and thousands of instances or a whole parametric part rebuild instantly.</p>
+        <p>A node group is attached to an object as a modifier, and chosen inputs appear as sliders.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A node tree below the viewport: Group Input, Subdivision Surface, Transform Geometry, Group Output.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Data flows left to right.</li>
+        <li>Green sockets carry geometry.</li>
+        <li>Shift+A adds nodes.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Open the Geometry Nodes workspace and press New.</li>
+        <li>Insert a Transform node on the link.</li>
+        <li>Expose its scale as a group input.</li>
+    </Practice>
+    <Mistake>Forgetting to connect Group Output, so the object vanishes.</Mistake>
+    <Challenge>Scatter small cubes across a plane with Distribute Points and Instance on Points.</Challenge>
+</TermPage>

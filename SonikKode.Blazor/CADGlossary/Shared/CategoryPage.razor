@@ -1,0 +1,39 @@
+@* Overview of one category: a card for every term in it. *@
+
+<PageTitle>@category.Name · CAD Training</PageTitle>
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="@Catalog.Root">Home</a> › <span>@category.Name</span></nav>
+
+<h1>@category.Icon @category.Name</h1>
+<p class="definition">@category.Blurb</p>
+
+<div class="cards">
+    @foreach (var term in Catalog.InCategory(Slug))
+    {
+        <a class="card link" href="@Catalog.Url(term.Slug)">
+            @if (term.Shots.Length > 0)
+            {
+                <img src="@Thumbnail(term)" alt="" loading="lazy" />
+            }
+            else if (term.Video is not null)
+            {
+                <img src="CADGlossary/videos/@(term.Video).png" alt="" loading="lazy" />
+            }
+            <strong>@term.Name</strong>
+            <span>@term.Definition</span>
+        </a>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Slug { get; set; } = "";
+
+    private Category category = default!;
+
+    protected override void OnParametersSet() => category = Catalog.GetCategory(Slug);
+
+    // The card picture: Blender cards look best with the close-up (last) shot. Fusion close-ups are
+    // thin strips such as the timeline, so those cards use the full window (first) shot instead.
+    private static string Thumbnail(Term term) =>
+        term.CategorySlug == "fusion" ? term.Shots[0].Path : term.Shots[^1].Path;
+}

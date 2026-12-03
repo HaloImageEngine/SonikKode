@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/topology"
+
+<TermPage Slug="blender/topology">
+    <Overview>
+        <p>Topology is the wiring of a mesh, separate from its shape. Good topology flows along the form, keeps faces fairly even and bends predictably. It matters for subdivision, animation and clean exports.</p>
+        <p>For a static 3D print, watertightness matters more than elegant edge flow.</p>
+    </Overview>
+    <InTheInterface>
+        <p>Suzanne in Edit Mode: edge loops circle the eyes and mouth.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Prefer quads where surfaces curve or deform.</li>
+        <li>Poles are vertices with unusual numbers of edges.</li>
+        <li>Density should follow detail.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Add Suzanne and enter Edit Mode.</li>
+        <li>Alt-click loops around the eyes.</li>
+        <li>Turn on Statistics in overlays to see counts.</li>
+    </Practice>
+    <Mistake>Sprinkling extra edges that cause pinching.</Mistake>
+    <Challenge>Retrace a simple shape with half the faces.</Challenge>
+</TermPage>

@@ -1,0 +1,23 @@
+@page "/CADGlossary/fusion/parameter"
+
+<TermPage Slug="fusion/parameter">
+    <Overview>
+        <p>A parameter is a variable for your design. Define wall = 1.6 mm once, use it in many dimensions, and a single edit updates all of them. Expressions can reference other parameters.</p>
+        <p>Open Modify then Change Parameters to manage them.</p>
+    </Overview>
+    <InTheInterface>
+        <p>These sketch dimensions read <b>fx: 60.00</b> and <b>fx: 40.00</b>. The <b>fx:</b> prefix means the value comes from an expression, here the user parameters <b>width</b> and <b>depth</b>. You edit parameters in <b>Modify ▸ Change Parameters</b>.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>User parameters are the ones you name.</li>
+        <li>Model parameters are created by every dimension.</li>
+        <li>Units are part of the expression.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Open Change Parameters and add nozzle = 0.4 mm.</li>
+        <li>Add wall = nozzle * 4.</li>
+        <li>Type wall into a Shell thickness.</li>
+    </Practice>
+    <Mistake>Vague names like d1 and value2.</Mistake>
+    <Challenge>Parameterize a lid so one number controls every clearance.</Challenge>
+</TermPage>

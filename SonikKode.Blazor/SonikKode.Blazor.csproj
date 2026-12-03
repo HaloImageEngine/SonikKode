@@ -12,4 +12,10 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.12" PrivateAssets="all" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- CAD glossary search keyword -> route index, read by CADGlossary/Data/Catalog.cs. Built into the app, not served as a file. -->
+    <Content Remove="CADGlossary\Data\search-routes.json" />
+    <EmbeddedResource Include="CADGlossary\Data\search-routes.json" LogicalName="search-routes.json" />
+  </ItemGroup>
+
 </Project>

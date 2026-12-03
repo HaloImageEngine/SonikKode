@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/normal"
+
+<TermPage Slug="blender/normal">
+    <Overview>
+        <p>Each face has a front, shown by its normal arrow. Blender and slicers use it to tell inside from outside. Mixed directions cause dark patches, broken booleans and failed prints.</p>
+        <p>Face Orientation overlay paints fronts blue and backs red.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A sphere in Edit Mode with face normals displayed as short lines pointing outward.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Shift+N recalculates outward.</li>
+        <li>Alt+N opens the normals menu.</li>
+        <li>All normals of a solid should point out.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Enable Face Orientation in Viewport Overlays.</li>
+        <li>Select a face and use Mesh then Normals then Flip.</li>
+        <li>Select all and press Shift+N.</li>
+    </Practice>
+    <Mistake>Ignoring red faces before exporting to print.</Mistake>
+    <Challenge>Break and repair the normals on a cube.</Challenge>
+</TermPage>

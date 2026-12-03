@@ -1,0 +1,20 @@
+@page "/CADGlossary/search"
+@inject NavigationManager Nav
+
+@* /search?q=extrude opens the best-matching term's page. With no match it shows the search box again. *@
+
+<PageTitle>Search · CAD Training</PageTitle>
+
+<h1>Search</h1>
+
+<TermSearch Initial="@Q" />
+
+@code {
+    [SupplyParameterFromQuery] public string? Q { get; set; }
+
+    protected override void OnInitialized()
+    {
+        var best = Catalog.BestMatch(Q);
+        if (best is not null) Nav.NavigateTo(Catalog.Url(best.Slug));
+    }
+}

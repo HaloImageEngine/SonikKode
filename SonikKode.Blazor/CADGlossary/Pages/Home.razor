@@ -1,0 +1,23 @@
+﻿@page "/CADGlossary"
+
+<PageTitle>CAD Training</PageTitle>
+
+<h1>CAD Training</h1>
+<p class="definition">
+    @Catalog.Terms.Count lessons on CAD, Autodesk Fusion, Blender, 3D printing and electronics.
+    Every term has its own page with an explanation, an animated diagram and practice steps.
+</p>
+
+<TermSearch />
+
+<div class="cards">
+    @foreach (var category in Catalog.Categories)
+    {
+        <a class="card link" href="@Catalog.Url(category.Slug)">
+            <span class="icon">@category.Icon</span>
+            <strong>@category.Name</strong>
+            <span>@category.Blurb</span>
+            <span class="tag">@Catalog.InCategory(category.Slug).Count lessons</span>
+        </a>
+    }
+</div>

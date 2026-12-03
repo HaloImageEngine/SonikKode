@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/texture"
+
+<TermPage Slug="blender/texture">
+    <Overview>
+        <p>Textures vary a material across the surface: color photos, roughness maps, normal maps for fake bumps, or procedural patterns such as noise and checker.</p>
+        <p>Image textures need UV coordinates to know where to land.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A checker texture node in the Shader Editor and its pattern on the cube.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Procedural textures never pixelate.</li>
+        <li>Set data maps to Non-Color.</li>
+        <li>Pack images into the .blend to keep them.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Add an Image Texture node and load a photo you own.</li>
+        <li>Connect it to Base Color.</li>
+        <li>Adjust placement in the UV Editor.</li>
+    </Practice>
+    <Mistake>Normal maps left in sRGB color space.</Mistake>
+    <Challenge>Create a speckled plastic with a Noise Texture.</Challenge>
+</TermPage>
