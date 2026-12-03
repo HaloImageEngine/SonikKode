@@ -5,11 +5,14 @@ public enum ArtKind { Numbers, Symbol, Frames }
 /// <summary>A web address for a project; <c>Text</c> is the address shown on the card.</summary>
 public record ProjectLink(string Url, string Text);
 
-/// <summary>A studio project. Every project with a website gets an <c>Icon</c> and its <c>Links</c>.</summary>
+/// <summary>
+/// A studio project. Every project with a website gets an <c>Icon</c> and its <c>Links</c>.
+/// <c>Logos</c> shows several client logos side by side in the banner instead of one <c>ArtImage</c>.
+/// </summary>
 public record Project(
     string Theme, string Eyebrow, string Title, string Status, string Description,
     string[] Stack, ArtKind Art, string[]? Numbers = null, string? Symbol = null,
-    string? Icon = null, ProjectLink[]? Links = null, string? ArtImage = null);
+    string? Icon = null, ProjectLink[]? Links = null, string? ArtImage = null, string[]? Logos = null);
 
 public record Job(
     string Company, string? Location, string Role, string Start, string End, string Industry,
@@ -101,6 +104,20 @@ public static class SiteData
                 new("/ESP32WLED/master.html", "sonikkode.com/ESP32WLED"),
                 new("/CADGlossary", "CAD & 3D printing"),
             ]),
+        new("venue", "Marketing · Venues", "Venue Marketing", "Live",
+            "Advertising for bars, restaurants and event venues: promote specials, live shows and upcoming events to the people most likely to walk in.",
+            [], ArtKind.Symbol, Symbol: "★",
+            Logos: ["images/projects/thai-orange.png", "images/projects/gogi-time.png"],
+            Links:
+            [
+                new("https://thaiorangelakeworth.com", "thaiorangelakeworth.com"),
+                new("https://getgogi.com", "getgogi.com"),
+            ]),
+        new("invest", "Finance · Education", "Investment Strategies", "Live",
+            "A place to learn and compare investment strategies in plain language, from long-term basics to weighing risk against reward. For education only, not financial advice.",
+            [], ArtKind.Symbol, Symbol: "$",
+            ArtImage: "images/projects/sonikinvest-wide.png",
+            Links: [new("https://invest.sonikgamez.com", "invest.sonikgamez.com")]),
     ];
 
     public static readonly Job[] Jobs =

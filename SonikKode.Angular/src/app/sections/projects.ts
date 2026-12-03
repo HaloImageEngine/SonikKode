@@ -8,7 +8,7 @@ import { PROJECTS } from '../data/site-data';
       <div class="shell">
         <div class="section-heading">
           <div><p class="eyebrow"><i></i> 01 · Studio projects</p><h2 id="projects-title">What’s running, what’s next</h2></div>
-          <p>Eight projects across web apps, music, games, storytelling and electronics.</p>
+          <p>Ten projects across web apps, music, games, storytelling, electronics, advertising and investing.</p>
         </div>
         <div class="grid">
           @for (p of projects; track p.title) {
@@ -16,6 +16,8 @@ import { PROJECTS } from '../data/site-data';
               <div class="card-art" aria-hidden="true">
                 @if (p.artImage) {
                   <img class="card-portrait" [src]="p.artImage" alt="">
+                } @else if (p.logos) {
+                  @for (logo of p.logos; track logo) { <img class="card-logo" [src]="logo" alt=""> }
                 } @else {
                   @switch (p.art) {
                     @case ('numbers') { @for (n of p.numbers; track n) { <span>{{ n }}</span> } }

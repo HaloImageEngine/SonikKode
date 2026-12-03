@@ -4,7 +4,7 @@
     <div class="shell">
         <div class="section-heading">
             <div><p class="eyebrow"><i></i> 01 · Studio projects</p><h2 id="projects-title">What’s running, what’s next</h2></div>
-            <p>Eight projects across web apps, music, games, storytelling and electronics.</p>
+            <p>Ten projects across web apps, music, games, storytelling, electronics, advertising and investing.</p>
         </div>
         <div class="grid">
             @foreach (var p in SiteData.Projects)
@@ -14,6 +14,13 @@
                         @if (p.ArtImage is not null)
                         {
                             <img class="card-portrait" src="@p.ArtImage" alt="">
+                        }
+                        else if (p.Logos is not null)
+                        {
+                            @foreach (var logo in p.Logos)
+                            {
+                                <img class="card-logo" src="@logo" alt="">
+                            }
                         }
                         else
                         {
