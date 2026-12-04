@@ -96,13 +96,15 @@ public static class SiteData
             Links: [new("https://veejump.com/", "veejump.com")]),
         new("esp32", "Electronics · ESP32 Beginner Lab", "Illuminik", "Live",
             "Learn ESP32 electronics from your first blinking LED to a mini WLED light show and an MP3 player. Try each project free in the Wokwi simulator, then build it for real. Blender and Fusion 360 CAD skills are used with Bambu printers to create the lighting structures.",
-            ["ESP32", "C++", "PlatformIO", "Wokwi"], ArtKind.Symbol, Symbol: "⚡",
+            ["ESP32", "C++", "PlatformIO", "Wokwi", "Blender", "Fusion 360"], ArtKind.Symbol, Symbol: "⚡",
             Icon: "images/projects/illuminik.png",
             ArtImage: "images/projects/illuminik-wide.png",
             Links:
             [
                 new("/ESP32WLED/master.html", "sonikkode.com/ESP32WLED"),
                 new("/CADGlossary", "CAD & 3D printing"),
+                new("/Illuminik/BallHat/index.html", "3D ball hat viewer"),
+                new("/Illuminik/Visor/index.html", "3D visor viewer"),
             ]),
         new("venue", "Marketing · Venues", "Venue Marketing", "Live",
             "Advertising for bars, restaurants and event venues: promote specials, live shows and upcoming events to the people most likely to walk in.",

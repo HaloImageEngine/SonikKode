@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Ball Hat · Illuminik · SonikKode</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1e24; color: #eee; font: 14px system-ui, sans-serif; }
+  canvas { display: block; }
+  #panel { position: fixed; top: 12px; left: 12px; background: #000a; padding: 12px 14px; border-radius: 10px; }
+  #panel h1 { font-size: 15px; margin: 0 0 8px; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .row label { min-width: 74px; }
+  #status { opacity: .7; margin-top: 8px; font-size: 12px; }
+  #toggle { display: none; }
+  canvas { touch-action: none; }
+  @media (max-width: 600px), (max-height: 500px) {
+    #panel { top: auto; bottom: 8px; left: 8px; right: 8px; max-height: 60%; overflow: auto; }
+    #panel h1 { margin: 0; }
+    #head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    #toggle { display: block; }
+    #panel.closed #body { display: none; }
+    button { padding: 8px 14px; }
+    input[type=checkbox] { width: 20px; height: 20px; vertical-align: middle; }
+    input[type=range] { flex: 1; height: 32px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="panel" class="closed">
+  <div id="head"><h1>Ball Hat V10, size 7 7/8</h1><button id="toggle" aria-expanded="false">Options</button></div>
+  <div id="body">
+  <div class="row"><a href="/" style="color:#9ae2ff">&larr; SonikKode home</a></div>
+  <div class="row"><label><input type="checkbox" id="showCrown" checked> Crown</label><input type="color" id="colorCrown" value="#5a606b"></div>
+  <div class="row"><label><input type="checkbox" id="showBill" checked> Bill</label><input type="color" id="colorBill" value="#ff1f7a"></div>
+  <div class="row"><label for="apart">Pull apart</label><input type="range" id="apart" min="0" max="120" value="0"></div>
+  <div class="row"><label><input type="checkbox" id="spin" checked> Spin</label><button id="reset">Reset view</button></div>
+  <div id="status">Loading… (needs internet for three.js)</div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const MODEL = await fetch('model-lite.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .catch(error => { document.getElementById('status').textContent = 'Could not load the hat model.'; throw error; });
+const $ = id => document.getElementById(id);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 1, 5000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x333844, 1.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.8);
+key.position.set(1, 2, 1.5);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.7);
+fill.position.set(-2, 0.5, -1);
+scene.add(fill);
+
+const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+
+// STL files are Z-up; three.js is Y-up.
+const hat = new THREE.Group();
+hat.rotation.x = -Math.PI / 2;
+scene.add(hat);
+
+const meshes = {};
+let triangles = 0;
+for (const [name, part] of Object.entries(MODEL)) {
+  const q = new Uint16Array(bytes(part.pos));
+  const pos = new Float32Array(q.length);
+  for (let i = 0; i < q.length; i++) {
+    const k = i % 3;
+    pos[i] = part.low[k] + q[i] / 65535 * (part.high[k] - part.low[k]);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes(part.idx)), 1));
+  const material = new THREE.MeshStandardMaterial({
+    color: $('color' + name).value, roughness: 0.6, flatShading: true, side: THREE.DoubleSide
+  });
+  meshes[name] = new THREE.Mesh(geometry, material);
+  hat.add(meshes[name]);
+  triangles += part.triangles;
+  $('show' + name).onchange = e => meshes[name].visible = e.target.checked;
+  $('color' + name).oninput = e => material.color.set(e.target.value);
+}
+
+// Centre the assembled hat on the origin.
+const box = new THREE.Box3().setFromObject(hat);
+hat.position.sub(box.getCenter(new THREE.Vector3()));
+const radius = box.getSize(new THREE.Vector3()).length() / 2;
+
+// When the panel sits along the bottom, shift the picture up to clear it.
+function frame() {
+  const panel = $('panel');
+  const docked = panel.offsetTop > innerHeight / 3;
+  if (docked) camera.setViewOffset(innerWidth, innerHeight, 0, panel.offsetHeight / 2, innerWidth, innerHeight);
+  else camera.clearViewOffset();
+}
+
+function resetView() {
+  frame();
+  const fit = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2));
+  const distance = 0.9 * fit / Math.min(1, camera.aspect * 1.5);
+  // The bill tip is at low STL Y, which is +Z here.
+  camera.position.set(0.75, 0.45, 0.85).normalize().multiplyScalar(distance);
+  controls.target.set(0, 0, 0);
+}
+resetView();
+
+$('reset').onclick = resetView;
+$('toggle').onclick = () => {
+  $('toggle').setAttribute('aria-expanded', !$('panel').classList.toggle('closed'));
+  frame();
+};
+// Bill slides forward and down, out of the crown.
+$('apart').oninput = e => meshes.Bill.position.set(0, -e.target.value, -e.target.value * 0.5);
+controls.autoRotateSpeed = 1.5;
+controls.addEventListener('start', () => $('spin').checked = false);
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  resetView();
+});
+
+$('status').textContent = `${triangles.toLocaleString()} triangles. Drag to rotate, scroll or pinch to zoom.`;
+frame();
+
+renderer.setAnimationLoop(() => {
+  controls.autoRotate = $('spin').checked;
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
