@@ -38,6 +38,8 @@
         <a href="." class="reload">Reload</a>
     </div>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <!-- Animated project banners (Three.js loads only when a banner with an effect is on the page) -->
+    <script type="module" src="js/card-fx.js"></script>
     <script>addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });</script>
 </body>
 
