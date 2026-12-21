@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD Glossary</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#ffffff; --text:#1c2330; --muted:#5c6678; --line:#dde1e8; --accent:#0b66c3; --chip:#e8f1fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12151b; --card:#1b2029; --text:#e6e9ef; --muted:#9aa4b5; --line:#2c3340; --accent:#6cb0ff; --chip:#1f2f45; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:0 16px 64px; }
+  h1 { margin:28px 0 4px; font-size:30px; }
+  .sub { margin:0 0 16px; color:var(--muted); }
+  .tools { position:sticky; top:0; background:var(--bg); padding:12px 0; border-bottom:1px solid var(--line); z-index:2; }
+  #search { width:100%; padding:11px 14px; font-size:16px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .filters button { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:5px 12px; cursor:pointer; font:inherit; font-size:14px; }
+  .filters button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+  #count { color:var(--muted); font-size:14px; margin:12px 0 0; }
+  h2 { margin:28px 0 8px; font-size:22px; color:var(--accent); border-bottom:1px solid var(--line); }
+  .term { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:8px 0; }
+  .term h3 { margin:0; font-size:17px; display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
+  .tag { font-size:12px; font-weight:400; background:var(--chip); color:var(--accent); border-radius:999px; padding:2px 9px; }
+  .term p { margin:6px 0 0; }
+  .ex { color:var(--muted); font-size:14px; }
+  #none { display:none; color:var(--muted); margin-top:24px; }
+  @media print { .tools, #count { display:none; } .term { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CAD Glossary</h1>
+  <p class="sub">Plain-language terms for CAD, Autodesk Fusion, Blender, 3D printing and electronics. Lines marked "Example" come from your own projects.</p>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search a term or a word in a definition..." aria-label="Search the glossary">
+    <div class="filters" id="filters"></div>
+  </div>
+  <p id="count"></p>
+  <div id="list"></div>
+  <p id="none">No terms match. Try a shorter word or choose "All".</p>
+</div>
+<script>
+// Each entry: [term, category, definition, optional example]
+const TERMS = [
+  // ---------- Basics
+  ["CAD", "Basics", "Computer-Aided Design: using software to create accurate 2D drawings and 3D models."],
+  ["CAM", "Basics", "Computer-Aided Manufacturing: turning a model into toolpaths that drive a machine such as a CNC mill."],
+  ["Model", "Basics", "The digital 3D representation of a part or assembly."],
+  ["Part", "Basics", "A single physical piece.", "The visor bill is one part and the crown is another."],
+  ["Assembly", "Basics", "Several parts positioned together to make a finished product."],
+  ["Origin", "Basics", "The fixed 0,0,0 point where the X, Y and Z axes meet."],
+  ["Axis", "Basics", "A straight reference line. X, Y and Z are the three main directions in 3D space."],
+  ["Plane", "Basics", "A flat, endless reference surface, such as XY, XZ or YZ. Sketches are drawn on a plane or a flat face."],
+  ["Units", "Basics", "The measuring system of a design, usually mm or inches. Fusion's programming interface works in cm."],
+  ["Tolerance", "Basics", "The allowed variation from an exact size."],
+  ["Clearance", "Basics", "A deliberate gap between mating parts so they fit after manufacturing.", "The snap joint uses a 0.15 mm gap."],
+  ["Interference", "Basics", "Two bodies occupying the same space. It usually means the parts will not fit."],
+
+  // ---------- Sketching
+  ["Sketch", "Sketching", "A 2D drawing of lines, arcs and shapes that 3D features are built from.", "The 256 x 256 mm Print Bed sketch."],
+  ["Profile", "Sketching", "A closed area in a sketch that can be turned into 3D with a tool such as Extrude."],
+  ["Constraint", "Sketching", "A rule that controls sketch geometry: horizontal, vertical, parallel, perpendicular, tangent, equal and so on."],
+  ["Dimension", "Sketching", "A number that sets a length, angle or radius. Changing it changes the shape."],
+  ["Fully constrained", "Sketching", "A sketch whose size and position are completely defined, so nothing can drift when dragged."],
+  ["Construction line", "Sketching", "A guide line used for alignment. It does not form part of a profile."],
+  ["Spline", "Sketching", "A smooth free-form curve that passes through, or is pulled by, control points."],
+  ["Arc", "Sketching", "A section of a circle."],
+  ["Tangent", "Sketching", "Two shapes that touch and flow into each other with no corner."],
+  ["Offset", "Sketching", "A copy of a curve or face placed at a constant distance from the original."],
+  ["Trim", "Sketching", "Removing the part of a line or curve that runs past an intersection."],
+  ["Project", "Sketching", "Copying edges from existing geometry onto the active sketch."],
+
+  // ---------- 3D modeling
+  ["Body", "3D Modeling", "A single 3D shape inside a design, either a solid or a surface."],
+  ["Component", "3D Modeling", "A container for bodies, sketches and features that behaves as a part and can be moved or reused."],
+  ["Solid", "3D Modeling", "A closed, watertight shape with volume. This is what you need for printing."],
+  ["Surface", "3D Modeling", "A shape with zero thickness. It must be thickened or closed before it can be printed."],
+  ["Face", "3D Modeling", "One flat or curved side of a body."],
+  ["Edge", "3D Modeling", "The line where two faces meet."],
+  ["Vertex", "3D Modeling", "A corner point where edges meet."],
+  ["Feature", "3D Modeling", "A modeling operation, such as an extrude, hole or fillet, that builds or changes the shape."],
+  ["Extrude", "3D Modeling", "Pushing a profile straight out to give it depth, to add or remove material."],
+  ["Revolve", "3D Modeling", "Spinning a profile around an axis to make a round shape."],
+  ["Loft", "3D Modeling", "Blending between two or more profiles to make a smooth changing shape.", "The visor bill was lofted through 7 cross-sections."],
+  ["Sweep", "3D Modeling", "Moving a profile along a path, as for a tube or a trim strip."],
+  ["Fillet", "3D Modeling", "Rounding an edge or corner with a radius.", "Used to remove sharp edges from the visor."],
+  ["Chamfer", "3D Modeling", "Cutting an edge at an angle to make a flat bevel."],
+  ["Shell", "3D Modeling", "Hollowing a solid and leaving walls of a chosen thickness."],
+  ["Hole", "3D Modeling", "A feature that cuts a round opening, optionally countersunk, counterbored or threaded."],
+  ["Counterbore", "3D Modeling", "A flat-bottomed wider recess at the top of a hole so a screw head sits below the surface."],
+  ["Countersink", "3D Modeling", "A cone-shaped recess for a flat-head screw."],
+  ["Thread", "3D Modeling", "The spiral ridge on a screw or inside a tapped hole."],
+  ["Boolean operation", "3D Modeling", "Combining bodies: Join adds them, Cut subtracts one from another, Intersect keeps only the overlap.", "The logo was wrapped onto the crown with an Intersect."],
+  ["Pattern", "3D Modeling", "Repeating a feature or body in rows, in a circle or along a path."],
+  ["Mirror", "3D Modeling", "Creating a reflected copy across a plane."],
+  ["Draft angle", "3D Modeling", "A slight taper on vertical faces so a molded part releases from its mold."],
+  ["Boss", "3D Modeling", "A raised round feature, often used to hold a screw."],
+  ["Rib", "3D Modeling", "A thin wall added to stiffen a part."],
+  ["Emboss / Deboss", "3D Modeling", "Raised (emboss) or recessed (deboss) text or artwork on a surface.", "The DJ Gogi logo is raised 1.4 mm."],
+
+  // ---------- Fusion
+  ["Parametric modeling", "Fusion", "Design driven by dimensions and a history of steps. Edit an earlier value and later steps update."],
+  ["Direct modeling", "Fusion", "Pushing and pulling geometry without keeping a history of steps."],
+  ["Timeline", "Fusion", "The row of icons at the bottom of Fusion showing each step in order."],
+  ["Browser", "Fusion", "The tree on the left listing bodies, sketches, components and origin planes. The light bulb shows or hides an item."],
+  ["Parameter", "Fusion", "A named value, such as wall_thickness, that dimensions can refer to."],
+  ["Construction geometry", "Fusion", "Helper planes, axes and points used to position other features."],
+  ["Joint", "Fusion", "A definition of how two components connect and move relative to each other."],
+  ["Occurrence", "Fusion", "One placed copy of a component within an assembly."],
+  ["Base feature", "Fusion", "A timeline item that holds bodies without a modeling history, such as imported shapes."],
+  ["Document (editable)", "Fusion", "A saved Fusion file. The free Personal license limits you to 10 editable ones; others can be set to Read Only."],
+
+  // ---------- Blender
+  [".blend", "Blender", "Blender's own project file, holding objects, materials, cameras and animation."],
+  ["Viewport", "Blender", "The 3D window where you look at and work on the scene."],
+  ["Outliner", "Blender", "The list of everything in the scene, where you select, rename and hide items."],
+  ["Properties editor", "Blender", "The tabbed panel with settings for the render, scene, selected object, modifiers and materials."],
+  ["Object", "Blender", "An item in the scene, such as a mesh, camera or light, with its own position, rotation and scale."],
+  ["Collection", "Blender", "A folder-like group of objects that can be hidden or shown together."],
+  ["Object Mode", "Blender", "The mode for moving, rotating, scaling and adding whole objects. Tab switches to and from Edit Mode."],
+  ["Edit Mode", "Blender", "The mode for changing the vertices, edges and faces inside a mesh. Press Tab to enter or leave it."],
+  ["Sculpt Mode", "Blender", "The mode for shaping a mesh with brushes, much like working clay."],
+  ["Move / Rotate / Scale (G, R, S)", "Blender", "The three basic transforms and their shortcut keys. Press X, Y or Z afterward to lock to an axis."],
+  ["Apply transforms", "Blender", "Making the current rotation or scale the new baseline (Ctrl+A). Unapplied scale can distort bevels and other tools."],
+  ["Object origin", "Blender", "The orange dot that marks an object's position and its default center for rotating and scaling."],
+  ["3D Cursor", "Blender", "A movable marker that sets where new objects appear and can act as a pivot point."],
+  ["Pivot point", "Blender", "The point that rotation and scaling happen around."],
+  ["Gizmo", "Blender", "The on-screen arrows, rings or handles you drag to transform something."],
+  ["Snapping", "Blender", "Making movement jump to grid points, vertices, edges or faces."],
+  ["Parenting", "Blender", "Linking a child object to a parent so the child follows it."],
+  ["Empty", "Blender", "An object with no geometry, used as a handle, pivot or reference."],
+  ["Extrude region (E)", "Blender", "Pulling new geometry out of selected vertices, edges or faces in Edit Mode."],
+  ["Inset (I)", "Blender", "Creating a smaller face inside the selected face."],
+  ["Loop cut (Ctrl+R)", "Blender", "Adding a new ring of edges around a mesh."],
+  ["Bevel (Ctrl+B)", "Blender", "Rounding or flattening edges. Similar to Fillet and Chamfer in Fusion."],
+  ["Topology", "Blender", "How the vertices, edges and faces of a mesh are arranged and connected."],
+  ["Tri / Quad / N-gon", "Blender", "A face with three sides, four sides, or more than four. Quads usually deform and subdivide best."],
+  ["Normal", "Blender", "The direction a face points. Flipped normals can cause shading and printing problems."],
+  ["Manifold / Non-manifold", "Blender", "A manifold mesh is watertight with no holes or stray faces. Non-manifold areas should be fixed before printing."],
+  ["Smooth / Flat shading", "Blender", "How faces are lit: blended to look curved, or shown as separate facets. It does not change the shape."],
+  ["Modifier", "Blender", "A stackable effect that changes an object's shape without permanently editing the mesh until it is applied."],
+  ["Subdivision Surface", "Blender", "A modifier that splits faces to make a smoother, rounder shape."],
+  ["Mirror modifier", "Blender", "A modifier that keeps a mirrored half in step with the half you edit."],
+  ["Array modifier", "Blender", "A modifier that repeats an object in a pattern."],
+  ["Solidify", "Blender", "A modifier that gives a thin surface a wall thickness."],
+  ["Boolean modifier", "Blender", "A modifier that joins, subtracts or intersects one mesh with another."],
+  ["Remesh", "Blender", "Rebuilding a mesh with new, more even geometry."],
+  ["Decimate", "Blender", "Reducing the number of faces to make a mesh lighter."],
+  ["Geometry Nodes", "Blender", "A node-based system for building and changing geometry procedurally."],
+  ["Material", "Blender", "The settings that define how a surface looks: color, shine, transparency and so on."],
+  ["Shader", "Blender", "The calculation that decides how light interacts with a material. Principled BSDF is the usual all-purpose one."],
+  ["Node editor", "Blender", "A workspace where blocks are wired together to build materials, geometry or effects."],
+  ["Texture", "Blender", "An image or generated pattern applied to a material."],
+  ["UV map", "Blender", "A flattened layout of a mesh that tells a 2D texture where to sit on the 3D surface."],
+  ["Camera", "Blender", "The object that defines the viewpoint of a rendered image."],
+  ["Render", "Blender", "Producing the final image or video from the scene."],
+  ["EEVEE", "Blender", "Blender's fast, real-time style render engine."],
+  ["Cycles", "Blender", "Blender's ray-tracing render engine: more realistic and usually slower."],
+  ["Keyframe", "Blender", "A saved value at a point in time. Blender fills in the motion between keyframes."],
+  ["Armature (rig)", "Blender", "A skeleton of bones used to pose and animate a model."],
+  ["Add-on / Extension", "Blender", "A plug-in that adds tools. 3D-Print Toolbox is one that checks meshes before printing."],
+  ["bpy", "Blender", "Blender's Python module, which lets scripts control the program."],
+
+  // ---------- Files
+  ["F3D", "File Formats", "Fusion's archive file for a design, including its history."],
+  ["F3Z", "File Formats", "A Fusion archive that bundles a design with the files it links to."],
+  ["STEP (.step / .stp)", "File Formats", "A standard exact-geometry format for moving solids between CAD programs."],
+  ["STL", "File Formats", "A mesh made of triangles, widely used for 3D printing. It stores no units or color."],
+  ["3MF", "File Formats", "A newer print format that can keep units, colors and several parts. Preferred by Bambu Studio."],
+  ["DXF", "File Formats", "A 2D drawing exchange format, common for laser cutting."],
+  ["OBJ", "File Formats", "A mesh format that can carry color and texture information."],
+  ["Mesh", "File Formats", "A surface built from many small triangles or polygons instead of exact curves."],
+
+  // ---------- 3D printing
+  ["FDM / FFF", "3D Printing", "Printing by melting filament and laying it down layer by layer."],
+  ["Slicer", "3D Printing", "Software, such as Bambu Studio, that turns a model into layers and machine instructions."],
+  ["G-code", "3D Printing", "The text instructions a printer or CNC machine follows."],
+  ["Build plate (bed)", "3D Printing", "The surface the part is printed on.", "A P2S bed is 256 x 256 mm."],
+  ["Layer height", "3D Printing", "The thickness of each printed layer. Smaller is smoother and slower."],
+  ["Nozzle", "3D Printing", "The tip the melted plastic comes out of. 0.4 mm is the common size."],
+  ["Perimeter (wall loop)", "3D Printing", "An outline pass that forms the outer wall of a layer."],
+  ["Infill", "3D Printing", "The internal pattern inside a printed part, given as a percentage."],
+  ["Overhang", "3D Printing", "Material that sticks out with little below it. Beyond about 45 degrees from vertical it often needs support."],
+  ["Support", "3D Printing", "Temporary printed material that holds up overhangs and is removed afterward."],
+  ["Bridging", "3D Printing", "Printing across a gap between two supported points."],
+  ["Brim", "3D Printing", "A thin flat border around a part that helps it stick and stops it tipping."],
+  ["Raft", "3D Printing", "A removable printed base under the whole part."],
+  ["Warping", "3D Printing", "Corners lifting as plastic cools and shrinks."],
+  ["Print orientation", "3D Printing", "How the part is turned on the bed. It affects strength, supports and surface finish.", "The visor's rocket position points the bill straight up."],
+  ["Multi-material", "3D Printing", "Printing with more than one filament or color in a single job."],
+  ["AMS", "3D Printing", "Bambu's Automatic Material System, which feeds and swaps filament spools."],
+  ["PLA", "3D Printing", "An easy-to-print, stiff filament with low heat resistance."],
+  ["PETG", "3D Printing", "A tougher filament with more heat resistance than PLA. Clear grades can diffuse LED light."],
+  ["TPU", "3D Printing", "A flexible, rubber-like filament."],
+  ["ABS / ASA", "3D Printing", "Strong, heat-resistant filaments that print best in an enclosure. ASA also resists sunlight."],
+
+  // ---------- Joints
+  ["Lap joint", "Fit and Assembly", "Two parts that overlap, giving more surface to hold or glue.", "The bill's lip fits inside the crown wall."],
+  ["Butt joint", "Fit and Assembly", "Two flat faces meeting end to end. Simple but weak."],
+  ["Tongue and groove", "Fit and Assembly", "A ridge on one part that fits into a slot on the other."],
+  ["Snap fit", "Fit and Assembly", "A flexible ridge or hook that clicks into place to hold parts together."],
+  ["Press fit", "Fit and Assembly", "Parts held by friction because the fit is very tight."],
+  ["Clearance hole", "Fit and Assembly", "A hole slightly larger than the screw so the screw passes through freely."],
+  ["Pilot hole", "Fit and Assembly", "A smaller hole that guides a screw which cuts its own thread."],
+  ["Heat-set insert", "Fit and Assembly", "A threaded metal sleeve pressed into plastic with a soldering iron."],
+  ["Mating surface", "Fit and Assembly", "A face that touches another part when assembled."],
+
+  // ---------- Electronics
+  ["PCB", "Electronics", "Printed Circuit Board: a board that holds components and the conductive paths between them."],
+  ["Trace", "Electronics", "A conductive path on a PCB."],
+  ["Pad", "Electronics", "An exposed copper area where a component is soldered."],
+  ["Via", "Electronics", "A plated hole that connects traces on different layers."],
+  ["Schematic", "Electronics", "A symbolic diagram showing how a circuit is connected."],
+  ["Footprint", "Electronics", "The pattern of pads and holes a particular component needs on a board."],
+  ["Header", "Electronics", "A row of pins or sockets used to plug in wires or modules."],
+  ["Wire channel", "Electronics", "A groove that guides a wire to its destination.", "Your 2 x 3 inch boards."],
+  ["HUB75", "Electronics", "A common connector and signal standard for RGB LED matrix panels."],
+  ["Pixel pitch (P2, P2.5, P3)", "Electronics", "The distance in mm between LED centers on a panel. Smaller means finer detail."]
+];
+
+const listEl = document.getElementById("list");
+const searchEl = document.getElementById("search");
+const filtersEl = document.getElementById("filters");
+const countEl = document.getElementById("count");
+const noneEl = document.getElementById("none");
+const categories = ["All", ...new Set(TERMS.map(t => t[1]))];
+let activeCategory = "All";
+
+for (const name of categories) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = name;
+  button.setAttribute("aria-pressed", name === activeCategory);
+  button.addEventListener("click", () => {
+    activeCategory = name;
+    for (const other of filtersEl.children) other.setAttribute("aria-pressed", other === button);
+    render();
+  });
+  filtersEl.appendChild(button);
+}
+
+function add(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  parent.appendChild(el);
+  return el;
+}
+
+function render() {
+  const query = searchEl.value.trim().toLowerCase();
+  const shown = TERMS
+    .filter(t => activeCategory === "All" || t[1] === activeCategory)
+    .filter(t => !query || (t[0] + " " + t[2] + " " + (t[3] || "")).toLowerCase().includes(query))
+    .sort((a, b) => a[0].localeCompare(b[0]));
+
+  listEl.textContent = "";
+  let letter = "";
+  for (const [term, category, definition, example] of shown) {
+    const first = term[0].toUpperCase();
+    if (first !== letter) {
+      letter = first;
+      add(listEl, "h2", letter);
+    }
+    const card = add(listEl, "div", "", "term");
+    const heading = add(card, "h3");
+    add(heading, "span", term);
+    add(heading, "span", category, "tag");
+    add(card, "p", definition);
+    if (example) add(card, "p", "Example: " + example, "ex");
+  }
+  countEl.textContent = shown.length + " of " + TERMS.length + " terms";
+  noneEl.style.display = shown.length ? "none" : "block";
+}
+
+searchEl.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

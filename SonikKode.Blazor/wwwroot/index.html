@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+    <!-- Hosts without the web.config rewrite (e.g. dotnet run) fall back here for /HealthCare -->
+    <script>if (/^\/HealthCare\/?$/i.test(location.pathname)) location.replace("/HealthCare/index.html");</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="SonikKode is an independent software studio run by William D Beaty, building web apps, creative tools and games with C#, .NET, SQL Server, Angular and React." />
