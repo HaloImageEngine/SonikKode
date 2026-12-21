@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CGI Animation Advances · Illuminik · SonikKode</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a class="crumb" href="../3d-animation.html">&larr; Illuminik: 3D printing &amp; animation</a>
+    <h1>AI CGI Animation Advances</h1>
+    <p class="sub">A drill-down reference built from 6 NotebookLM decks (80 slides), for film, 3D modeling and AI video</p>
+  </div>
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="Search tree, glossary, dictionary, plan... (e.g. retopology, Seedance, previs)" autocomplete="off" aria-label="Search the report">
+    <div id="qstatus" class="qstatus" aria-live="polite"></div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidenav" aria-label="Sections">
+  <a href="#overview">Overview</a>
+  <a href="#tree">Data tree</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#dictionary">Dictionary A-Z</a>
+  <a href="#strategy">Strategy plan</a>
+  <a href="#webtools">Web animation tools</a>
+  <a href="#sources">Sources</a>
+  <div class="legend">
+    <span class="chip-demo">AAP 11</span> = source deck + page (click to open the PDF at that page)<br>
+    <span class="tag pdf">PDF</span> from the decks &nbsp; <span class="tag gen">General</span> general practice
+  </div>
+</nav>
+
+<main>
+<div id="results" class="results" hidden></div>
+
+<section id="overview" class="card searchable">
+  <h2>Overview</h2>
+  <p>This page turns six research slide decks into one navigable reference. The <b>data tree</b> has four areas (Film / CGI, 3D Modeling, Making Videos, Improvements &amp; Advances); each opens into topics, subtopics and details, and every item cites its deck and page. The <b>glossary</b> gives one-line definitions linked into the tree; the <b>dictionary</b> holds fuller entries for tools, models, techniques and file formats. The <b>strategy plan</b> is a starting route for your own setup, and the <b>web animation tools</b> section covers putting simple 3D and motion on your own web pages, with a live Three.js demo.</p>
+  <div class="keyideas">
+    <div><h3>Direct, don't gamble</h3><p>Lock story, character, camera and timing first (character sheets, empty plates, previs); let AI only paint the look. <span class="cite" data-src="AAP:2|DAF:11"></span></p></div>
+    <div><h3>90/10 co-pilot</h3><p>AI takes the tedious 90% (retopology, UVs, blocking, props); you keep lighting, timing and art direction. <span class="cite" data-src="ABP:13"></span></p></div>
+    <div><h3>Rules over vertices</h3><p>Procedural, parameter-driven modeling and AI-written tools replace hand vertex-pushing. <span class="cite" data-src="BP:14"></span></p></div>
+    <div><h3>Agents in Blender</h3><p>MCP lets Claude operate Blender and leave you an editable .blend; load only the servers you need. <span class="cite" data-src="RA3:8|MCP:10"></span></p></div>
+  </div>
+</section>
+
+<section id="tree" class="card">
+  <div class="sechead">
+    <h2>Data tree</h2>
+    <div class="btns"><button id="expandAll" type="button">Expand all</button><button id="collapseAll" type="button">Collapse all</button></div>
+  </div>
+  <p class="hint">Click a row to open it. Areas &rarr; topics &rarr; subtopics &rarr; details. Chips cite the source deck and page.</p>
+  <div id="treeRoot" class="tree searchable"></div>
+</section>
+
+<section id="glossary" class="card">
+  <h2>Glossary <span class="count" id="glossCount"></span></h2>
+  <p class="hint">Short definitions. "&rarr;" links jump to where the term appears in the tree; "Dictionary" links open the fuller entry.</p>
+  <div id="glossRoot" class="gloss searchable"></div>
+</section>
+
+<section id="dictionary" class="card">
+  <h2>Dictionary A-Z <span class="count" id="dictCount"></span></h2>
+  <div class="filters" id="dictFilters"></div>
+  <div class="azbar" id="azbar"></div>
+  <div id="dictRoot" class="dict searchable"></div>
+</section>
+
+<section id="strategy" class="card searchable">
+  <h2>Strategy plan: from zero to your first AI-assisted animation</h2>
+  <p>Tailored to your setup: <b>Blender</b> (startup file in mm, projects in <code>D:\02CAD3D\Models</code>), <b>Fusion 360</b>, a <b>Bambu</b> printer (256 &times; 256 mm bed), and the AI services connected to Claude (<b>vidIQ</b> video/voice/music generation, <b>DaVinci AI</b> image/video generation, the <b>Blender MCP</b>, <b>HyperFrames</b>). Each step is labelled <span class="tag pdf">PDF</span> if it comes from the decks or <span class="tag gen">General</span> if it is standard practice.</p>
+  <div class="callout warn"><b>Credits rule:</b> vidIQ, DaVinci AI and the Blender MCP's generators (generate_3d, generate_video, render_cloud) cost paid credits. Get a quote first, preview at 480p, and spend only on final takes. <span class="cite" data-src="AAP:12|DAF:12"></span></div>
+
+  <h3>Which tools to learn first</h3>
+  <ol class="order">
+    <li><b>Blender basics</b>: viewport navigation, keyframes, Graph Editor, camera and lights, EEVEE vs Cycles, rendering to an image sequence. <span class="tag gen">General</span></li>
+    <li><b>A video editor</b>: DaVinci Resolve (free) for cutting, trimming tail flashes, colour and music. <span class="tag gen">General</span> <span class="tag pdf">PDF</span> <span class="cite" data-src="AAP:13"></span></li>
+    <li><b>One AI video workflow</b>: character sheet + location plate + Director's Prompt in one model (Seedance 2.5 through vidIQ). <span class="tag pdf">PDF</span> <span class="cite" data-src="AAP:9-12"></span></li>
+    <li><b>Procedural Blender</b>: modifier stack, then Geometry Nodes. <span class="tag pdf">PDF</span> <span class="cite" data-src="BP:3"></span></li>
+    <li><b>Claude + Blender MCP</b> as a scene assistant and script writer, with only the servers the task needs. <span class="tag pdf">PDF</span> <span class="cite" data-src="RA3:9|MCP:10-11"></span></li>
+    <li><b>AI cleanup add-ons</b> (retopology, UV, materials, depth, mocap) once you hit those bottlenecks. <span class="tag pdf">PDF</span> <span class="cite" data-src="ABP:14"></span></li>
+  </ol>
+
+  <h3>Milestones</h3>
+  <div class="milestones">
+    <div class="ms"><div class="msh"><span class="lvl b">Beginner</span> M0 Set up (1-2 evenings)</div>
+      <ul>
+        <li>Make <code>D:\02CAD3D\Models\Animation\&lt;project&gt;\</code> with subfolders <code>blend</code>, <code>refs</code>, <code>renders</code>, <code>ai_clips</code>, <code>edit</code>. Keep AI downloads in <code>ai_clips</code>, separate from originals. <span class="tag gen">General</span></li>
+        <li>Your startup file uses <b>millimetres</b>. That is ideal for Fusion and printing, but for animation check: Scene &gt; Units &gt; Unit Scale (0.001 for mm), camera <i>Clip Start/End</i> (tiny clip values stop near objects vanishing), and physics or rigid bodies, which assume real-world metres (scale masses and gravity accordingly or simulate in metres). <span class="tag gen">General</span></li>
+        <li>Output presets: 1920&times;1080 at 24 fps for YouTube, 1080&times;1920 for Shorts. Render to PNG or EXR image sequences, then encode to MP4, so a crash never loses a whole render. <span class="tag gen">General</span></li>
+      </ul></div>
+    <div class="ms"><div class="msh"><span class="lvl b">Beginner</span> M1 Turntable of your own part (week 1-2)</div>
+      <ul>
+        <li>Export a part you designed in Fusion (OBJ/FBX, or STL at mm scale) and import it into Blender. <span class="tag gen">General</span></li>
+        <li>Animate a 360&deg; turntable (rotate an Empty parented to the camera, or the part), 3-point lighting or an HDRI, PBR materials such as PLA plastic or metal. <span class="tag gen">General</span> <span class="cite" data-src="ABP:7"></span></li>
+        <li>Render 6-10 s in EEVEE, then in Cycles, and compare. <span class="tag gen">General</span></li>
+      </ul></div>
+    <div class="ms"><div class="msh"><span class="lvl b">Beginner</span> M2 Four-shot story (week 2-4)</div>
+      <ul>
+        <li>Plan four shots of 4-6 s, each ending on a static object or empty frame. <span class="tag pdf">PDF</span> <span class="cite" data-src="AAP:10"></span></li>
+        <li>Block them in Blender with gray stand-ins, real camera moves and timing: this is your free previs. <span class="tag pdf">PDF</span> <span class="cite" data-src="DAF:4|DAF:7"></span></li>
+        <li>Edit in Resolve with sound effects per shot and one music bed on top. <span class="tag pdf">PDF</span> <span class="cite" data-src="AAP:11"></span></li>
+      </ul></div>
+    <div class="ms"><div class="msh"><span class="lvl i">Intermediate</span> M3 AI style pass (week 4-6)</div>
+      <ul>
+        <li>Make a character sheet on white and an empty location plate in one chosen style (DaVinci AI or vidIQ image tools). <span class="tag pdf">PDF</span> <span class="cite" data-src="AAP:9|AAP:15"></span></li>
+        <li>Write a Director's Prompt: Look Line + starting position + second-by-second action + SFX only. <span class="tag pdf">PDF</span> <span class="cite" data-src="AAP:11"></span></li>
+        <li>Generate one shot at 480p with Seedance 2.5 and Omni Reference; trim the tail flash. Then try a second style by changing only the Look Line. <span class="tag pdf">PDF</span> <span class="cite" data-src="AAP:12-14"></span></li>
+      </ul></div>
+    <div class="ms"><div class="msh"><span class="lvl i">Intermediate</span> M4 Deterministic previs &rarr; AI render (week 6-9)</div>
+      <ul>
+        <li>Render your Blender gray-box with solid-colour character stand-ins to MP4 (the deck builds the same thing in Three.js + Hyperframes). <span class="tag pdf">PDF</span> <span class="cite" data-src="DAF:6-7"></span></li>
+        <li>Upload in strict order (character &rarr; props &rarr; locations &rarr; previs) and prompt "Swap the gray shapes for @image1 ... following the motion in @video1". Call out cameras, never seconds. <span class="tag pdf">PDF</span> <span class="cite" data-src="DAF:8-10"></span></li>
+        <li>One location per generation, 3-9 shots and at most 6 references per part. <span class="tag pdf">PDF</span> <span class="cite" data-src="DAF:3|DAF:5"></span></li>
+      </ul></div>
+    <div class="ms"><div class="msh"><span class="lvl i">Intermediate</span> M5 Procedural sets and AI helpers (ongoing)</div>
+      <ul>
+        <li>Build a reusable Geometry Nodes set piece (fence, shelf, street) and drive it with one parameter. <span class="tag pdf">PDF</span> <span class="cite" data-src="BP:3|BP:12"></span></li>
+        <li>Ask Claude (Blender MCP) to write bpy tools for repetitive jobs: the 'AI toolmaker'. Review the scripts before running them. <span class="tag pdf">PDF</span> <span class="cite" data-src="BP:13|RA3:9"></span></li>
+        <li>Fill scenes with generated background props (never the hero), then retopologize and unwrap; try depth-map 2.5D parallax for backgrounds and Motion Gen-style blocking from phone video. <span class="tag pdf">PDF</span> <span class="cite" data-src="ABP:5|ABP:9|ABP:11"></span></li>
+      </ul></div>
+    <div class="ms"><div class="msh"><span class="lvl i">Intermediate</span> M6 Publish and learn</div>
+      <ul>
+        <li>Use vidIQ for keyword research, titles and thumbnails (free analysis tools; generation costs credits). <span class="tag gen">General</span></li>
+        <li>Keep a 'prompt book': Look Lines and action prompts that worked, so each new style is one loop. <span class="tag pdf">PDF</span> <span class="cite" data-src="AAP:14"></span></li>
+      </ul></div>
+  </div>
+
+  <h3>First project suggestion: "Off the Bed"</h3>
+  <div class="callout">
+    <p>A 20-24 s short about a part you designed in Fusion and printed on the Bambu coming to life. It ties all your tools together, and the planning follows the decks' four-shot rule. <span class="tag pdf">PDF</span> structure, <span class="tag gen">General</span> idea.</p>
+    <ol>
+      <li><b>Shot 1 (5 s):</b> close-up of the nozzle finishing the last layer; ends on the still, finished part. <i>(Model the bed at the real 256 &times; 256 mm in your mm-scale scene.)</i></li>
+      <li><b>Shot 2 (5 s):</b> slow push-in; the part twitches and hops off the plate; ends on the empty build plate.</li>
+      <li><b>Shot 3 (6 s):</b> the part walks across the desk (blocked with an armature, or with motion from a phone video); ends on a static desk lamp.</li>
+      <li><b>Shot 4 (5 s):</b> wide shot of the part next to its Fusion drawing on screen; ends on the empty desk.</li>
+    </ol>
+    <p><b>Path A (free):</b> render everything in Blender EEVEE/Cycles and edit in Resolve. <b>Path B (paid, quote first):</b> render the same shots as gray-box previs with the part in one solid colour, then restyle one shot in a chosen 'universe' (for example Claymation or 3D Family Film) through vidIQ's video models at 480p, and keep it only if it beats Path A. <b>Bonus:</b> print the 'hero' prop or a depth-map relief of a frame as a physical keepsake. <span class="cite" data-src="ABP:9"></span></p>
+  </div>
+</section>
+
+<section id="webtools" class="card searchable">
+  <h2>Web animation tools for your own pages</h2>
+  <p>Ways to add simple motion or 3D to web pages you build, from no-code to full engines. Most of this section is general practice; Three.js also appears in the decks as the code-based previs studio <span class="cite" data-src="DAF:6"></span>. For 3D models, export from Blender as <b>glTF 2.0 (.glb)</b> and keep them light (decimate or retopologize, bake textures, compress with Draco or Meshopt).</p>
+  <div class="tablewrap">
+  <table class="wt">
+    <thead><tr><th>Tool</th><th>What it is</th><th>Use it when</th><th>Difficulty</th></tr></thead>
+    <tbody>
+      <tr><td><b>CSS animations / transitions</b></td><td>Built-in <code>@keyframes</code>, transitions, transforms</td><td>Hover effects, fades, spins, simple loops; no library, works offline</td><td><span class="diff d1">Easy</span></td></tr>
+      <tr><td><b>SVG (+ CSS/SMIL)</b></td><td>Vector graphics you can animate</td><td>Logos, line-drawing reveals, diagrams, icons that stay sharp</td><td><span class="diff d1">Easy</span>-<span class="diff d2">Medium</span></td></tr>
+      <tr><td><b>Lottie</b></td><td>JSON vector animations played by lottie-web / dotLottie</td><td>Polished icon and UI micro-animations made in After Effects or LottieFiles</td><td><span class="diff d1">Easy</span> to embed</td></tr>
+      <tr><td><b>model-viewer</b></td><td>Google web component for glTF/GLB</td><td>Showing one of your models (for example a printed part) rotating and zoomable, with AR, using a single HTML tag</td><td><span class="diff d1">Easy</span></td></tr>
+      <tr><td><b>Spline</b></td><td>Browser 3D design tool with states and events</td><td>Designer-style interactive 3D hero scenes without coding (export or embed)</td><td><span class="diff d1">Easy</span>-<span class="diff d2">Medium</span></td></tr>
+      <tr><td><b>GSAP</b></td><td>JavaScript timeline tweening and ScrollTrigger</td><td>Sequenced, scroll-driven page animations; also animating three.js objects</td><td><span class="diff d2">Medium</span></td></tr>
+      <tr><td><b>Three.js</b></td><td>The standard JavaScript 3D library (WebGL/WebGPU)</td><td>Custom 3D scenes, product configurators, animated backgrounds, code-built previs</td><td><span class="diff d2">Medium</span>-<span class="diff d3">Hard</span></td></tr>
+      <tr><td><b>Babylon.js</b></td><td>Full web 3D engine (physics, GUI, inspector, XR)</td><td>Game-like or heavier interactive 3D apps</td><td><span class="diff d3">Hard</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="hint">Rule of thumb: CSS/SVG for 2D motion &rarr; Lottie for designed micro-animations &rarr; model-viewer to show a model &rarr; Three.js when you need your own 3D scene &rarr; Babylon.js for full 3D apps.</p>
+
+  <h3>Live demo: a Three.js scene</h3>
+  <p>A low-poly part spinning above a 256 &times; 256 mm print bed grid. <b>Three.js loads from a CDN (jsDelivr) when you are online.</b> Offline, a built-in canvas fallback draws a spinning wireframe instead, so the page still works.</p>
+  <div class="demo">
+    <canvas id="demoCanvas" width="800" height="420" aria-label="Spinning 3D demo"></canvas>
+    <div class="democtl">
+      <button id="demoPause" type="button">Pause</button>
+      <button id="demoWire" type="button">Toggle wireframe</button>
+      <span id="demoStatus" class="demostatus">Loading Three.js...</span>
+    </div>
+  </div>
+  <details class="code"><summary>Show the core Three.js code</summary>
+<pre><code>import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, w / h, 1, 5000);   // units: mm
+camera.position.set(260, 220, 320); camera.lookAt(0, 40, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444466, 1.2));
+const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(200, 400, 150); scene.add(sun);
+scene.add(new THREE.GridHelper(256, 16));                          // 256 x 256 mm bed
+const part = new THREE.Mesh(new THREE.TorusKnotGeometry(40, 13, 160, 20),
+  new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: 0.45, metalness: 0.1 }));
+part.position.y = 70; scene.add(part);
+renderer.setAnimationLoop(t =&gt; { part.rotation.y = t / 1000; renderer.render(scene, camera); });</code></pre>
+  </details>
+</section>
+
+<section id="sources" class="card">
+  <h2>Sources</h2>
+  <p class="hint">All six decks are in this page's <code>01NoteBookLM</code> folder (80 slides in total) were read page by page. The decks are image-only slide exports ("Gemini Notebook"), so the citations point to slide/page numbers. Tool and model names are reported as the decks give them; some (for example "GPT 6.3 Astra", "Cream 5.5") could not be checked independently.</p>
+  <div id="srcRoot" class="sources searchable"></div>
+</section>
+
+<footer class="foot">Built 2026-12-20 from the NotebookLM decks. Opens offline; only the Three.js demo uses the internet (with an offline fallback).</footer>
+</main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -8,11 +8,13 @@ public record ProjectLink(string Url, string Text);
 /// <summary>
 /// A studio project. Every project with a website gets an <c>Icon</c> and its <c>Links</c>.
 /// <c>Logos</c> shows several client logos side by side in the banner instead of one <c>ArtImage</c>.
+/// <c>Home</c> makes the card title a link to the project's own page on this site.
 /// </summary>
 public record Project(
     string Theme, string Eyebrow, string Title, string Status, string Description,
     string[] Stack, ArtKind Art, string[]? Numbers = null, string? Symbol = null,
-    string? Icon = null, ProjectLink[]? Links = null, string? ArtImage = null, string[]? Logos = null);
+    string? Icon = null, ProjectLink[]? Links = null, string? ArtImage = null, string[]? Logos = null,
+    string? Home = null);
 
 public record Job(
     string Company, string? Location, string Role, string Start, string End, string Industry,
@@ -99,12 +101,16 @@ public static class SiteData
             ["ESP32", "C++", "PlatformIO", "Wokwi", "Blender", "Fusion 360"], ArtKind.Symbol, Symbol: "⚡",
             Icon: "images/projects/illuminik.png",
             ArtImage: "images/projects/illuminik-wide.png",
+            Home: "/illuminik",
             Links:
             [
+                new("/illuminik", "sonikkode.com/illuminik"),
                 new("/ESP32WLED/master.html", "sonikkode.com/ESP32WLED"),
+                new("/Illuminik/3d-animation.html", "3D printing & animation"),
                 new("/CADGlossary", "CAD & 3D printing"),
                 new("/Illuminik/BallHat/index.html", "3D ball hat viewer"),
                 new("/Illuminik/Visor/index.html", "3D visor viewer"),
+                new("/Illuminik/AICGIAnimation/index.html", "AI CGI animation"),
             ]),
         new("venue", "Marketing · Venues", "Venue Marketing", "Live",
             "Advertising for bars, restaurants and event venues: promote specials, live shows and upcoming events to the people most likely to walk in.",

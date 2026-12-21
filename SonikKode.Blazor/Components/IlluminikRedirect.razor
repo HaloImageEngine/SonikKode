@@ -1,0 +1,15 @@
+@page "/illuminik"
+@inject NavigationManager Nav
+
+@* The Illuminik site is plain HTML in wwwroot/Illuminik, so leave Blazor with a full page load.
+   On IIS, web.config serves /illuminik/ as that folder's index.html. Other hosts (the dev server)
+   send /illuminik/ back to Blazor, so the second visit loads the file directly instead of looping. *@
+<p>Opening <a href="Illuminik/index.html">Illuminik</a>…</p>
+
+@code {
+    protected override void OnInitialized()
+    {
+        var target = Nav.Uri.EndsWith('/') ? "Illuminik/index.html" : "illuminik/";
+        Nav.NavigateTo(target, forceLoad: true, replace: true);
+    }
+}
