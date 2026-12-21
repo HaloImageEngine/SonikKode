@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illuminik · 3D Printing &amp; Animation · SonikKode</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { --bg: #1b1e24; --card: #242933; --line: #343b48; --ink: #eceff4; --muted: #a3acbc; --link: #9ae2ff; --print: #ff1f7a; --anim: #ff7a1a; --cad: #5b8cff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  a { color: var(--link); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+  .home { font-size: 13px; text-decoration: none; }
+  .home:hover { text-decoration: underline; }
+  header h1 { margin: 10px 0 4px; font-size: 30px; letter-spacing: -.4px; }
+  header p { margin: 0; color: var(--muted); max-width: 720px; }
+  section { margin-top: 34px; }
+  section h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 20px; }
+  section h2::before { content: ""; width: 10px; height: 22px; border-radius: 2px; background: var(--c); }
+  section > p { margin: 0 0 14px; color: var(--muted); }
+  .print { --c: var(--print); } .anim { --c: var(--anim); } .cad { --c: var(--cad); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .card { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--line); border-top: 3px solid var(--c);
+          border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s; }
+  .card:hover, .card:focus-visible { transform: translateY(-2px); border-color: var(--c); }
+  .card h3 { margin: 0; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .go { margin-top: auto; padding-top: 6px; color: var(--c); font-size: 13px; font-weight: 600; }
+  .decks { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .decks h3 { margin: 0 0 6px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .decks ul { margin: 0; padding-left: 18px; columns: 2 260px; }
+  .decks li { margin: 0 0 4px; break-inside: avoid; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="home" href="index.html">&larr; Illuminik</a> &nbsp; <a class="home" href="/">SonikKode home</a>
+  <h1>Illuminik: 3D Printing &amp; Animation</h1>
+  <p>Wearable lighting parts designed in Fusion 360 and Blender, printed on a Bambu printer, and brought to life with 3D and AI animation. Open a printed part in the 3D viewer, or dig into the animation research.</p>
+</header>
+
+<section class="print">
+  <h2>3D printing</h2>
+  <p>Interactive Three.js viewers of the printed parts. Drag to orbit, pull the pieces apart, and change the filament colours.</p>
+  <div class="grid">
+    <a class="card" href="BallHat/index.html">
+      <h3>Ball Hat V10</h3>
+      <p>Size 7 7/8 ball hat: crown and bill printed as separate parts.</p>
+      <span class="go">Open 3D viewer &rarr;</span>
+    </a>
+    <a class="card" href="Visor/index.html">
+      <h3>Visor V10</h3>
+      <p>Size 7 7/8 visor: crown and bill printed as separate parts.</p>
+      <span class="go">Open 3D viewer &rarr;</span>
+    </a>
+  </div>
+</section>
+
+<section class="anim">
+  <h2>Animation</h2>
+  <p>AI-assisted CGI, Blender and AI video research, with a plan for animating your own printed parts.</p>
+  <div class="grid">
+    <a class="card" href="AICGIAnimation/index.html">
+      <h3>AI CGI Animation Advances</h3>
+      <p>Searchable data tree, glossary, A-Z dictionary, strategy plan and a live Three.js print-bed demo, built from six NotebookLM decks.</p>
+      <span class="go">Open the report &rarr;</span>
+    </a>
+  </div>
+  <div class="decks">
+    <h3>Supporting decks (PDF, NotebookLM)</h3>
+    <ul>
+      <li><a href="AICGIAnimation/01NoteBookLM/AI_Animation_Production_Pipeline.pdf" target="_blank" rel="noopener">AI Animation Production Pipeline</a></li>
+      <li><a href="AICGIAnimation/01NoteBookLM/Beyond_Polygons.pdf" target="_blank" rel="noopener">Beyond Polygons</a></li>
+      <li><a href="AICGIAnimation/01NoteBookLM/Deterministic_AI_Filmmaking.pdf" target="_blank" rel="noopener">Deterministic AI Filmmaking</a></li>
+      <li><a href="AICGIAnimation/01NoteBookLM/The_AI-Assisted_Blender_Pipeline.pdf" target="_blank" rel="noopener">The AI-Assisted Blender Pipeline</a></li>
+      <li><a href="AICGIAnimation/01NoteBookLM/The_AI_Developer_MCP_Stack.pdf" target="_blank" rel="noopener">The AI Developer MCP Stack</a></li>
+      <li><a href="AICGIAnimation/01NoteBookLM/The_Race_to_Automate_3D.pdf" target="_blank" rel="noopener">The Race to Automate 3D</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cad">
+  <h2>Learn the terms</h2>
+  <p>Plain-language CAD glossary pages for the tools and processes used above.</p>
+  <div class="grid">
+    <a class="card" href="/CADGlossary/3d-printing">
+      <h3>3D printing glossary</h3>
+      <p>Slicers, supports, infill, PLA, PETG, TPU, warping, AMS and more.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    <a class="card" href="/CADGlossary/blender">
+      <h3>Blender glossary</h3>
+      <p>Keyframes, armatures, cameras, rendering, modifiers and bpy scripting.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    <a class="card" href="/ESP32WLED/master.html">
+      <h3>ESP32 Beginner Lab</h3>
+      <p>The electronics side of Illuminik: LEDs, WLED light shows and an MP3 player.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+  </div>
+</section>
+
+<footer>Illuminik · SonikKode. The 3D viewers and the animation demo load Three.js from the internet.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+@page "/CADGlossary/electronics/schematic"
+
+<TermPage Slug="electronics/schematic">
+    <Overview>
+        <p>A schematic shows what connects to what, using standard symbols, without regard to physical size or position. It is the map you design, check and debug from; the board layout is derived from it.</p>
+        <p>Read it by following nets: lines and matching labels are the same electrical connection. Power usually sits at the top, ground at the bottom, and signals flow left to right.</p>
+    </Overview>
+    <KeyPoints>
+        <li>Reference designators name parts: R resistor, C capacitor, D diode, U integrated circuit.</li>
+        <li>A dot marks a junction; lines crossing without one are not connected.</li>
+        <li>Same net label means connected.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Draw a 5 V supply, a resistor, an LED and ground.</li>
+        <li>Calculate the resistor: (supply - LED voltage) / current. For 5 V, 2 V and 10 mA that is 300 ohms, so use 330.</li>
+        <li>In Fusion Electronics place the symbols, draw nets and run the electrical rule check.</li>
+    </Practice>
+    <Mistake>Leaving the resistor out, or connecting an LED backward and thinking the code is wrong.</Mistake>
+    <Challenge>Draw the schematic for a button that pulls an ESP32 input to ground.</Challenge>
+</TermPage>

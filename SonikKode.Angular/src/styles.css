@@ -128,6 +128,8 @@ h3 { font-size: 1.5rem; letter-spacing: -.03em; }
 .gogi  { --accent: #ffd66e; --glow: #5c4210; }
 .family { --accent: #a8f59c; --glow: #1f5a2c; }
 .esp32 { --accent: #9ae2ff; --glow: #1b4f8f; }
+.venue { --accent: #ffb48a; --glow: #7a3a1b; }
+.invest { --accent: #8ff0c0; --glow: #1b6a4a; }
 .card-art {
   position: relative; min-height: 165px; display: flex; align-items: center; justify-content: center; gap: .75rem;
   background: radial-gradient(ellipse at 50% 100%, var(--glow), transparent 75%);
@@ -138,6 +140,8 @@ h3 { font-size: 1.5rem; letter-spacing: -.03em; }
 .card-art strong { font: 700 3.6rem var(--mono); text-shadow: 0 0 26px var(--accent); }
 .card-art:has(.card-portrait) { min-height: 220px; padding-block: .75rem; }
 .card-portrait { max-height: 200px; max-width: calc(100% - 1.5rem); width: auto; height: auto; object-fit: contain; border-radius: .7rem; box-shadow: 0 12px 28px #000a; }
+.card-art:has(.card-logo) { min-height: 220px; padding: 2.6rem 1rem 1rem; }
+.card-logo { flex: 0 1 220px; min-width: 0; height: 150px; padding: .7rem; object-fit: contain; background: #fff; border-radius: .7rem; box-shadow: 0 12px 28px #000a; }
 .frames { display: flex; gap: .4rem; padding: .5rem; border: 1px solid; border-radius: .3rem; transform: rotate(-8deg); }
 .frames i { width: 2rem; height: 2.35rem; border: 1px solid; border-radius: .15rem; background: linear-gradient(155deg, transparent 50%, #d2adff55 51%); }
 .status { position: absolute; top: .85rem; right: .85rem; padding: .15rem .55rem; border-radius: 999px; font: 600 .68rem/1.6 var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); background: #0008; box-shadow: inset 0 0 0 1px #ffffff22; }

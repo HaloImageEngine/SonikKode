@@ -1,0 +1,20 @@
+@page "/CADGlossary/basics/origin"
+
+<TermPage Slug="basics/origin">
+    <Overview>
+        <p>The origin is where every coordinate is measured from. Each design, component and object has one. Building symmetrically around it means you can mirror and center things using the built-in planes.</p>
+        <p>In Fusion the origin folder in the browser holds the point, three axes and three planes. In Blender the world origin is the center of the grid, and every object also has its own origin.</p>
+    </Overview>
+    <KeyPoints>
+        <li>Coordinates are written (X, Y, Z).</li>
+        <li>Center symmetric parts on the origin.</li>
+        <li>A slicer or another program uses the origin to decide where an import lands.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Start a sketch on the XY plane.</li>
+        <li>Draw a center rectangle starting exactly on the origin point.</li>
+        <li>Mirror a hole across the YZ plane and note that no extra helper plane is needed.</li>
+    </Practice>
+    <Mistake>Drawing far from the origin, which makes mirroring and exporting awkward.</Mistake>
+    <Challenge>Model a washer centered on the origin and read the coordinates of its outer edge.</Challenge>
+</TermPage>

@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/shader"
+
+<TermPage Slug="blender/shader">
+    <Overview>
+        <p>A shader is the math of how a surface scatters, reflects, absorbs or emits light. The Principled BSDF combines the common behaviours in one node with physically based inputs.</p>
+        <p>Emission, Transparent and Glass shaders cover special effects, and shaders can be mixed.</p>
+    </Overview>
+    <InTheInterface>
+        <p>The Shader Editor showing Principled BSDF wired into Material Output, with the result above.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Roughness 0 is mirror-sharp.</li>
+        <li>IOR and Transmission make glass.</li>
+        <li>Emission makes glowing parts.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Open the Shading workspace.</li>
+        <li>Raise Transmission to 1.</li>
+        <li>Replace it with an Emission node.</li>
+    </Practice>
+    <Mistake>Cranking values outside realistic ranges and wondering why it looks odd.</Mistake>
+    <Challenge>Imitate a soft glowing translucent letter.</Challenge>
+</TermPage>

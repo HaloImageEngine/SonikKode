@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/subdivision-surface"
+
+<TermPage Slug="blender/subdivision-surface">
+    <Overview>
+        <p>This modifier splits each face and relaxes the result toward a smooth surface (Catmull-Clark). A cube becomes nearly a ball; edge loops placed near corners hold them sharper.</p>
+        <p>Each extra level multiplies face count by about four.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A cube with Subdivision level 2: wireframe shows the denser, rounded result.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Ctrl+2 adds level 2 quickly.</li>
+        <li>Edge crease (Shift+E) holds edges.</li>
+        <li>Viewport and render levels are separate.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Add the modifier to a cube.</li>
+        <li>Raise levels from 1 to 3.</li>
+        <li>Add a loop cut near one end and watch it sharpen.</li>
+    </Practice>
+    <Mistake>Setting level 6 and freezing the computer.</Mistake>
+    <Challenge>Model a smooth pebble button with crisp base edge.</Challenge>
+</TermPage>

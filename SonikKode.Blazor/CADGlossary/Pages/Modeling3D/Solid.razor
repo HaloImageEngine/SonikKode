@@ -1,0 +1,20 @@
+@page "/CADGlossary/3d-modeling/solid"
+
+<TermPage Slug="3d-modeling/solid">
+    <Overview>
+        <p>A solid has a clear inside and outside with no gaps. Only then can software compute volume and mass, cut it with other solids, and slice it reliably.</p>
+        <p>In mesh tools the same idea is called manifold or watertight.</p>
+    </Overview>
+    <KeyPoints>
+        <li>Every edge is shared by exactly two faces.</li>
+        <li>Solids support fillet, shell and boolean tools.</li>
+        <li>Zero-thickness features are not printable.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Create a box and read its volume in Properties.</li>
+        <li>Delete one face and note it becomes a surface body.</li>
+        <li>Use Stitch to close it again.</li>
+    </Practice>
+    <Mistake>Importing a mesh and assuming it is solid without checking.</Mistake>
+    <Challenge>Turn a closed set of surfaces into a solid with Stitch.</Challenge>
+</TermPage>

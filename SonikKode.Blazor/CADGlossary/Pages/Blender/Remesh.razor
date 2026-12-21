@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/remesh"
+
+<TermPage Slug="blender/remesh">
+    <Overview>
+        <p>Remeshing throws away the old wiring and builds a new, even one over the same shape. Voxel mode is common for sculpting and for fusing overlapping pieces into one watertight skin.</p>
+        <p>Small voxel size keeps detail but creates many faces.</p>
+    </Overview>
+    <InTheInterface>
+        <p>Suzanne with a Voxel Remesh modifier, showing the uniform grid of new faces.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Voxel, Blocks, Smooth and Sharp modes.</li>
+        <li>Ctrl+R in Sculpt Mode remeshes by voxel.</li>
+        <li>UVs and clean loops are lost.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Join two overlapping spheres.</li>
+        <li>Add Remesh in Voxel mode.</li>
+        <li>Halve the voxel size and compare face counts.</li>
+    </Practice>
+    <Mistake>A tiny voxel size on a large model, exhausting memory.</Mistake>
+    <Challenge>Merge several shapes into a single printable blob.</Challenge>
+</TermPage>

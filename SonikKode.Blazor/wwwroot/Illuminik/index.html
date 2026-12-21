@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Illuminik · ESP32 Beginner Lab · SonikKode</title>
+    <meta
+      name="description"
+      content="Illuminik: learn ESP32 electronics from your first blinking LED to a mini WLED light show and an MP3 player. Built with Three.js and vanilla JavaScript."
+    />
+    <link rel="apple-touch-icon" href="assets/illuminik-icon.png" />
+    <link rel="icon" href="assets/illuminik-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <div id="loader" aria-hidden="true"><span>Warming up the filaments…</span></div>
+
+    <nav class="nav">
+      <a href="#home" class="logo">
+        <img src="assets/illuminik-logo.png" alt="Illuminik home" width="150" height="60" />
+      </a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#start">Get started</a></li>
+        <li><a href="#shopping">Parts</a></li>
+        <li><a href="#cad">3D &amp; CAD</a></li>
+      </ul>
+    </nav>
+
+    <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+
+    <main>
+      <header id="home" class="hero">
+        <h1 class="sr-only">Illuminik</h1>
+        <p class="eyebrow"><span class="dot"></span>SonikKode · ESP32 Beginner Lab</p>
+        <p class="lead">
+          Learn ESP32 electronics from your first blinking LED to a mini <strong>WLED light show</strong> and an
+          <strong>MP3 player</strong>.
+        </p>
+        <div class="actions">
+          <a href="#projects" class="btn">Browse projects →</a>
+          <a href="#shopping" class="btn ghost">Shopping list</a>
+        </div>
+        <button id="replay" class="replay" type="button">↻ Replay flyby</button>
+        <p class="scroll-hint">Move your mouse to turn the word · Scroll to fly through the lab ↓</p>
+      </header>
+
+      <blockquote class="glass">
+        <p>Try every project <span class="grad">free</span> in the Wokwi simulator, then build it for real.</p>
+      </blockquote>
+
+      <section id="about" class="glass left">
+        <p class="kicker">01 · What is Illuminik</p>
+        <h2>Light you build yourself 💡</h2>
+        <p>
+          Illuminik is the ESP32 Beginner Lab from SonikKode. You start with a single blinking LED and, project by
+          project, work up to a full WLED light show and a working MP3 player.
+        </p>
+        <p>
+          The glowing structures are designed in <strong>Blender</strong> and <strong>Fusion 360</strong>, then
+          printed on Bambu 3D printers to hold the lights.
+        </p>
+        <ul class="tags">
+          <li>ESP32</li>
+          <li>C++</li>
+          <li>PlatformIO</li>
+          <li>Wokwi</li>
+          <li>Blender</li>
+          <li>Fusion 360</li>
+        </ul>
+        <div class="stats">
+          <div><strong>4</strong><span>Projects</span></div>
+          <div><strong>$0</strong><span>To start in the simulator</span></div>
+          <div><strong>$94+</strong><span>All parts for every project</span></div>
+          <div><strong>1</strong><span>ESP32 board runs every project</span></div>
+        </div>
+      </section>
+
+      <section id="projects" class="glass">
+        <p class="kicker">02 · Projects</p>
+        <h2>Each one builds on the last</h2>
+        <p>Start with Project 01. Every project runs in Wokwi before you buy a single part.</p>
+        <div class="cards">
+          <a class="card" href="/ESP32WLED/01SimpleDiagram/index.html">
+            <span class="num o">01</span>
+            <div>
+              <h3>ESP32 Beginner Lab</h3>
+              <p>Five step-by-step lessons on one circuit, ending in a mini WLED light show.</p>
+              <span class="price">All new $55–$84</span>
+            </div>
+          </a>
+          <a class="card" href="/ESP32WLED/01SimpleProject02/index.html">
+            <span class="num b">02</span>
+            <div>
+              <h3>Pedestrian Crossing Traffic Light</h3>
+              <p>A traffic light for cars plus a crosswalk button, WALK light and beeper for people.</p>
+              <span class="price">All new $47–$72</span><span class="price">+$5–$8 after 01</span>
+            </div>
+          </a>
+          <a class="card" href="/ESP32WLED/01SimpleProject03/index.html">
+            <span class="num y">03</span>
+            <div>
+              <h3>Mini Weather Station</h3>
+              <p>Measure temperature and humidity and show them on an LCD screen.</p>
+              <span class="price">All new $59–$89</span><span class="price">+$17–$25 after 01</span>
+            </div>
+          </a>
+          <a class="card" href="/ESP32WLED/01SP_MP3Player/index.html">
+            <span class="num w">04</span>
+            <div>
+              <h3>ESP32 MP3 Player</h3>
+              <p>Play your own MP3 songs from a microSD card, with buttons and a volume knob.</p>
+              <span class="price">All new $65–$100</span><span class="price">+$17–$27 after 01</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <blockquote class="glass">
+        <p>From one blinking LED to a <span class="grad">16-bulb light show</span>.</p>
+      </blockquote>
+
+      <section id="start" class="glass left">
+        <p class="kicker">03 · Get started</p>
+        <h2>Free, and no parts needed</h2>
+        <ol class="steps">
+          <li>Install <strong>VS Code</strong> with the <strong>PlatformIO IDE</strong> and <strong>Wokwi Simulator</strong> extensions.</li>
+          <li>Get a free Wokwi license: <kbd>F1</kbd> → <em>Wokwi: Request a New License</em>.</li>
+          <li>Open a project folder, build with the ✓ in the status bar, then <kbd>F1</kbd> → <em>Wokwi: Start Simulator</em>.</li>
+        </ol>
+      </section>
+
+      <section id="shopping" class="glass">
+        <p class="kicker">04 · Shopping list</p>
+        <h2>One kit, all four projects</h2>
+        <p>Most parts come in multi-packs, so one of each covers all 4 projects.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Est. price</th><th>Where to buy</th></tr>
+            </thead>
+            <tbody id="parts"></tbody>
+            <tfoot>
+              <tr><td>Estimated total</td><td>$94–$144</td><td></td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="note">
+          Money-saving tip: an
+          <a href="https://www.amazon.com/s?k=ESP32+starter+kit" target="_blank" rel="noopener">ESP32 starter kit ↗</a>
+          (about $25–$45) usually bundles the board, breadboard, wires, LEDs, resistors, buttons, a buzzer and often a
+          sensor and LCD. Prices are rough US-dollar estimates for typical Amazon listings and change often.
+        </p>
+      </section>
+
+      <blockquote class="glass">
+        <p>Designed in CAD. <span class="grad">Printed in 3D.</span> Lit by an ESP32.</p>
+      </blockquote>
+
+      <section id="cad" class="glass left">
+        <p class="kicker">05 · 3D &amp; CAD</p>
+        <h2>The lighting structures</h2>
+        <p>Explore the 3D-printed wearables in the browser, see how they are animated, or learn the CAD terms behind them.</p>
+        <div class="link-grid">
+          <a href="BallHat/index.html">🧢 3D ball hat viewer</a>
+          <a href="Visor/index.html">🕶️ 3D visor viewer</a>
+          <a href="3d-animation.html">🖨️ 3D printing &amp; animation</a>
+          <a href="AICGIAnimation/index.html">🎬 AI CGI animation report</a>
+          <a href="/CADGlossary">📐 CAD &amp; 3D printing glossary</a>
+          <a href="/ESP32WLED/master.html">🔌 All ESP32 projects</a>
+        </div>
+      </section>
+
+      <footer>
+        <a href="/">
+          <img src="assets/logo-wide.webp" alt="SonikKode" width="220" height="70" />
+        </a>
+        <p>© <span id="year"></span> SonikKode · Built by William D Beaty · Three.js &amp; vanilla JS</p>
+      </footer>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+@page "/CADGlossary/basics/clearance"
+
+<TermPage Slug="basics/clearance">
+    <Overview>
+        <p>Clearance is the space you design between two parts so they can actually go together. Without it, a 10 mm peg in a 10 mm hole will jam because real printed surfaces are bumpy and slightly oversize.</p>
+        <p>Typical FDM starting points are about 0.1 mm per side for a tight fit, 0.2 mm for sliding and 0.4 mm or more for loose. Treat them as starting points to test.</p>
+    </Overview>
+    <KeyPoints>
+        <li>State whether a gap is per side or total.</li>
+        <li>Larger parts and warping materials need more.</li>
+        <li>Put the clearance in a named parameter so you can tune every fit at once.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Create a user parameter called gap = 0.15 mm.</li>
+        <li>Model a lid lip offset from the box wall by gap.</li>
+        <li>Print, test, change the parameter and reprint.</li>
+    </Practice>
+    <Mistake>Applying the gap twice, once on each part, and ending up sloppy.</Mistake>
+    <Challenge>Make a sliding drawer and find the smallest gap that still slides.</Challenge>
+</TermPage>

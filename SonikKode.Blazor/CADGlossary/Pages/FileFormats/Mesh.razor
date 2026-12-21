@@ -1,0 +1,20 @@
+@page "/CADGlossary/file-formats/mesh"
+
+<TermPage Slug="file-formats/mesh">
+    <Overview>
+        <p>A mesh approximates a shape using flat polygons joined at vertices. Detail costs polygons. Meshes are what games, scans, sculpting and 3D printing use.</p>
+        <p>Converting a mesh to an exact CAD solid is possible but often messy, because the software must guess where the real surfaces were.</p>
+    </Overview>
+    <KeyPoints>
+        <li>Vertices, edges, faces.</li>
+        <li>Resolution sets smoothness.</li>
+        <li>Must be watertight to slice well.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Open an STL in Blender.</li>
+        <li>Enter Edit Mode and examine the triangles.</li>
+        <li>Insert it into Fusion and inspect with the Mesh tab.</li>
+    </Practice>
+    <Mistake>Converting a million-triangle scan directly into a solid.</Mistake>
+    <Challenge>Compare a CAD cylinder with its exported mesh.</Challenge>
+</TermPage>

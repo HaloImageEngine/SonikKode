@@ -1,0 +1,20 @@
+@page "/CADGlossary/basics/units"
+
+<TermPage Slug="basics/units">
+    <Overview>
+        <p>Units tell the software what a number means. A model exported in mm and read as inches is 25.4 times the wrong size. STL files carry no units at all, so the receiving program has to guess; 3MF records them.</p>
+        <p>Fusion shows whatever you choose in Document Settings, but its scripting interface always works in centimetres. Blender uses metres by default; you can set the display to millimetres under Scene properties.</p>
+    </Overview>
+    <KeyPoints>
+        <li>1 inch = 25.4 mm exactly.</li>
+        <li>You may type a unit with a value, such as 0.5 in, in a mm design.</li>
+        <li>Check overall size in the slicer before printing.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Open Document Settings in Fusion and confirm mm.</li>
+        <li>Type 1 in into a dimension and see it convert.</li>
+        <li>Export STL and measure it in the slicer.</li>
+    </Practice>
+    <Mistake>Assuming the import is the right size because it looks right on screen.</Mistake>
+    <Challenge>Convert a 2 x 3 inch board outline into mm and model it.</Challenge>
+</TermPage>

@@ -4,7 +4,7 @@
     <div class="shell">
         <div class="section-heading">
             <div><p class="eyebrow"><i></i> 01 · Studio projects</p><h2 id="projects-title">What’s running, what’s next</h2></div>
-            <p>Eight projects across web apps, music, games, storytelling and electronics.</p>
+            <p>Ten projects across web apps, music, games, storytelling, electronics, advertising and investing.</p>
         </div>
         <div class="grid">
             @foreach (var p in SiteData.Projects)
@@ -14,6 +14,13 @@
                         @if (p.ArtImage is not null)
                         {
                             <img class="card-portrait" src="@p.ArtImage" alt="">
+                        }
+                        else if (p.Logos is not null)
+                        {
+                            @foreach (var logo in p.Logos)
+                            {
+                                <img class="card-logo" src="@logo" alt="">
+                            }
                         }
                         else
                         {
@@ -42,7 +49,14 @@
                             {
                                 <img class="card-icon" src="@p.Icon" alt="" width="40" height="40" loading="lazy">
                             }
-                            <h3>@p.Title</h3>
+                            @if (p.Home is not null)
+                            {
+                                <h3><a class="card-home" href="@p.Home">@p.Title <span aria-hidden="true">→</span></a></h3>
+                            }
+                            else
+                            {
+                                <h3>@p.Title</h3>
+                            }
                         </div>
                         <p>@p.Description</p>
                         @if (p.Stack.Length > 0)
@@ -54,14 +68,18 @@
                                 }
                             </ul>
                         }
-                        @if (p.Links is { Length: > 0 })
+                        @if (p.Links is { Length: > MaxOpenLinks })
                         {
-                            <ul class="card-links" aria-label="Web addresses">
-                                @foreach (var l in p.Links)
-                                {
-                                    <li><a class="card-link" href="@l.Url" target="_blank" rel="noopener">@l.Text <span aria-hidden="true">↗</span></a></li>
-                                }
-                            </ul>
+                            <div class="card-links">
+                                <details class="card-more">
+                                    <summary>Links (@p.Links.Length)</summary>
+                                    @LinkList(p.Links)
+                                </details>
+                            </div>
+                        }
+                        else if (p.Links is { Length: > 0 })
+                        {
+                            <div class="card-links">@LinkList(p.Links)</div>
                         }
                     </div>
                 </article>
@@ -69,3 +87,17 @@
         </div>
     </div>
 </section>
+
+@code {
+    private const int MaxOpenLinks = 2;
+
+    private static RenderFragment LinkList(ProjectLink[] links) => __builder =>
+    {
+        <ul class="card-link-list" aria-label="Web addresses">
+            @foreach (var l in links)
+            {
+                <li><a class="card-link" href="@l.Url" target="_blank" rel="noopener">@l.Text <span aria-hidden="true">↗</span></a></li>
+            }
+        </ul>
+    };
+}

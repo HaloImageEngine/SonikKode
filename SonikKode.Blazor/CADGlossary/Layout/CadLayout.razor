@@ -1,0 +1,53 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<div class="shell">
+    <aside>
+        @* target="_top" makes this a full page load, so index.html can switch back to the main site's stylesheet. *@
+        <a href="/" target="_top">← SonikKode</a>
+        <a class="brand" href="@Catalog.Root">📐 CAD Training</a>
+        <nav aria-label="Categories">
+            @foreach (var category in Catalog.Categories)
+            {
+                var open = current == category.Slug || current.StartsWith(category.Slug + "/");
+                <a class="cat @(open ? "on" : "")" href="@Catalog.Url(category.Slug)">@category.Icon @category.Name</a>
+                @if (open)
+                {
+                    <div class="sub">
+                        @foreach (var term in Catalog.InCategory(category.Slug))
+                        {
+                            <a class="@(current == term.Slug ? "on" : "")" href="@Catalog.Url(term.Slug)">@term.Name</a>
+                        }
+                    </div>
+                }
+            }
+        </nav>
+    </aside>
+    <main>
+        @Body
+    </main>
+</div>
+
+@code {
+    // The address of the page being shown, for example "blender/edit-mode".
+    private string current = "";
+
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    protected override void OnParametersSet() => ReadAddress();
+
+    private void ReadAddress()
+    {
+        var path = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].Trim('/');
+        current = path.StartsWith(Catalog.Root + "/", StringComparison.OrdinalIgnoreCase) ? path[(Catalog.Root.Length + 1)..] : "";
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        ReadAddress();
+        StateHasChanged();
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

@@ -1,5 +1,5 @@
 export interface Project {
-  theme: 'lotto' | 'tech' | 'vee' | 'gogi' | 'family' | 'reno' | 'gamez' | 'esp32';
+  theme: 'lotto' | 'tech' | 'vee' | 'gogi' | 'family' | 'reno' | 'gamez' | 'esp32' | 'venue' | 'invest';
   eyebrow: string;
   title: string;
   description: string;
@@ -10,6 +10,8 @@ export interface Project {
   symbol?: string;
   /** Illustration shown in the card banner. */
   artImage?: string;
+  /** Client logos shown side by side in the banner instead of one `artImage`. */
+  logos?: string[];
   /** Site icon shown beside the title. Every project with a website gets one. */
   icon?: string;
   /** Web addresses for the project; `text` is the address shown on the card. */
@@ -118,12 +120,34 @@ export const PROJECTS: Project[] = [
   },
   {
     theme: 'esp32', eyebrow: 'Electronics · ESP32 Beginner Lab', title: 'Illuminik', status: 'Live',
-    description: 'Beginner ESP32 projects you can run free in the Wokwi simulator, then build for real: from a blinking LED to a mini WLED light show and an MP3 player.',
+    description: 'Learn ESP32 electronics from your first blinking LED to a mini WLED light show and an MP3 player. Try each project free in the Wokwi simulator, then build it for real. Blender and Fusion 360 CAD skills are used with Bambu printers to create the lighting structures.',
     stack: ['ESP32', 'C++', 'PlatformIO', 'Wokwi'],
     art: 'symbol', symbol: '⚡',
     artImage: 'images/projects/illuminik-wide.png',
     icon: 'images/projects/illuminik.png',
-    links: [{ url: '/ESP32WLED/master.html', text: 'sonikkode.com/ESP32WLED' }],
+    links: [
+      { url: '/ESP32WLED/master.html', text: 'sonikkode.com/ESP32WLED' },
+      { url: '#', text: 'CAD & 3D printing (coming soon)' }, // TODO: placeholder, replace '#' with the real address
+    ],
+  },
+  {
+    theme: 'venue', eyebrow: 'Marketing · Venues', title: 'Venue Marketing', status: 'Live',
+    description: 'Advertising for bars, restaurants and event venues: promote specials, live shows and upcoming events to the people most likely to walk in.',
+    stack: [],
+    art: 'symbol', symbol: '★',
+    logos: ['images/projects/thai-orange.png', 'images/projects/gogi-time.png'],
+    links: [
+      { url: 'https://thaiorangelakeworth.com', text: 'thaiorangelakeworth.com' },
+      { url: 'https://getgogi.com', text: 'getgogi.com' },
+    ],
+  },
+  {
+    theme: 'invest', eyebrow: 'Finance · Education', title: 'Investment Strategies', status: 'Live',
+    description: 'A place to learn and compare investment strategies in plain language, from long-term basics to weighing risk against reward. For education only, not financial advice.',
+    stack: [],
+    art: 'symbol', symbol: '$',
+    artImage: 'images/projects/sonikinvest-wide.png',
+    links: [{ url: 'https://invest.sonikgamez.com', text: 'invest.sonikgamez.com' }],
   },
 ];
 

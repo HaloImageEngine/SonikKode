@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/manifold-non-manifold"
+
+<TermPage Slug="blender/manifold-non-manifold">
+    <Overview>
+        <p>A manifold mesh could hold water: every edge borders exactly two faces. Holes, internal faces, loose edges and three faces on one edge make it non-manifold, and a slicer cannot be sure what is solid.</p>
+        <p>Blender can find these for you.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A cube with its top removed: Select Non Manifold has highlighted the open boundary edges.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Select then Select All by Trait then Non Manifold.</li>
+        <li>F fills a hole; M merges doubles.</li>
+        <li>The 3D-Print Toolbox extension reports problems.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Delete a cube's top face.</li>
+        <li>Run Select Non Manifold.</li>
+        <li>Press F to close it and run it again.</li>
+    </Practice>
+    <Mistake>Exporting a visually fine mesh with a hidden internal face.</Mistake>
+    <Challenge>Check a downloaded model and repair every issue.</Challenge>
+</TermPage>

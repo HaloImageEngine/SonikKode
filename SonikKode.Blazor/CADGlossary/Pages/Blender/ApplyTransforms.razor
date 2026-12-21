@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/apply-transforms"
+
+<TermPage Slug="blender/apply-transforms">
+    <Overview>
+        <p>Objects remember rotation and scale separately from the mesh. Applying bakes them into the vertices and resets the numbers, so bevels, modifiers and exports behave evenly.</p>
+        <p>Press Ctrl+A in Object Mode and choose what to apply.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A stretched cube with the sidebar (N) open: the Scale values are not 1, which is the sign that they should be applied.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Scale should read 1, 1, 1 before beveling or exporting.</li>
+        <li>Apply Rotation and Scale is the common choice.</li>
+        <li>Applying Location moves the origin to the world center.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Scale a cube with S X 3.</li>
+        <li>Bevel it and notice uneven width.</li>
+        <li>Undo, press Ctrl+A then Scale, and bevel again.</li>
+    </Practice>
+    <Mistake>Exporting for print with unapplied scale and getting odd sizes.</Mistake>
+    <Challenge>Check every object in a scene for unapplied scale.</Challenge>
+</TermPage>

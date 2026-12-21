@@ -1,0 +1,20 @@
+@page "/CADGlossary/3d-modeling/fillet"
+
+<TermPage Slug="3d-modeling/fillet">
+    <Overview>
+        <p>A fillet replaces a sharp edge with a smooth curve of a given radius. It improves comfort and looks and spreads stress at inside corners.</p>
+        <p>On FDM parts, a fillet on the bottom edge can leave an unsupported curve, so a chamfer is often better there.</p>
+    </Overview>
+    <KeyPoints>
+        <li>Press F in Fusion.</li>
+        <li>Radius must fit the neighbouring faces.</li>
+        <li>Variable and rule-based fillets exist.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Extrude a box.</li>
+        <li>Select the top edges and press F.</li>
+        <li>Drag the radius and note where it fails.</li>
+    </Practice>
+    <Mistake>A radius larger than the wall, which errors out or breaks geometry.</Mistake>
+    <Challenge>Add a 3 mm inside fillet to an L bracket and describe why it is stronger.</Challenge>
+</TermPage>

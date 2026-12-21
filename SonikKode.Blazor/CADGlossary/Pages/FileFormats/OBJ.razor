@@ -1,0 +1,20 @@
+@page "/CADGlossary/file-formats/obj"
+
+<TermPage Slug="file-formats/obj">
+    <Overview>
+        <p>OBJ is a long-standing text mesh format. It can include UV coordinates and normals, and a companion .mtl file names materials and textures.</p>
+        <p>It is common for exchanging models between art and rendering tools.</p>
+    </Overview>
+    <KeyPoints>
+        <li>Keep .obj, .mtl and images together.</li>
+        <li>Supports polygons beyond triangles.</li>
+        <li>Axis and scale conventions differ between programs.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Export a textured cube from Blender.</li>
+        <li>Open the .obj in a text editor and find v and f lines.</li>
+        <li>Import it back.</li>
+    </Practice>
+    <Mistake>Sending only the .obj and losing the textures.</Mistake>
+    <Challenge>Count vertices by reading the file.</Challenge>
+</TermPage>

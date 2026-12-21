@@ -11,7 +11,20 @@
     <title>SonikKode — Independent Software Studio by William D Beaty</title>
     <base href="/" />
     <link rel="preload" id="webassembly" />
-    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/app.css" id="site-css" />
+    <!-- The CAD glossary has its own look: swap the stylesheet and load its animated diagrams -->
+    <script>
+        if (/^\/CADGlossary(\/|$)/i.test(location.pathname)) {
+            document.getElementById("site-css").href = "CADGlossary/app.css";
+            for (const name of ["core", "basics", "modeling", "blender", "printing", "electronics"]) {
+                const s = document.createElement("script");
+                s.src = `CADGlossary/js/visuals/${name}.js`;
+                s.async = false; // keep this order
+                if (name === "electronics") s.onload = () => CadViz.start();
+                document.head.append(s);
+            }
+        }
+    </script>
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <script type="importmap"></script>
@@ -25,6 +38,8 @@
         <a href="." class="reload">Reload</a>
     </div>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <!-- Animated project banners (Three.js loads only when a banner with an effect is on the page) -->
+    <script type="module" src="js/card-fx.js"></script>
     <script>addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });</script>
 </body>
 

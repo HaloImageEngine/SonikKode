@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/blend"
+
+<TermPage Slug="blender/blend">
+    <Overview>
+        <p>A .blend file stores your whole session: every object, mesh, material, node tree, camera, animation, text script and even the screen layout. Blender also writes .blend1 backups when you save over a file.</p>
+        <p>Linked or appended data lets one .blend borrow assets from another, and textures can be packed inside the file.</p>
+    </Overview>
+    <InTheInterface>
+        <p>The Outliner lists the data saved in the file. The default file holds a Camera, a Cube and a Light inside one Collection.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Ctrl+S saves; Shift+Ctrl+S saves as.</li>
+        <li>File then Append copies data in from another .blend.</li>
+        <li>File then External Data then Pack Resources keeps textures with the file.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Save the default scene to a new folder.</li>
+        <li>Make a change and save again, then find the .blend1 backup.</li>
+        <li>Use Append to pull one object into a new file.</li>
+    </Practice>
+    <Mistake>Moving a .blend away from its external textures, which then show pink.</Mistake>
+    <Challenge>Use Save Incremental to keep numbered versions of a project.</Challenge>
+</TermPage>

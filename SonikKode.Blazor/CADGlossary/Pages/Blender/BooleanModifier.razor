@@ -1,0 +1,23 @@
+@page "/CADGlossary/blender/boolean-modifier"
+
+<TermPage Slug="blender/boolean-modifier">
+    <Overview>
+        <p>It performs union, difference or intersect between the object and a second object or collection, without permanently cutting until applied. Move the cutter and the hole moves.</p>
+        <p>Exact solver is the dependable choice; both meshes should be manifold.</p>
+    </Overview>
+    <InTheInterface>
+        <p>A Difference boolean using a wireframe cylinder as the cutter through a cube.</p>
+    </InTheInterface>
+    <KeyPoints>
+        <li>Hide the cutter or display it as wire.</li>
+        <li>Overlap cutters slightly past surfaces.</li>
+        <li>Check normals if results look inverted.</li>
+    </KeyPoints>
+    <Practice>
+        <li>Place a cylinder through a cube.</li>
+        <li>Add Boolean to the cube and choose the cylinder.</li>
+        <li>Set the cylinder to Wire display and move it.</li>
+    </Practice>
+    <Mistake>Deleting the cutter before applying, which removes the hole.</Mistake>
+    <Challenge>Cut four screw holes with one cutter collection.</Challenge>
+</TermPage>
