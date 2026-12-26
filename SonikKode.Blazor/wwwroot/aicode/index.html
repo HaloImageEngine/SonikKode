@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Code Skills · PowerToys case study · SonikKode</title>
+  <meta name="description" content="AI Code Skills: how the Microsoft PowerToys source repository teaches AI coding agents (Claude Code and GitHub Copilot) with skills, custom agents, slash-command prompts and per-folder rule files." />
+  <meta name="theme-color" content="#060a16" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/aicode/aicode.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/aicode/">AI Code <span>Skills</span></a>
+      <nav aria-label="Section">
+        <a href="/aicode/" aria-current="page">Index</a>
+        <a href="/aicode/glossary.html">Glossary</a>
+        <a href="#wiring">Wiring</a>
+        <a href="#skills">Skills</a>
+        <a href="#agents">Agents</a>
+        <a href="#modules">Modules</a>
+        <a href="/">SonikKode</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Case study · Microsoft PowerToys source</p>
+      <h1>How a big repo <span>teaches AI coding agents</span></h1>
+      <p>
+        Microsoft PowerToys is a large open-source Windows project in C++ and C#. Its repository also carries a
+        complete instruction layer for AI coding agents: skills, custom agents, slash-command prompts and
+        rule files that load by folder. One set of files serves both <b>Claude Code</b> and <b>GitHub Copilot</b>.
+      </p>
+      <p>
+        This page documents that layer from a local source clone (commit <code>956d363</code>, December 2026), next to the
+        PowerToys app itself (v0.102, installed with WinGet). New words are explained in the
+        <a href="/aicode/glossary.html">glossary</a>.
+      </p>
+      <div class="stats">
+        <div class="stat"><b>7</b><span>skills</span></div>
+        <div class="stat"><b>3</b><span>custom agents</span></div>
+        <div class="stat"><b>6</b><span>slash-command prompts</span></div>
+        <div class="stat"><b>10</b><span>rule files by folder</span></div>
+        <div class="stat"><b>31</b><span>PowerToys utilities</span></div>
+      </div>
+    </div>
+
+    <!-- 1. Wiring -->
+    <section id="wiring">
+      <h2>1. One source, two AI tools</h2>
+      <p class="lead">
+        Copilot reads <code>.github/</code>; Claude Code reads <code>.claude/</code>. PowerToys keeps the real files in
+        <code>.github/</code> and makes every <code>.claude/</code> entry a symbolic link to them, so the two tools never drift apart.
+      </p>
+      <div class="card">
+        <div class="wire">
+          <div class="head">Claude Code looks for</div><div class="arrow head"></div><div class="head">Real file in the repo</div>
+          <div>.claude/CLAUDE.md</div><div class="arrow">→</div><div>.github/copilot-instructions.md</div>
+          <div>.claude/skills/</div><div class="arrow">→</div><div>.github/skills/</div>
+          <div>.claude/agents/</div><div class="arrow">→</div><div>.github/agents/</div>
+          <div>.claude/commands/</div><div class="arrow">→</div><div>.github/prompts/</div>
+          <div>.claude/rules/</div><div class="arrow">→</div><div>.github/instructions/</div>
+        </div>
+      </div>
+      <div class="note">
+        <b>Layers, from broad to narrow:</b> <code>AGENTS.md</code> at the repo root is the full contributor guide.
+        <code>copilot-instructions.md</code> (Claude's <code>CLAUDE.md</code>) is the short version loaded every session.
+        Rule files load only when the agent works inside their folders. Skills, agents and prompts load only when a task asks for them.
+      </div>
+    </section>
+
+    <!-- 2. Skills -->
+    <section id="skills">
+      <h2>2. Skills</h2>
+      <p class="lead">
+        A skill is a folder with a <code>SKILL.md</code> file and optional <code>references/</code> and scripts. The agent reads
+        only each skill's <b>name and description</b> at first, and loads the rest when a request matches. That's why every
+        description below says <i>what</i> the skill does, <i>when</i> to use it, and the keywords people type.
+      </p>
+      <div class="scroll">
+        <table>
+          <tr><th>Skill</th><th>What it does</th><th>Use it when</th></tr>
+          <tr><td><code>powertoys-verification</code></td><td>Drives the installed or sideloaded app with the winapp CLI (UI Automation, named events, settings.json edits, clipboard, GPO, SendInput) and gives a PASS / FAIL / BLOCKED verdict per checklist item, with evidence.</td><td>Verifying a module's release checklist, validating a pull request, signing off a release or hotfix.</td></tr>
+          <tr><td><code>release-note-generation</code></td><td>Collects merged PRs from a milestone or commit range, labels and groups them, summarises each, and drafts stable or preview release notes.</td><td>"Create release notes", "summarise milestone PRs", preparing a draft preview release.</td></tr>
+          <tr><td><code>ui-tests-maintenance</code></td><td>Creates and fixes UI tests built on <code>Microsoft.PowerToys.UITest</code> (winappcli): scaffolding, flaky CI, Explorer shell tests, hotkeys, visual checks.</td><td>New test coverage, a broken or flaky UI test.</td></tr>
+          <tr><td><code>ui-tests-local-vm</code></td><td>Runs UI-test suites inside persistent Hyper-V VMs over PowerShell Direct, on Windows 10, Windows 11 and ARM64 guests, then hands off to CI.</td><td>Iterating on UI tests without touching the host desktop.</td></tr>
+          <tr><td><code>ui-tests-pipeline-ci</code></td><td>Commits, pushes and queues the Azure DevOps "UI Test Automation" pipeline, then watches and stabilises it (three-run limit).</td><td>After local VM suites pass. Microsoft staff only.</td></tr>
+          <tr><td><code>winmd-api-search</code></td><td>Searches a local cache of Windows metadata (Windows SDK, WinAppSDK/WinUI, NuGet packages) for the right API and its full type details.</td><td>A feature needs a platform capability: camera, files, notifications, sensors, AI/ML.</td></tr>
+          <tr><td><code>wpf-to-winui3-migration</code></td><td>Step-by-step porting guide from WPF to WinUI 3: namespaces, XAML, Dispatcher → DispatcherQueue, imaging, resources, MVVM toolkit.</td><td>Moving a module's UI to the Windows App SDK.</td></tr>
+        </table>
+      </div>
+      <h3>Anatomy of a skill folder</h3>
+      <div class="card">
+<pre style="margin:0;font-family:var(--mono);font-size:.88rem;line-height:1.5;color:var(--muted);overflow-x:auto">.github/skills/powertoys-verification/
+├── SKILL.md                  <span style="color:var(--blue)">← frontmatter: name, description, license; then the playbook</span>
+└── references/
+    ├── pre-flight.md
+    ├── reporting-format.md
+    ├── winapp-ui-testing.md
+    ├── modules/              <span style="color:var(--blue)">← one recipe file per PowerToys module</span>
+    ├── release-checklist/
+    └── scenarios/            <span style="color:var(--blue)">← module-checklist.md, pr-validation.md</span></pre>
+      </div>
+    </section>
+
+    <!-- 3. Agents -->
+    <section id="agents">
+      <h2>3. Custom agents</h2>
+      <p class="lead">
+        An agent file (<code>*.agent.md</code>) gives a named persona its own tool list and an argument hint. Agents can hand
+        work to each other: <b>PlanIssue</b> ends with a "Start Implementation" button that passes the plan to <b>FixIssue</b>.
+      </p>
+      <div class="grid">
+        <div class="card"><h3>PlanIssue</h3><span class="tag">issue #</span><p>Reads a GitHub issue and writes <code>overview.md</code> and <code>implementation-plan.md</code> under <code>Generated Files/issueReview/&lt;number&gt;/</code>. Hands off to FixIssue.</p></div>
+        <div class="card"><h3>FixIssue</h3><span class="tag">issue #</span><p>Carries out the implementation plan: edits code, builds, runs tests, checks problems and test failures.</p></div>
+        <div class="card"><h3>Prepare Preview Release</h3><span class="tag">build URL / ID</span><p>Turns one Azure DevOps release-candidate build into a verified GitHub draft prerelease, ready for a human to publish.</p></div>
+      </div>
+    </section>
+
+    <!-- 4. Prompts -->
+    <section id="prompts">
+      <h2>4. Slash-command prompts</h2>
+      <p class="lead">Prompt files (<code>*.prompt.md</code>) are reusable tasks. In Claude Code they appear as slash commands, because <code>.claude/commands</code> links to this folder.</p>
+      <div class="scroll">
+        <table>
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td><code>/create-commit-title</code></td><td>Reads <code>git diff HEAD</code> and returns one commit title of 80 characters or fewer.</td></tr>
+          <tr><td><code>/review-issue</code></td><td>Scores a GitHub issue from 0 to 100 and writes an overview and implementation plan.</td></tr>
+          <tr><td><code>/fix-issue</code></td><td>Applies the plan that <code>/review-issue</code> wrote.</td></tr>
+          <tr><td><code>/review-pr</code></td><td>Reviews a pull request one topic per step, writing Markdown plus machine-readable blocks that a GitHub MCP server can post as review comments.</td></tr>
+          <tr><td><code>/fix-pr-active-comments</code></td><td>Fixes open review comments with small, scoped changes; writes a plan instead for anything complex.</td></tr>
+          <tr><td><code>/fix-spelling</code></td><td>Clears check-spelling bot comments by rewording or adding real terms to <code>expect.txt</code>.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Rules -->
+    <section id="rules">
+      <h2>5. Rule files by folder</h2>
+      <p class="lead">Each <code>*.instructions.md</code> file has an <code>applyTo</code> glob. The agent gets the rules only when it touches matching files, which keeps the everyday context small.</p>
+      <div class="scroll">
+        <table>
+          <tr><th>Rule file</th><th>applyTo</th><th>Covers</th></tr>
+          <tr><td>runner-settings-ui</td><td><code>src/runner/**, src/settings-ui/**</code></td><td>Named-pipe JSON contracts and settings schema migrations: change both sides together.</td></tr>
+          <tr><td>common-libraries</td><td><code>src/common/**</code></td><td>Shared logging, IPC, settings and DPI code: keep the ABI stable.</td></tr>
+          <tr><td>cmdpal</td><td><code>src/modules/cmdpal/**</code></td><td>Build the narrowest project, never the whole solution; incremental builds; deploy and debug.</td></tr>
+          <tr><td>monaco</td><td><code>src/Monaco/**</code></td><td>The code-preview editor bundle: allow-listed features, no edits in <code>node_modules</code>.</td></tr>
+          <tr><td>azure-devops-pipelines</td><td><code>**/azure-pipelines*.yml</code></td><td>Pipeline YAML style, security and naming.</td></tr>
+          <tr><td>typescript-mcp-server</td><td><code>**/*.ts, **/*.js</code></td><td>Building MCP servers with the TypeScript SDK and zod schemas.</td></tr>
+          <tr><td>agent-skills</td><td><code>**/skills/**/SKILL.md</code></td><td>How to write a skill and its description.</td></tr>
+          <tr><td>agents</td><td><code>**/*.agent.md</code></td><td>How to write a custom agent file.</td></tr>
+          <tr><td>prompt</td><td><code>**/*.prompt.md</code></td><td>How to write a prompt file.</td></tr>
+          <tr><td>instructions</td><td><code>**/*.instructions.md</code></td><td>How to write a rule file (rules about rules).</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. House rules -->
+    <section id="house-rules">
+      <h2>6. House rules for AI contributors (AGENTS.md)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Build discipline</h3>
+          <ol class="steps">
+            <li>First build: <code>tools\build\build-essentials.cmd</code>.</li>
+            <li><code>cd</code> to the changed project, then <code>tools\build\build.cmd</code>.</li>
+            <li>Exit code 0 is success; anything else is failure, without exception.</li>
+            <li>On failure read <code>artifacts\logs\&lt;project&gt;\build.*.errors.log</code> first.</li>
+            <li>No tests or app launch until the build passes.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Testing</h3>
+          <ol class="steps">
+            <li>Find tests by product prefix: <code>&lt;Product&gt;*UnitTests</code>, <code>*UITests</code>.</li>
+            <li>Use VS Test Explorer or <code>vstest.console.exe</code>, not <code>dotnet test</code>.</li>
+            <li>New code that reads files or user input needs fuzz tests.</li>
+            <li>Mouse Without Borders needs two real PCs; multi-monitor tools need two screens.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Pull requests</h3>
+          <ol class="steps">
+            <li>One logical change per PR, no drive-by refactors.</li>
+            <li><b>A human writes the visible PR description.</b> AI text goes only in a collapsed <code>&lt;details&gt;</code> block labelled "AI-generated summary".</li>
+            <li>New third-party dependencies need approval and a <code>NOTICE.md</code> entry.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Ask first when</h3>
+          <ol class="steps">
+            <li>The spec is still unclear after reading the docs.</li>
+            <li>A change touches a shared enum or struct across modules.</li>
+            <li>Security, elevation, installer or Group Policy code is involved.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Lessons -->
+    <section id="lessons">
+      <h2>7. Patterns worth copying into our own projects</h2>
+      <div class="grid">
+        <div class="card"><h3>Write descriptions for discovery</h3><p>The description decides whether a skill ever loads. Say what it does, when to use it, and the words people will type.</p></div>
+        <div class="card"><h3>Keep one source of truth</h3><p>Real files in one place and links for each tool, so Claude and Copilot follow the same rules.</p></div>
+        <div class="card"><h3>Scope rules to folders</h3><p>An <code>applyTo</code> glob keeps backend rules out of a front-end task and the context window small.</p></div>
+        <div class="card"><h3>Put AI output in one place</h3><p>Plans, reviews and release notes go to a git-ignored <code>Generated Files/</code> folder, where they're easy to read and easy to delete.</p></div>
+        <div class="card"><h3>Chain agents with handoffs</h3><p>Plan first, then implement in a separate step, so a person can check the plan before any code changes.</p></div>
+        <div class="card"><h3>Make success machine-checkable</h3><p>"Exit code 0" and "read the errors log" give an agent a clear signal instead of guessing from output.</p></div>
+      </div>
+    </section>
+
+    <!-- 8. Modules -->
+    <section id="modules">
+      <h2>8. The PowerToys utilities</h2>
+      <p class="lead">Each utility lives in its own folder under <code>src/modules/</code>. Folder names differ from product names in places, so both are listed.</p>
+      <div class="scroll">
+        <table>
+          <tr><th>Utility</th><th>Folder</th><th>What it does</th></tr>
+          <tr><td>Advanced Paste</td><td><code>AdvancedPaste</code></td><td>Pastes the clipboard as plain text, Markdown or JSON; optional AI transforms with your own API key. Has a CLI.</td></tr>
+          <tr><td>Always On Top</td><td><code>alwaysontop</code></td><td>Pins any window above the rest with <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd>.</td></tr>
+          <tr><td>Awake</td><td><code>awake</code></td><td>Keeps the PC awake during long renders, builds or downloads.</td></tr>
+          <tr><td>Color Picker</td><td><code>colorPicker</code></td><td>Picks a colour from anywhere on screen and copies it as HEX, RGB, HSL and more.</td></tr>
+          <tr><td>Command Not Found</td><td><code>cmdNotFound</code></td><td>PowerShell 7 module that suggests a WinGet package when a command is missing.</td></tr>
+          <tr><td>Command Palette</td><td><code>cmdpal</code></td><td>Extensible launcher and command bar, successor to PowerToys Run.</td></tr>
+          <tr><td>Crop And Lock</td><td><code>CropAndLock</code></td><td>Crops part of a window into its own small live window.</td></tr>
+          <tr><td>Environment Variables</td><td><code>EnvironmentVariables</code></td><td>Edits user and system variables and switchable profiles.</td></tr>
+          <tr><td>FancyZones</td><td><code>fancyzones</code></td><td>Window layout zones; snap windows into them. Has a CLI.</td></tr>
+          <tr><td>File Explorer add-ons</td><td><code>previewpane</code></td><td>Preview pane and thumbnails for SVG, Markdown, PDF, source code, STL and G-code.</td></tr>
+          <tr><td>File Locksmith</td><td><code>FileLocksmith</code></td><td>Shows which process has a file locked. Has a CLI.</td></tr>
+          <tr><td>Grab And Move</td><td><code>GrabAndMove</code></td><td>Modifier + left-drag moves a window, modifier + right-drag resizes; touch and touchpad gestures too.</td></tr>
+          <tr><td>Hosts File Editor</td><td><code>Hosts</code></td><td>Friendly editor for the Windows hosts file.</td></tr>
+          <tr><td>Image Resizer</td><td><code>imageresizer</code></td><td>Bulk-resizes images from the Explorer menu. Has a CLI.</td></tr>
+          <tr><td>Keyboard Manager</td><td><code>keyboardmanager</code></td><td>Remaps keys and shortcuts.</td></tr>
+          <tr><td>Light Switch</td><td><code>LightSwitch</code></td><td>Switches light and dark mode on a schedule, at sunrise and sunset, or with a shortcut.</td></tr>
+          <tr><td>Mouse utilities</td><td><code>MouseUtils</code></td><td>Find My Mouse, Mouse Highlighter, Mouse Jump and crosshairs.</td></tr>
+          <tr><td>Mouse Without Borders</td><td><code>MouseWithoutBorders</code></td><td>One mouse and keyboard across several PCs.</td></tr>
+          <tr><td>New+</td><td><code>NewPlus</code></td><td>Your own file and folder templates in Explorer's New menu.</td></tr>
+          <tr><td>Peek</td><td><code>peek</code></td><td>Quick file preview with <kbd>Ctrl</kbd>+<kbd>Space</kbd>.</td></tr>
+          <tr><td>Power Display</td><td><code>powerdisplay</code></td><td>Monitor brightness and power control.</td></tr>
+          <tr><td>PowerRename</td><td><code>powerrename</code></td><td>Bulk rename with search, replace and regular expressions.</td></tr>
+          <tr><td>PowerToys Run</td><td><code>launcher</code></td><td>The original quick launcher.</td></tr>
+          <tr><td>Quick Accent</td><td><code>poweraccent</code></td><td>Type accented characters by holding a letter.</td></tr>
+          <tr><td>Registry Preview</td><td><code>registrypreview</code></td><td>Views and edits <code>.reg</code> files before applying them.</td></tr>
+          <tr><td>Screen Ruler</td><td><code>MeasureTool</code></td><td>Measures pixels between edges on screen.</td></tr>
+          <tr><td>Shortcut Guide</td><td><code>ShortcutGuide</code></td><td>Overlay of Windows keyboard shortcuts.</td></tr>
+          <tr><td>Text Extractor</td><td><code>PowerOCR</code></td><td>Copies text from any part of the screen with OCR.</td></tr>
+          <tr><td>Window Hopper</td><td><code>AltWindowCycle</code></td><td>Cycles between the windows of the app in focus.</td></tr>
+          <tr><td>Workspaces</td><td><code>Workspaces</code></td><td>Launches a set of apps into a saved layout in one click.</td></tr>
+          <tr><td>ZoomIt</td><td><code>ZoomIt</code></td><td>Zoom, draw and timer for presentations and recordings.</td></tr>
+        </table>
+      </div>
+      <h3>Command-line tools an AI agent can call</h3>
+      <p class="lead">The installed app ships CLIs, so an agent can use PowerToys without clicking through the UI:</p>
+      <div class="scroll">
+        <table>
+          <tr><th>Tool</th><th>Use</th></tr>
+          <tr><td><code>FileLocksmithCLI.exe</code></td><td>Find which process locks a file when a build, export or copy fails with "file in use" (<code>--json</code> for scripts).</td></tr>
+          <tr><td><code>PowerToys.ImageResizer.CLI.exe</code></td><td>Batch-resize images into a new folder for thumbnails and README images.</td></tr>
+          <tr><td><code>FancyZonesCLI.exe</code></td><td>List monitors and layouts, apply a layout to a monitor.</td></tr>
+          <tr><td><code>PowerToys.Settings.CLI.exe</code></td><td>List, check, enable or disable modules.</td></tr>
+          <tr><td><code>PowerToys.AdvancedPaste.CLI.exe</code></td><td>Clipboard conversions: plain text, Markdown, JSON.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. Companion tools -->
+    <section id="companions">
+      <h2>9. Companion tools in the same folder</h2>
+      <p class="lead">
+        PowerToys came from a list of ten free GitHub tools. The other nine are kept as shallow source clones beside it, for
+        reading only. The ready-to-run apps are on each project's Releases page or in WinGet.
+      </p>
+      <div class="scroll">
+        <table>
+          <tr><th>Tool</th><th>What it does</th><th>Repository</th></tr>
+          <tr><td>LocalSend</td><td>Send files between devices on the same Wi-Fi.</td><td><a href="https://github.com/localsend/localsend">localsend/localsend</a></td></tr>
+          <tr><td>LosslessCut</td><td>Trim video without re-encoding.</td><td><a href="https://github.com/mifi/lossless-cut">mifi/lossless-cut</a></td></tr>
+          <tr><td>Ventoy</td><td>Boot many Windows and Linux installers from one USB drive.</td><td><a href="https://github.com/ventoy/Ventoy">ventoy/Ventoy</a></td></tr>
+          <tr><td>Sniffnet</td><td>See where your computer sends network traffic.</td><td><a href="https://github.com/GyulyVGC/sniffnet">GyulyVGC/sniffnet</a></td></tr>
+          <tr><td>scrcpy</td><td>Mirror and control an Android phone from the PC.</td><td><a href="https://github.com/Genymobile/scrcpy">Genymobile/scrcpy</a></td></tr>
+          <tr><td>RustDesk</td><td>Open-source remote desktop.</td><td><a href="https://github.com/rustdesk/rustdesk">rustdesk/rustdesk</a></td></tr>
+          <tr><td>OnionShare</td><td>Share files privately over Tor.</td><td><a href="https://github.com/onionshare/onionshare">onionshare/onionshare</a></td></tr>
+          <tr><td>VoiceStudio</td><td>Local voiceover generation and video dubbing.</td><td><a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a></td></tr>
+          <tr><td>Nod</td><td>Gives an AI assistant its own browser for web tasks (by n8n).</td><td><a href="https://github.com/n8n-io/nod">n8n-io/nod</a></td></tr>
+        </table>
+      </div>
+      <p class="lead" style="margin-top:1rem">Source: <a href="https://github.com/microsoft/PowerToys">github.com/microsoft/PowerToys</a> (MIT licence). Next: <a href="/aicode/glossary.html">the AI Code Skills glossary →</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">AI Code Skills · a SonikKode section · notes from a local PowerToys source clone, December 2026 · <span title="Site version">C261226.01</span></div>
+  </footer>
+</body>
+</html>

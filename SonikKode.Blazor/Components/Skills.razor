@@ -14,9 +14,20 @@
                     <ul class="tags">
                         @foreach (var s in g.Items)
                         {
-                            <li>@s</li>
+                            @if (g.ItemLinks?.GetValueOrDefault(s) is { } url)
+                            {
+                                <li><a href="@url" target="_blank" rel="noopener" title="@s documentation">@s ↗</a></li>
+                            }
+                            else
+                            {
+                                <li>@s</li>
+                            }
                         }
                     </ul>
+                    @if (g.Link is { } link)
+                    {
+                        <a class="skill-link" href="@link.Url">@link.Text →</a>
+                    }
                 </div>
             }
         </div>

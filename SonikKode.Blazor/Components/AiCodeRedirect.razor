@@ -1,0 +1,15 @@
+@page "/aicode"
+@inject NavigationManager Nav
+
+@* AI Code Skills is plain HTML in wwwroot/aicode, so leave Blazor with a full page load.
+   On IIS, web.config serves /aicode/ as that folder's index.html. Other hosts (the dev server)
+   send /aicode/ back to Blazor, so the second visit loads the file directly instead of looping. *@
+<p>Opening <a href="aicode/index.html">AI Code Skills</a>…</p>
+
+@code {
+    protected override void OnInitialized()
+    {
+        var target = Nav.Uri.EndsWith('/') ? "aicode/index.html" : "aicode/";
+        Nav.NavigateTo(target, forceLoad: true, replace: true);
+    }
+}

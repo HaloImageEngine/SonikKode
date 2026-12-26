@@ -20,12 +20,20 @@ public record Job(
     string Company, string? Location, string Role, string Start, string End, string Industry,
     string Summary, string[] Highlights, string[] Stack);
 
-public record SkillGroup(string Label, string[] Items);
+/// <summary>
+/// A group of skills on the Toolkit card. <c>Link</c> adds a "read more" link under the tags;
+/// <c>ItemLinks</c> turns the named tags into links (tag text → web address).
+/// </summary>
+public record SkillGroup(string Label, string[] Items, ProjectLink? Link = null,
+    IReadOnlyDictionary<string, string>? ItemLinks = null);
 
 public record Stat(string Value, string Label);
 
 public static class SiteData
 {
+    // Site version, shown in the footer. Same numbering as the commits: C<YYMMDD>.<NN>
+    public const string Version = "C261226.01";
+
     public const string OwnerName = "William D Beaty";
     public const string OwnerTitle = "Owner & Primary Developer";
     public const string LinkedIn = "https://www.linkedin.com/in/william-beaty-7754636/";
@@ -209,6 +217,14 @@ public static class SiteData
         new("Data", ["SQL Server (2000–2018+)", "Stored procedures & tuning", "Entity Framework / EF Core", "ADO.NET", "SSIS", "SSRS", "Oracle"]),
         new("Cloud & DevOps", ["GitHub Actions", "Azure App Services", "Azure DevOps", "GitLab CI/CD", "TFS", "SVN"]),
         new("UI suites & tools", ["Visual Studio 2022", "VS Code", "Cursor", "DevExpress", "Telerik Kendo UI", "Radzen", "ReSharper"]),
-        new("AI-assisted development", ["Claude", "Cursor", "OpenAI Codex", "ChatGPT", "NotebookLM"]),
+        new("AI-assisted development", ["Claude", "Cursor", "OpenAI Codex", "ChatGPT", "NotebookLM"],
+            Link: new("aicode/", "AI Code Skills"),
+            ItemLinks: new Dictionary<string, string>
+            {
+                ["Claude"] = "https://docs.claude.com/",
+                ["Cursor"] = "https://cursor.com/docs",
+                ["OpenAI Codex"] = "https://developers.openai.com/codex",
+                ["ChatGPT"] = "https://help.openai.com/en/collections/3742473-chatgpt",
+            }),
     ];
 }

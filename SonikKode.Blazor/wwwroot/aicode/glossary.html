@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glossary · AI Code Skills · SonikKode</title>
+  <meta name="description" content="Plain-English glossary of AI coding-agent terms (skills, agents, prompts, rules, MCP) and the Windows development terms used in the PowerToys repository." />
+  <meta name="theme-color" content="#060a16" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/aicode/aicode.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/aicode/">AI Code <span>Skills</span></a>
+      <nav aria-label="Section">
+        <a href="/aicode/">Index</a>
+        <a href="/aicode/glossary.html" aria-current="page">Glossary</a>
+        <a href="/">SonikKode</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="eyebrow">AI Code Skills · Glossary</p>
+      <h1>The words, <span>in plain English</span></h1>
+      <p>
+        Terms from the <a href="/aicode/">AI Code Skills index</a>: how AI coding agents are instructed, and the Windows
+        development words that come up in the PowerToys repository. Tags show the area: <span class="tag">AI</span> for agent
+        set-up, <span class="tag">PowerToys</span> for the project, <span class="tag">Windows</span> for the platform and
+        <span class="tag">Build</span> for builds and tests.
+      </p>
+    </div>
+
+    <div class="tools">
+      <input id="filter" type="search" placeholder="Filter terms, e.g. skill, MCP, WinUI" aria-label="Filter terms" autocomplete="off" />
+      <output id="count" aria-live="polite"></output>
+    </div>
+    <nav class="az" id="az" aria-label="Jump to letter"></nav>
+
+    <div id="list">
+      <dl class="terms">
+        <div><dt>ABI <span class="tag">Build</span></dt><dd><b>Application Binary Interface</b>: the compiled-level contract between pieces of code (the layout of structs, function signatures). Changing shared code in <code>src/common/</code> can "break the ABI", so modules built earlier stop working.</dd></div>
+        <div><dt>Agent <span class="tag">AI</span></dt><dd>An AI model that works in steps with tools: reading files, running commands, editing code. Claude Code and GitHub Copilot's agent mode are agents.</dd></div>
+        <div><dt>Agent file (custom agent) <span class="tag">AI</span></dt><dd>A <code>*.agent.md</code> file that defines a named persona: its instructions, the <b>tools</b> it may use, an <b>argument hint</b> and optional <b>handoffs</b>. PowerToys has PlanIssue, FixIssue and Prepare Preview Release.</dd></div>
+        <div><dt>AGENTS.md <span class="tag">AI</span></dt><dd>A Markdown file at the repository root with guidance for any AI contributor: layout, build commands, test rules, boundaries. Many agent tools read it by convention.</dd></div>
+        <div><dt>applyTo <span class="tag">AI</span></dt><dd>A frontmatter field in a rule file. It holds a file glob such as <code>src/common/**</code>; the rules load only when the agent works on matching files.</dd></div>
+        <div><dt>Argument hint <span class="tag">AI</span></dt><dd>Frontmatter text that tells the user what to type after an agent or command, for example "GitHub issue number (e.g., #12345)".</dd></div>
+        <div><dt>Azure DevOps pipeline <span class="tag">Build</span></dt><dd>Microsoft's hosted build and test system. PowerToys runs its official builds and the "UI Test Automation" pipeline there, defined in YAML files.</dd></div>
+        <div><dt>build-essentials.cmd <span class="tag">Build</span></dt><dd>The PowerToys script for the first build: restores NuGet packages and builds what everything else depends on. Afterwards, <code>build.cmd</code> builds the current folder.</dd></div>
+        <div><dt>check-spelling <span class="tag">Build</span></dt><dd>A GitHub Actions bot that flags unknown words in pull requests. Real terms are allowed by adding them to <code>.github/actions/spell-check/expect.txt</code>.</dd></div>
+        <div><dt>CLAUDE.md <span class="tag">AI</span></dt><dd>The instruction file Claude Code loads at the start of every session in a project. In PowerToys, <code>.claude/CLAUDE.md</code> is a link to <code>.github/copilot-instructions.md</code>.</dd></div>
+        <div><dt>Claude Code <span class="tag">AI</span></dt><dd>Anthropic's coding agent, used from the terminal, the desktop app or an editor such as VS Code. It reads <code>CLAUDE.md</code> and the <code>.claude/</code> folder.</dd></div>
+        <div><dt>CLI <span class="tag">Windows</span></dt><dd><b>Command-line interface</b>: a program run by typing a command instead of clicking. Several PowerToys utilities ship one, so scripts and AI agents can use them.</dd></div>
+        <div><dt>Command Palette <span class="tag">PowerToys</span></dt><dd>The extensible launcher in PowerToys (folder <code>cmdpal</code>), successor to PowerToys Run. It has its own rule file because it builds as a separate product.</dd></div>
+        <div><dt>Context window <span class="tag">AI</span></dt><dd>Everything the model can see at once: instructions, files read, conversation. It's limited, which is why skills and rule files load only when needed.</dd></div>
+        <div><dt>copilot-instructions.md <span class="tag">AI</span></dt><dd>GitHub Copilot's always-loaded project instructions, in <code>.github/</code>. PowerToys keeps it short and points to <code>AGENTS.md</code> for detail.</dd></div>
+        <div><dt>Description (skill trigger) <span class="tag">AI</span></dt><dd>The frontmatter sentence that decides whether a skill loads. The agent sees only name and description until a request matches, so a good one says what the skill does, when to use it, and the keywords people type.</dd></div>
+        <div><dt>DispatcherQueue <span class="tag">Windows</span></dt><dd>The WinUI 3 way to run code on the UI thread. It replaces WPF's <code>Dispatcher</code>, and is one of the main changes in a WPF-to-WinUI migration.</dd></div>
+        <div><dt>Exit code <span class="tag">Build</span></dt><dd>The number a program returns when it ends. <code>0</code> means success. PowerToys tells agents to treat any other number as failure, without exception.</dd></div>
+        <div><dt>Frontmatter <span class="tag">AI</span></dt><dd>The block between <code>---</code> lines at the top of a Markdown file, written in YAML. Skills, agents, prompts and rule files keep their settings there: name, description, tools, applyTo.</dd></div>
+        <div><dt>Fuzz testing <span class="tag">Build</span></dt><dd>Feeding a program large amounts of random or malformed input to find crashes. PowerToys requires it for new code that reads files or user input.</dd></div>
+        <div><dt>Generated Files <span class="tag">AI</span></dt><dd>A git-ignored folder at the PowerToys root where prompts and agents write their output: issue plans, PR reviews, release notes.</dd></div>
+        <div><dt>GitHub Copilot <span class="tag">AI</span></dt><dd>GitHub's AI assistant and coding agent, in VS Code, the Copilot CLI and on github.com. It reads <code>.github/</code> for instructions, skills, agents and prompts.</dd></div>
+        <div><dt>Glob <span class="tag">AI</span></dt><dd>A file pattern with wildcards: <code>*</code> matches within one folder, <code>**</code> matches any depth. <code>src/runner/**</code> means everything under <code>src/runner</code>.</dd></div>
+        <div><dt>GPO (Group Policy) <span class="tag">Windows</span></dt><dd>Settings an IT department pushes to managed PCs. PowerToys modules can be forced on or off by policy, so that code needs extra care.</dd></div>
+        <div><dt>Handoff <span class="tag">AI</span></dt><dd>A button an agent shows when it finishes, passing the work to another agent with a ready prompt. PlanIssue hands off to FixIssue with "Start Implementation".</dd></div>
+        <div><dt>Hyper-V <span class="tag">Windows</span></dt><dd>The virtual-machine system built into Windows. PowerToys runs UI tests inside Hyper-V guests so the host desktop isn't disturbed.</dd></div>
+        <div><dt>Instructions file (rule file) <span class="tag">AI</span></dt><dd>A <code>*.instructions.md</code> file with rules for one area of the code, loaded by its <b>applyTo</b> glob. Claude Code reaches them through <code>.claude/rules/</code>.</dd></div>
+        <div><dt>IPC (named pipes) <span class="tag">Windows</span></dt><dd><b>Inter-process communication</b>: how two running programs talk. The PowerToys Runner and Settings app exchange JSON messages over Windows named pipes, so both sides must change together.</dd></div>
+        <div><dt>MCP (Model Context Protocol) <span class="tag">AI</span></dt><dd>An open standard for connecting AI agents to outside tools and data. An agent can call any tool an MCP server offers, for example GitHub, a database or a browser.</dd></div>
+        <div><dt>MCP server <span class="tag">AI</span></dt><dd>A small program that offers tools to an agent over MCP. PowerToys has a rule file for building them in TypeScript, and its <code>/review-pr</code> prompt writes blocks a GitHub MCP server can post.</dd></div>
+        <div><dt>Module <span class="tag">PowerToys</span></dt><dd>One PowerToys utility, such as FancyZones or Peek, in its own folder under <code>src/modules/</code>. The Runner loads each one through a shared module interface.</dd></div>
+        <div><dt>Monaco <span class="tag">PowerToys</span></dt><dd>The code editor from VS Code, built as a web bundle. PowerToys uses it to show source-code previews in File Explorer and Peek.</dd></div>
+        <div><dt>Named events <span class="tag">Windows</span></dt><dd>Windows signals that one process raises and another waits for. The verification skill uses them to trigger PowerToys actions without pressing keys.</dd></div>
+        <div><dt>NOTICE.md <span class="tag">Build</span></dt><dd>The file that lists every third-party component and its licence. Any new dependency must be added there.</dd></div>
+        <div><dt>PowerShell Direct <span class="tag">Windows</span></dt><dd>Runs PowerShell commands inside a Hyper-V VM from the host without any network set-up. The local-VM test skill relies on it.</dd></div>
+        <div><dt>PR body rule <span class="tag">AI</span></dt><dd>The PowerToys hard rule that a human writes the visible pull-request description. Any AI-written text goes in a collapsed <code>&lt;details&gt;</code> block labelled "AI-generated summary".</dd></div>
+        <div><dt>Progressive loading <span class="tag">AI</span></dt><dd>Loading instructions in stages: first only skill names and descriptions, then the <code>SKILL.md</code> body when a request matches, then reference files only when a step needs them.</dd></div>
+        <div><dt>Prompt file <span class="tag">AI</span></dt><dd>A reusable task saved as <code>*.prompt.md</code>, such as "review this PR". Claude Code shows them as slash commands through <code>.claude/commands/</code>.</dd></div>
+        <div><dt>references/ folder <span class="tag">AI</span></dt><dd>Extra documents inside a skill folder: checklists, recipes, examples. <code>SKILL.md</code> links to them and the agent opens them only when needed.</dd></div>
+        <div><dt>Runner <span class="tag">PowerToys</span></dt><dd>The main PowerToys program (<code>src/runner/</code>): the tray icon, module loader, hotkeys, updates and elevation.</dd></div>
+        <div><dt>SendInput <span class="tag">Windows</span></dt><dd>The Windows function that simulates key presses and mouse moves. Used in tests as a last resort when an action can't be triggered directly.</dd></div>
+        <div><dt>Settings UI <span class="tag">PowerToys</span></dt><dd>The PowerToys settings app (<code>src/settings-ui/</code>). It talks to the Runner over named pipes and stores each module's <code>settings.json</code>.</dd></div>
+        <div><dt>Sideload <span class="tag">Windows</span></dt><dd>Installing a build you made yourself instead of the official release, to test a change before it ships.</dd></div>
+        <div><dt>Skill <span class="tag">AI</span></dt><dd>A folder that teaches an agent one specialised job: a <code>SKILL.md</code> file plus optional references and scripts. It loads only when a request matches its description.</dd></div>
+        <div><dt>SKILL.md <span class="tag">AI</span></dt><dd>The required file in a skill folder. Frontmatter holds <code>name</code> (lowercase with hyphens, up to 64 characters), <code>description</code> (up to 1024 characters) and an optional licence; the body is the step-by-step playbook.</dd></div>
+        <div><dt>Slash command <span class="tag">AI</span></dt><dd>A command typed with a leading <code>/</code>, such as <code>/review-pr 1234</code>, that runs a saved prompt or skill.</dd></div>
+        <div><dt>Style tools <span class="tag">Build</span></dt><dd>Formatters and checkers that keep code consistent: <b>StyleCop</b> and <code>.editorconfig</code> for C#, <b>clang-format</b> for C++, <b>XamlStyler</b> for XAML.</dd></div>
+        <div><dt>Subagent <span class="tag">AI</span></dt><dd>An agent started by another agent to do one part of a job, with its own fresh context, returning only its result.</dd></div>
+        <div><dt>Symbolic link <span class="tag">Windows</span></dt><dd>A file-system entry that points to another file or folder. PowerToys uses them so <code>.claude/skills</code> and <code>.github/skills</code> are the same folder.</dd></div>
+        <div><dt>Tools list <span class="tag">AI</span></dt><dd>The agent-file field naming what the agent may use, such as <code>read</code>, <code>edit</code>, <code>execute</code>, <code>github/*</code>. A short list keeps an agent focused and safer.</dd></div>
+        <div><dt>UI Automation (UIA) <span class="tag">Windows</span></dt><dd>The Windows accessibility interface that lets a program find and press buttons in another app's window. Test tools and screen readers use it.</dd></div>
+        <div><dt>UITest <span class="tag">Build</span></dt><dd>An automated test that drives the real app window. PowerToys' framework, <code>Microsoft.PowerToys.UITest</code>, runs on the winapp CLI.</dd></div>
+        <div><dt>vstest.console.exe <span class="tag">Build</span></dt><dd>Visual Studio's command-line test runner. PowerToys tells agents to use it or Test Explorer rather than <code>dotnet test</code>.</dd></div>
+        <div><dt>winapp CLI (winappcli) <span class="tag">Build</span></dt><dd>A command-line tool that finds and operates Windows app UI through UI Automation and returns JSON. The PowerToys UI tests and verification skill are built on it.</dd></div>
+        <div><dt>WinGet <span class="tag">Windows</span></dt><dd>The Windows package manager: <code>winget install Microsoft.PowerToys</code> installs the app from the command line.</dd></div>
+        <div><dt>WinMD <span class="tag">Windows</span></dt><dd>Windows metadata files that describe Windows APIs: types, methods, properties, events. The <code>winmd-api-search</code> skill searches a local cache of them.</dd></div>
+        <div><dt>WinUI 3 <span class="tag">Windows</span></dt><dd>The current Windows desktop UI framework, part of the Windows App SDK (namespace <code>Microsoft.UI.Xaml</code>). PowerToys is moving its modules to it.</dd></div>
+        <div><dt>WPF <span class="tag">Windows</span></dt><dd>Windows Presentation Foundation, the older .NET desktop UI framework (namespace <code>System.Windows</code>). Several PowerToys modules started in WPF.</dd></div>
+        <div><dt>YAML <span class="tag">Build</span></dt><dd>A plain-text format for settings that uses indentation instead of brackets. Used for frontmatter and pipeline files.</dd></div>
+      </dl>
+      <p class="empty" id="empty">No term matches that filter.</p>
+    </div>
+
+    <p class="lead" style="margin-top:2.5rem"><a href="/aicode/">← Back to the AI Code Skills index</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">AI Code Skills · a SonikKode section · glossary for the PowerToys case study, December 2026 · <span title="Site version">C261226.01</span></div>
+  </footer>
+
+  <script>
+    // Group the terms under letter headings, build the A–Z bar, and filter as you type.
+    const list = document.querySelector("dl.terms");
+    const items = [...list.children];
+    const letters = new Map();
+    for (const item of items) {
+      const ch = item.querySelector("dt").textContent.trim()[0].toUpperCase();
+      if (!letters.has(ch)) letters.set(ch, []);
+      letters.get(ch).push(item);
+    }
+    const az = document.getElementById("az");
+    const holder = document.getElementById("list");
+    const groups = [];
+    list.remove();
+    for (const [ch, group] of letters) {
+      const h = document.createElement("h2");
+      h.className = "letter"; h.id = "letter-" + ch; h.textContent = ch;
+      const dl = document.createElement("dl");
+      dl.className = "terms";
+      dl.append(...group);
+      holder.insertBefore(h, document.getElementById("empty"));
+      holder.insertBefore(dl, document.getElementById("empty"));
+      groups.push({ h, dl, group });
+      const a = document.createElement("a");
+      a.href = "#letter-" + ch; a.textContent = ch;
+      az.append(a);
+    }
+    const input = document.getElementById("filter");
+    const count = document.getElementById("count");
+    function filter() {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const { h, dl, group } of groups) {
+        let any = false;
+        for (const item of group) {
+          const hit = !q || item.textContent.toLowerCase().includes(q);
+          item.hidden = !hit;
+          if (hit) { any = true; shown++; }
+        }
+        h.hidden = dl.hidden = !any;
+      }
+      count.value = q ? `${shown} of ${items.length} terms` : `${items.length} terms`;
+      document.getElementById("empty").style.display = shown ? "none" : "block";
+    }
+    input.addEventListener("input", filter);
+    filter();
+  </script>
+</body>
+</html>
