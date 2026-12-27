@@ -5,16 +5,20 @@ public enum ArtKind { Numbers, Symbol, Frames }
 /// <summary>A web address for a project; <c>Text</c> is the address shown on the card.</summary>
 public record ProjectLink(string Url, string Text);
 
+/// <summary>A named drop-down of links on a project card; <c>Label</c> is the button text.</summary>
+public record LinkGroup(string Label, ProjectLink[] Links);
+
 /// <summary>
 /// A studio project. Every project with a website gets an <c>Icon</c> and its <c>Links</c>.
 /// <c>Logos</c> shows several client logos side by side in the banner instead of one <c>ArtImage</c>.
 /// <c>Home</c> makes the card title a link to the project's own page on this site.
+/// <c>LinkGroups</c> adds one drop-down per group under the plain links.
 /// </summary>
 public record Project(
     string Theme, string Eyebrow, string Title, string Status, string Description,
     string[] Stack, ArtKind Art, string[]? Numbers = null, string? Symbol = null,
     string? Icon = null, ProjectLink[]? Links = null, string? ArtImage = null, string[]? Logos = null,
-    string? Home = null);
+    string? Home = null, LinkGroup[]? LinkGroups = null);
 
 public record Job(
     string Company, string? Location, string Role, string Start, string End, string Industry,
@@ -73,16 +77,32 @@ public static class SiteData
             ["Angular", "ASP.NET", "C#", "SQL Server"], ArtKind.Symbol, Symbol: "♪",
             Icon: "images/projects/djgogi.png",
             ArtImage: "images/projects/djgogi-portrait.png",
-            Links:
+            LinkGroups:
             [
-                new("https://gogientertainment.com/", "gogientertainment.com"),
+                new("djgogi.com",
+                [
+                    new("https://djgogi.com/", "djgogi.com"),
+                    new("https://djgogi.com/musicbingo", "Music Bingo"),
+                    new("https://djgogi.com/#events", "Upcoming events"),
+                    new("https://djgogi.com/whyhiredjgogi", "Why hire DJ Gogi?"),
+                    new("https://djgogi.com/roller", "Roller"),
+                    new("https://djgogi.com/#contact", "Book DJ Gogi"),
+                    new("https://gogientertainment.com/", "gogientertainment.com"),
+                    new("https://gogientertainment.com/#features", "Gogi Entertainment products"),
+                ]),
+                new("YouTube · Gogi Time",
+                [
+                    new("https://www.youtube.com/@gogitime", "youtube.com/@gogitime"),
+                    new("https://www.youtube.com/@gogitime/videos", "Videos"),
+                    new("https://www.youtube.com/@gogitime?sub_confirmation=1", "Subscribe"),
+                ]),
             ]),
         new("family", "Game · Family", "Music Bingo Family Game", "In development",
             "A music bingo game for the whole family: listen to the songs, mark your card and call BINGO.",
             [], ArtKind.Symbol, Symbol: "♫",
             Icon: "images/projects/family-music-bingo.png",
             ArtImage: "images/projects/family-music-bingo-wide.png",
-            Links: [new("https://f2mb.gogientertainment.com/", "f2mb.gogientertainment.com")]),
+            Links: [new("http://f2mb.gogientertainment.com/", "f2mb.gogientertainment.com")]),
         new("reno", "Creative tool", "RENO", "In development",
             "A workspace for writing film and comic scripts, organizing scenes and dialogue, and planning storyboard panels.",
             ["C#", ".NET", "SQL Server"], ArtKind.Frames,

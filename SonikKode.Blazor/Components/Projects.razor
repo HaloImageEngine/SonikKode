@@ -81,6 +81,18 @@
                         {
                             <div class="card-links">@LinkList(p.Links)</div>
                         }
+                        @if (p.LinkGroups is { Length: > 0 })
+                        {
+                            <div class="card-links">
+                                @foreach (var group in p.LinkGroups)
+                                {
+                                    <details class="card-more">
+                                        <summary>@group.Label</summary>
+                                        @LinkList(group.Links)
+                                    </details>
+                                }
+                            </div>
+                        }
                     </div>
                 </article>
             }
